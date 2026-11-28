@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import arrowRightSm from '../../assets/icons/arrow-right-sm.svg';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { SectionHeader } from '../../components/common/SectionHeader';
@@ -42,19 +43,35 @@ export function CoreBusinessAreasSection() {
                 </div>
 
                 <div className="pt-7">
-                  <a
-                    href={area.href}
-                    className="inline-flex items-center gap-1.5 font-[var(--font-body)] text-[14px] font-bold leading-[20px] tracking-[0.28px] text-[var(--color-primary)] transition-opacity hover:opacity-80"
-                  >
-                    <span>Explore</span>
-                    <img
-                      src={arrowRightSm}
-                      alt=""
-                      width={10.67}
-                      height={10.67}
-                      aria-hidden="true"
-                    />
-                  </a>
+                  {area.href.startsWith('/') ? (
+                    <Link
+                      to={area.href}
+                      className="inline-flex items-center gap-1.5 font-[var(--font-body)] text-[14px] font-bold leading-[20px] tracking-[0.28px] text-[var(--color-primary)] transition-opacity hover:opacity-80"
+                    >
+                      <span>Explore</span>
+                      <img
+                        src={arrowRightSm}
+                        alt=""
+                        width={10.67}
+                        height={10.67}
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  ) : (
+                    <a
+                      href={area.href}
+                      className="inline-flex items-center gap-1.5 font-[var(--font-body)] text-[14px] font-bold leading-[20px] tracking-[0.28px] text-[var(--color-primary)] transition-opacity hover:opacity-80"
+                    >
+                      <span>Explore</span>
+                      <img
+                        src={arrowRightSm}
+                        alt=""
+                        width={10.67}
+                        height={10.67}
+                        aria-hidden="true"
+                      />
+                    </a>
+                  )}
                 </div>
               </article>
             </FadeInView>

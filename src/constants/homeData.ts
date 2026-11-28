@@ -88,7 +88,7 @@ export const BUSINESS_AREAS: BusinessAreaItem[] = [
     icon: areaCorporateIcon,
     iconWidth: 25,
     iconHeight: 23.75,
-    href: '#get-a-quote',
+    href: '/corporate-procurement',
   },
 ];
 
@@ -131,7 +131,7 @@ export const PRODUCT_LINES: ProductLineItem[] = [
     image: productConstructionImg,
     imageAlt: 'Construction surveying and civil infrastructure equipment',
     highAvailability: false,
-    href: '#get-a-quote',
+    href: '/construction-infrastructure',
   },
   {
     id: 'office-home-event',

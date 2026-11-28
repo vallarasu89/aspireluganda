@@ -214,7 +214,7 @@ export function FinalCtaSection() {
                     type="submit"
                     variant="primary"
                     disabled={isSubmitting}
-                    className="w-full !rounded-[4px] !font-bold"
+                    className="w-full !rounded-[4px]"
                   >
                     Submit Requisition
                   </Button>

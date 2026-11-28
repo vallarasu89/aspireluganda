@@ -12,8 +12,14 @@ import { PRODUCT_LINES } from '../../constants/homeData';
 import { CONTACT_INFO, HEADER_NAV_LINKS } from '../../constants/navigation';
 import { Button } from '../ui/Button';
 
+const PRODUCT_ROUTES = [
+  '/autodesk-software',
+  '/technology-solutions',
+  '/construction-infrastructure',
+];
+
 export function Header() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const prefersReducedMotion = useReducedMotion();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -21,6 +27,16 @@ export function Header() {
 
   const resolveHashHref = (href: string) =>
     pathname === '/' || !href.startsWith('#') ? href : `/${href}`;
+
+  const isNavLinkActive = (href: string) => {
+    if (href.startsWith('/')) {
+      return pathname === href;
+    }
+    if (href === '#products' && PRODUCT_ROUTES.includes(pathname)) {
+      return true;
+    }
+    return hash === href;
+  };
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -117,12 +133,19 @@ export function Header() {
           </Link>
 
           <nav aria-label="Primary Navigation" className="hidden items-center gap-6 lg:flex">
-            {HEADER_NAV_LINKS.map((link) =>
-              link.href.startsWith('/') ? (
+            {HEADER_NAV_LINKS.map((link) => {
+              const active = isNavLinkActive(link.href);
+              const linkClasses = `font-[var(--font-body)] text-[14px] leading-[20px] tracking-[0.28px] transition-colors ${active
+                ? 'font-semibold text-[var(--color-primary)]'
+                : 'font-medium text-[var(--color-body)] hover:text-[var(--color-primary)]'
+                }`;
+
+              return link.href.startsWith('/') ? (
                 <Link
                   key={link.label}
                   to={link.href}
-                  className="font-[var(--font-body)] text-[14px] font-medium leading-[20px] tracking-[0.28px] text-[var(--color-body)] transition-colors hover:text-[var(--color-primary)]"
+                  aria-current={active ? 'page' : undefined}
+                  className={linkClasses}
                 >
                   {link.label}
                 </Link>
@@ -130,12 +153,13 @@ export function Header() {
                 <a
                   key={link.label}
                   href={resolveHashHref(link.href)}
-                  className="font-[var(--font-body)] text-[14px] font-medium leading-[20px] tracking-[0.28px] text-[var(--color-body)] transition-colors hover:text-[var(--color-primary)]"
+                  aria-current={active ? 'true' : undefined}
+                  className={linkClasses}
                 >
                   {link.label}
                 </a>
-              ),
-            )}
+              );
+            })}
           </nav>
 
           <div className="flex items-center gap-3 sm:gap-4">
@@ -286,27 +310,37 @@ export function Header() {
               className="absolute left-0 right-0 top-full z-50 border-t border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-4 shadow-[var(--shadow-lg)] sm:px-8 lg:hidden"
             >
               <ul className="flex flex-col gap-3">
-                {HEADER_NAV_LINKS.map((link) => (
-                  <li key={link.label}>
-                    {link.href.startsWith('/') ? (
-                      <Link
-                        to={link.href}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="block rounded-[6px] px-3 py-2 font-[var(--font-body)] text-[15px] font-medium text-[var(--color-body)] hover:bg-[var(--color-surface-alt)] hover:text-[var(--color-primary)]"
-                      >
-                        {link.label}
-                      </Link>
-                    ) : (
-                      <a
-                        href={resolveHashHref(link.href)}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="block rounded-[6px] px-3 py-2 font-[var(--font-body)] text-[15px] font-medium text-[var(--color-body)] hover:bg-[var(--color-surface-alt)] hover:text-[var(--color-primary)]"
-                      >
-                        {link.label}
-                      </a>
-                    )}
-                  </li>
-                ))}
+                {HEADER_NAV_LINKS.map((link) => {
+                  const active = isNavLinkActive(link.href);
+                  const mobileClasses = `block rounded-[6px] px-3 py-2 font-[var(--font-body)] text-[15px] transition-colors ${active
+                    ? 'bg-[var(--color-surface-tint-soft)] font-semibold text-[var(--color-primary)]'
+                    : 'font-medium text-[var(--color-body)] hover:bg-[var(--color-surface-alt)] hover:text-[var(--color-primary)]'
+                    }`;
+
+                  return (
+                    <li key={link.label}>
+                      {link.href.startsWith('/') ? (
+                        <Link
+                          to={link.href}
+                          aria-current={active ? 'page' : undefined}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className={mobileClasses}
+                        >
+                          {link.label}
+                        </Link>
+                      ) : (
+                        <a
+                          href={resolveHashHref(link.href)}
+                          aria-current={active ? 'true' : undefined}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className={mobileClasses}
+                        >
+                          {link.label}
+                        </a>
+                      )}
+                    </li>
+                  );
+                })}
                 <li className="pt-2">
                   <Button
                     href={resolveHashHref('#get-a-quote')}

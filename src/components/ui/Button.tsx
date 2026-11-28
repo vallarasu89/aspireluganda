@@ -38,7 +38,7 @@ export function Button({
   ...rest
 }: ButtonProps) {
   const baseClasses =
-    'inline-flex h-[48px] items-center justify-center gap-2 rounded-[8px] px-6 sm:px-8 font-[var(--font-body)] text-[16px] font-semibold leading-[24px] tracking-[0.16px] transition-all duration-200 active:scale-[0.98] cursor-pointer';
+    'inline-flex h-[48px] items-center justify-center gap-2 rounded-[8px] px-6 sm:px-8 font-[var(--font-heading)] text-[16px] font-normal leading-[24px] tracking-[0.16px] transition-all duration-200 active:scale-[0.98] cursor-pointer';
 
   const combined = `${baseClasses} ${VARIANT_CLASSES[variant]} ${className}`;
 

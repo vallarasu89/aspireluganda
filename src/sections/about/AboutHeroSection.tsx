@@ -82,7 +82,7 @@ export function AboutHeroSection() {
 
             <a
               href="#company-details"
-              className="inline-flex h-[48px] items-center justify-center gap-1.5 rounded-[8px] bg-white/10 px-6 font-[var(--font-body)] text-[16px] font-semibold leading-[24px] tracking-[0.16px] text-[var(--color-white)] backdrop-blur-[4px] transition-colors hover:bg-white/20"
+              className="inline-flex h-[48px] items-center justify-center gap-1.5 rounded-[8px] bg-white/10 px-6 font-[var(--font-heading)] text-[16px] font-normal leading-[24px] tracking-[0.16px] text-[var(--color-white)] backdrop-blur-[4px] transition-colors hover:bg-white/20"
             >
               <img
                 src={heroDownloadIcon}

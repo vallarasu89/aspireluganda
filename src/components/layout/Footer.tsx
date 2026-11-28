@@ -72,6 +72,13 @@ export function Footer() {
                     >
                       {item}
                     </Link>
+                  ) : item === 'Civil Construction Equipment' ? (
+                    <Link
+                      to="/construction-infrastructure"
+                      className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-on-dark)] transition-colors hover:text-[var(--color-white)]"
+                    >
+                      {item}
+                    </Link>
                   ) : (
                     <a
                       href={resolveHashHref('#products')}

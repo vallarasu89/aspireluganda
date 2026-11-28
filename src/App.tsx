@@ -10,6 +10,12 @@ const TechnologySolutions = lazy(
   () => import('./pages/TechnologySolutions/TechnologySolutions'),
 );
 const About = lazy(() => import('./pages/About/About'));
+const ConstructionInfrastructure = lazy(
+  () => import('./pages/ConstructionInfrastructure/ConstructionInfrastructure'),
+);
+const CorporateProcurement = lazy(
+  () => import('./pages/CorporateProcurement/CorporateProcurement'),
+);
 
 function PageSkeleton() {
   return (
@@ -34,6 +40,14 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/autodesk-software" element={<AutodeskSoftware />} />
             <Route path="/technology-solutions" element={<TechnologySolutions />} />
+            <Route
+              path="/construction-infrastructure"
+              element={<ConstructionInfrastructure />}
+            />
+            <Route
+              path="/corporate-procurement"
+              element={<CorporateProcurement />}
+            />
             <Route path="/about" element={<About />} />
           </Routes>
         </Suspense>

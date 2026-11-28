@@ -250,7 +250,7 @@ export function TechQuoteSection() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="mt-1 inline-flex h-[48px] w-full items-center justify-center rounded-[8px] bg-[var(--color-primary)] px-6 font-[var(--font-body)] text-[16px] font-bold leading-[24px] tracking-[0.16px] text-[var(--color-white)] shadow-[var(--shadow-cta)] transition-colors hover:bg-[var(--color-primary-hover)] disabled:opacity-60 cursor-pointer"
+                    className="mt-1 inline-flex h-[48px] w-full items-center justify-center rounded-[8px] bg-[var(--color-primary)] px-6 font-[var(--font-heading)] text-[16px] font-normal leading-[24px] tracking-[0.16px] text-[var(--color-white)] shadow-[var(--shadow-cta)] transition-colors hover:bg-[var(--color-primary-hover)] disabled:opacity-60 cursor-pointer"
                   >
                     Submit Quote Request
                   </button>

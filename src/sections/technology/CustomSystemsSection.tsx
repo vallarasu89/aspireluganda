@@ -1,7 +1,4 @@
 import sysCtaChatIcon from '../../assets/icons/technology/sys-cta-chat.svg';
-import chartLineIcon from '../../assets/icons/technology/chart-line.svg';
-import chartAreaIcon from '../../assets/icons/technology/chart-area.svg';
-import chartDotIcon from '../../assets/icons/technology/chart-dot.svg';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { Button } from '../../components/ui/Button';
 import { CUSTOM_SYSTEM_FEATURES, DASHBOARD_MODULE_ROWS } from '../../constants/technologyData';
@@ -142,25 +139,27 @@ export function CustomSystemsSection() {
                       Live Monitoring
                     </span>
                   </div>
-                  <div className="relative h-[96px] w-full overflow-hidden">
-                    <img
-                      src={chartAreaIcon}
-                      alt=""
+                  <div className="relative h-[96px] w-full">
+                    <svg
+                      viewBox="0 -12 428 150"
+                      preserveAspectRatio="none"
                       aria-hidden="true"
-                      className="absolute inset-x-[7.33%] bottom-0 top-[-42.11%] h-[142.11%] w-[85.34%] max-w-none"
-                    />
-                    <img
-                      src={chartLineIcon}
-                      alt=""
-                      aria-hidden="true"
-                      className="absolute inset-x-[7.33%] bottom-[9.86%] top-[-42.11%] h-[132.25%] w-[85.34%] max-w-none"
-                    />
-                    <img
-                      src={chartDotIcon}
-                      alt=""
-                      aria-hidden="true"
-                      className="absolute left-[74.75%] top-[12.22%] size-[9px] max-w-none"
-                    />
+                      className="h-full w-full overflow-visible"
+                    >
+                      <path
+                        d="M0 115.093C28.4444 86.6489 56.8889 83.0933 85.3333 104.427C113.778 125.76 142.222 113.316 170.667 67.0933C199.111 20.8711 227.556 27.9822 256 88.4267C284.444 148.871 312.889 138.204 341.333 56.4267C369.778 -25.3511 398.222 -18.24 426.667 77.76V136.427H0V115.093Z"
+                        fill="#112587"
+                        fillOpacity="0.08"
+                      />
+                      <path
+                        d="M0 115.093C28.4444 86.6489 56.8889 83.0933 85.3333 104.427C113.778 125.76 142.222 113.316 170.667 67.0933C199.111 20.8711 227.556 27.9822 256 88.4267C284.444 148.871 312.889 138.204 341.333 56.4267C369.778 -25.3511 398.222 -18.24 426.667 77.76"
+                        fill="none"
+                        stroke="#112587"
+                        strokeWidth="2.66667"
+                        strokeLinecap="round"
+                      />
+                      <circle cx="341.333" cy="56.4267" r="4.5" fill="#C49A3A" />
+                    </svg>
                   </div>
                 </div>
 
