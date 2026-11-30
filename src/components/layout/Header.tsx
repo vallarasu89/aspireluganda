@@ -16,6 +16,14 @@ const PRODUCT_ROUTES = [
   '/autodesk-software',
   '/technology-solutions',
   '/construction-infrastructure',
+  '/industrial-supplies',
+  '/office-home-event',
+  '/security-communications',
+];
+
+const SERVICE_ROUTES = [
+  '/corporate-procurement',
+  '/software-licensing',
 ];
 
 export function Header() {
@@ -33,6 +41,9 @@ export function Header() {
       return pathname === href;
     }
     if (href === '#products' && PRODUCT_ROUTES.includes(pathname)) {
+      return true;
+    }
+    if (href === '#services' && SERVICE_ROUTES.includes(pathname)) {
       return true;
     }
     return hash === href;

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import serviceCheckIcon from '../../assets/icons/service-check.svg';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { SectionHeader } from '../../components/common/SectionHeader';
@@ -20,9 +21,9 @@ export function ServicesSection() {
         </FadeInView>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {SERVICES_LIST.map((service, index) => (
-            <FadeInView key={service.id} delay={index * 0.08} className="flex">
-              <article className="flex w-full flex-col gap-6 rounded-[8px] bg-[var(--color-surface)] p-8 shadow-[var(--shadow-md)] sm:p-14">
+          {SERVICES_LIST.map((service, index) => {
+            const cardBody = (
+              <article className="group flex w-full flex-col gap-6 rounded-[8px] bg-[var(--color-surface)] p-8 shadow-[var(--shadow-md)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg sm:p-14">
                 <div className="flex size-[64px] items-center justify-center rounded-[8px] bg-[var(--color-surface-tint)]">
                   <img
                     src={service.icon}
@@ -34,7 +35,7 @@ export function ServicesSection() {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <h3 className="font-[var(--font-heading)] text-[22px] font-bold leading-[30px] text-[var(--color-heading)]">
+                  <h3 className="font-[var(--font-heading)] text-[22px] font-bold leading-[30px] text-[var(--color-heading)] transition-colors group-hover:text-[var(--color-primary)]">
                     {service.title}
                   </h3>
                   <p className="font-[var(--font-body)] text-[16px] font-normal leading-[26px] text-[var(--color-body)]">
@@ -42,7 +43,7 @@ export function ServicesSection() {
                   </p>
                 </div>
 
-                <ul className="flex flex-col gap-1.5">
+                <ul className="flex flex-1 flex-col gap-1.5">
                   {service.highlights.map((item) => (
                     <li key={item} className="flex items-center gap-2">
                       <img
@@ -59,9 +60,27 @@ export function ServicesSection() {
                     </li>
                   ))}
                 </ul>
+
+                {service.href && (
+                  <span className="inline-flex items-center gap-1.5 pt-2 font-[var(--font-body)] text-[14px] font-semibold text-[var(--color-primary)]">
+                    <span>Explore →</span>
+                  </span>
+                )}
               </article>
-            </FadeInView>
-          ))}
+            );
+
+            return (
+              <FadeInView key={service.id} delay={index * 0.08} className="flex">
+                {service.href ? (
+                  <Link to={service.href} className="flex w-full">
+                    {cardBody}
+                  </Link>
+                ) : (
+                  cardBody
+                )}
+              </FadeInView>
+            );
+          })}
         </div>
       </div>
     </section>
