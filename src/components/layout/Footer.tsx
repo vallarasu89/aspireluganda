@@ -100,12 +100,21 @@ export function Footer() {
             <ul className="flex flex-col gap-1">
               {FOOTER_INDUSTRIES.map((item) => (
                 <li key={item}>
-                  <a
-                    href={resolveHashHref('#industries')}
-                    className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-on-dark)] transition-colors hover:text-[var(--color-white)]"
-                  >
-                    {item}
-                  </a>
+                  {item === 'Engineering & Construction' ? (
+                    <Link
+                      to="/engineering-construction"
+                      className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-on-dark)] transition-colors hover:text-[var(--color-white)]"
+                    >
+                      {item}
+                    </Link>
+                  ) : (
+                    <a
+                      href={resolveHashHref('#industries')}
+                      className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-on-dark)] transition-colors hover:text-[var(--color-white)]"
+                    >
+                      {item}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>

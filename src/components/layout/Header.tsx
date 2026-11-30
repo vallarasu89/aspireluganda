@@ -178,7 +178,7 @@ export function Header() {
 
             <div className="hidden lg:block">
               <Button
-                href={resolveHashHref('#get-a-quote')}
+                href={pathname === '/contact' ? '#quotation-form-section' : '/contact#quotation-form-section'}
                 variant="accent"
                 className="!px-6 shadow-[var(--shadow-cta)]"
               >
@@ -343,7 +343,7 @@ export function Header() {
                 })}
                 <li className="pt-2">
                   <Button
-                    href={resolveHashHref('#get-a-quote')}
+                    href={pathname === '/contact' ? '#quotation-form-section' : '/contact#quotation-form-section'}
                     variant="accent"
                     className="w-full"
                     onClick={() => setMobileMenuOpen(false)}

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { SectionHeader } from '../../components/common/SectionHeader';
 import { INDUSTRIES_LIST } from '../../constants/homeData';
@@ -19,8 +20,9 @@ export function IndustriesSection() {
         </FadeInView>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {INDUSTRIES_LIST.map((industry, index) => (
-            <FadeInView key={industry.id} delay={index * 0.05}>
+          {INDUSTRIES_LIST.map((industry, index) => {
+            const isEng = industry.id === 'engineering-construction';
+            const cardContent = (
               <article className="group relative h-[288px] w-full overflow-hidden rounded-[8px] shadow-[var(--shadow-md)]">
                 <img
                   src={industry.image}
@@ -47,8 +49,20 @@ export function IndustriesSection() {
                   </p>
                 </div>
               </article>
-            </FadeInView>
-          ))}
+            );
+
+            return (
+              <FadeInView key={industry.id} delay={index * 0.05}>
+                {isEng ? (
+                  <Link to="/engineering-construction" className="block focus:outline-none">
+                    {cardContent}
+                  </Link>
+                ) : (
+                  cardContent
+                )}
+              </FadeInView>
+            );
+          })}
         </div>
       </div>
     </section>

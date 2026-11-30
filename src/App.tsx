@@ -16,6 +16,7 @@ const ConstructionInfrastructure = lazy(
 const CorporateProcurement = lazy(
   () => import('./pages/CorporateProcurement/CorporateProcurement'),
 );
+const Contact = lazy(() => import('./pages/Contact/Contact'));
 
 function PageSkeleton() {
   return (
@@ -45,10 +46,20 @@ export default function App() {
               element={<ConstructionInfrastructure />}
             />
             <Route
+              path="/engineering-construction"
+              element={<ConstructionInfrastructure />}
+            />
+            <Route
+              path="/industries/engineering-construction"
+              element={<ConstructionInfrastructure />}
+            />
+            <Route
               path="/corporate-procurement"
               element={<CorporateProcurement />}
             />
             <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/request-a-quote" element={<Contact />} />
           </Routes>
         </Suspense>
       </BrowserRouter>
