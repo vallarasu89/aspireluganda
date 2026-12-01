@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes, ElementType, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
-export type ActionButtonVariant = 'navy' | 'gold' | 'outline';
+export type ActionButtonVariant = 'navy' | 'gold' | 'whatsapp' | 'outline';
 
 export interface ActionButtonProps
   extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -26,6 +26,7 @@ export interface ActionButtonProps
 const VARIANT_CLASSES: Record<ActionButtonVariant, string> = {
   navy: 'bg-[#17227c] text-white shadow-xs hover:bg-[#111b63]',
   gold: 'bg-[#e8c265] text-[#251a00] shadow-xs hover:bg-[#ddb552]',
+  whatsapp: 'bg-[#25d366] text-white shadow-xs hover:bg-[#1ebe5d]',
   outline:
     'border border-[#d6def7] bg-white text-[#17227c] shadow-2xs hover:bg-[#f4f6fc]',
 };

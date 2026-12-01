@@ -8,6 +8,7 @@ import { EngineeringServicesSection } from '../../sections/construction/Engineer
 import { EngineeringClientsSection } from '../../sections/construction/EngineeringClientsSection';
 import { EngineeringWorkflowSection } from '../../sections/construction/EngineeringWorkflowSection';
 import { EngineeringBoqSection } from '../../sections/construction/EngineeringBoqSection';
+import { EngineeringClosingBannerSection } from '../../sections/construction/EngineeringClosingBannerSection';
 
 export default function ConstructionInfrastructure() {
   useEffect(() => {
@@ -26,6 +27,7 @@ export default function ConstructionInfrastructure() {
         <EngineeringClientsSection />
         <EngineeringWorkflowSection />
         <EngineeringBoqSection />
+        <EngineeringClosingBannerSection />
       </main>
       <Footer />
     </div>
