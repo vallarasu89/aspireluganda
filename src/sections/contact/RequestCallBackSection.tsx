@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { CheckCircle2, PhoneCall } from 'lucide-react';
-import { FormInput, FormSelect } from '../../components/common/FormField';
+import { FormInput } from '../../components/common/FormField';
 import { FadeInView } from '../../components/common/MotionPrimitives';
+import { SearchableDropdown } from '../../components/common/SearchableDropdown';
 
 const TIME_WINDOWS = [
   'Morning (09:00 - 12:00 EAT)',
@@ -135,21 +136,21 @@ export function RequestCallBackSection() {
 
                   {/* Row 2: Best Time to Call and Topic */}
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <FormSelect
+                    <SearchableDropdown
                       id="cb-time"
                       variant="tinted"
                       label="Best Time to Call"
                       value={timeWindow}
-                      onChange={(e) => setTimeWindow(e.target.value)}
+                      onChange={setTimeWindow}
                       options={TIME_WINDOWS}
                     />
 
-                    <FormSelect
+                    <SearchableDropdown
                       id="cb-topic"
                       variant="tinted"
                       label="Topic / Subject"
                       value={topic}
-                      onChange={(e) => setTopic(e.target.value)}
+                      onChange={setTopic}
                       options={TOPIC_OPTIONS}
                     />
                   </div>

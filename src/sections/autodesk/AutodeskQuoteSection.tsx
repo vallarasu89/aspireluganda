@@ -1,15 +1,12 @@
 import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import ctaMailIcon from '../../assets/icons/autodesk/cta-mail.svg';
 import ctaPhoneIcon from '../../assets/icons/autodesk/cta-phone.svg';
 import ctaShieldIcon from '../../assets/icons/autodesk/cta-shield.svg';
-import {
-  FormInput,
-  FormSelect,
-  FormTextarea,
-} from '../../components/common/FormField';
+import { FormInput, FormTextarea } from '../../components/common/FormField';
 import { FadeInView } from '../../components/common/MotionPrimitives';
+import { SearchableDropdown } from '../../components/common/SearchableDropdown';
 import { Button } from '../../components/ui/Button';
 import { CONTACT_INFO } from '../../constants/navigation';
 import {
@@ -22,6 +19,7 @@ export function AutodeskQuoteSection() {
 
   const {
     register,
+    control,
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
@@ -183,19 +181,26 @@ export function AutodeskQuoteSection() {
                     {...register('phone')}
                   />
 
-                  <FormSelect
-                    id="aq-collection"
-                    variant="tinted"
-                    fieldSize="md"
-                    label="Software Collection"
-                    options={[
-                      'AEC Collection',
-                      'PD&M Collection',
-                      'Autodesk Forma',
-                      'M&E Collection',
-                      'AutoCAD / AutoCAD LT',
-                    ]}
-                    {...register('collection')}
+                  <Controller
+                    name="collection"
+                    control={control}
+                    render={({ field }) => (
+                      <SearchableDropdown
+                        id="aq-collection"
+                        variant="tinted"
+                        fieldSize="md"
+                        label="Software Collection"
+                        options={[
+                          'AEC Collection',
+                          'PD&M Collection',
+                          'Autodesk Forma',
+                          'M&E Collection',
+                          'AutoCAD / AutoCAD LT',
+                        ]}
+                        value={field.value}
+                        onChange={field.onChange}
+                      />
+                    )}
                   />
                 </div>
 

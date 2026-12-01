@@ -1,15 +1,12 @@
 import { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import ctaBadgeIcon from '../../assets/icons/industrial/cta-badge.svg';
 import ctaSubmitArrowIcon from '../../assets/icons/industrial/cta-submit-arrow.svg';
 import { FileUploadDropzone } from '../../components/common/FileUploadDropzone';
-import {
-  FormInput,
-  FormSelect,
-  FormTextarea,
-} from '../../components/common/FormField';
+import { FormInput, FormTextarea } from '../../components/common/FormField';
 import { FadeInView } from '../../components/common/MotionPrimitives';
+import { SearchableDropdown } from '../../components/common/SearchableDropdown';
 import { Button } from '../../components/ui/Button';
 import { INDUSTRIAL_QUOTE_CATEGORIES } from '../../constants/industrialData';
 import {
@@ -23,6 +20,7 @@ export function IndustrialClosingCtaSection() {
 
   const {
     register,
+    control,
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
@@ -182,14 +180,21 @@ export function IndustrialClosingCtaSection() {
                 />
               </div>
 
-              <FormSelect
-                id="ind-category"
-                variant="tinted"
-                fieldSize="md"
-                label="Category of Requirement"
-                options={INDUSTRIAL_QUOTE_CATEGORIES}
-                error={errors.category?.message}
-                {...register('category')}
+              <Controller
+                name="category"
+                control={control}
+                render={({ field }) => (
+                  <SearchableDropdown
+                    id="ind-category"
+                    variant="tinted"
+                    fieldSize="md"
+                    label="Category of Requirement"
+                    options={INDUSTRIAL_QUOTE_CATEGORIES}
+                    value={field.value}
+                    onChange={field.onChange}
+                    error={errors.category?.message}
+                  />
+                )}
               />
 
               <FormTextarea

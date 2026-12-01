@@ -1,13 +1,10 @@
 import { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { CheckCircle2 } from 'lucide-react';
-import {
-  FormInput,
-  FormSelect,
-  FormTextarea,
-} from '../../components/common/FormField';
+import { FormInput, FormTextarea } from '../../components/common/FormField';
 import { FadeInView } from '../../components/common/MotionPrimitives';
+import { SearchableDropdown } from '../../components/common/SearchableDropdown';
 import { Button } from '../../components/ui/Button';
 import {
   EQUIPMENT_REQUIREMENT_OPTIONS,
@@ -23,6 +20,7 @@ export function SecurityRfpDeskSection() {
 
   const {
     register,
+    control,
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
@@ -139,26 +137,40 @@ export function SecurityRfpDeskSection() {
                     {...register('phone')}
                   />
 
-                  <FormSelect
-                    id="sec-equipmentRequirement"
-                    variant="tinted"
-                    fieldSize="md"
-                    label="Equipment Requirement"
-                    requiredMark
-                    placeholder="Select category..."
-                    options={EQUIPMENT_REQUIREMENT_OPTIONS}
-                    error={errors.equipmentRequirement?.message}
-                    {...register('equipmentRequirement')}
+                  <Controller
+                    name="equipmentRequirement"
+                    control={control}
+                    render={({ field }) => (
+                      <SearchableDropdown
+                        id="sec-equipmentRequirement"
+                        variant="tinted"
+                        fieldSize="md"
+                        label="Equipment Requirement"
+                        requiredMark
+                        placeholder="Select category..."
+                        options={EQUIPMENT_REQUIREMENT_OPTIONS}
+                        value={field.value}
+                        onChange={field.onChange}
+                        error={errors.equipmentRequirement?.message}
+                      />
+                    )}
                   />
 
-                  <FormSelect
-                    id="sec-procurementTimeline"
-                    variant="tinted"
-                    fieldSize="md"
-                    label="Procurement Timeline"
-                    placeholder="Select timeline..."
-                    options={PROCUREMENT_TIMELINE_OPTIONS}
-                    {...register('procurementTimeline')}
+                  <Controller
+                    name="procurementTimeline"
+                    control={control}
+                    render={({ field }) => (
+                      <SearchableDropdown
+                        id="sec-procurementTimeline"
+                        variant="tinted"
+                        fieldSize="md"
+                        label="Procurement Timeline"
+                        placeholder="Select timeline..."
+                        options={PROCUREMENT_TIMELINE_OPTIONS}
+                        value={field.value ?? ''}
+                        onChange={field.onChange}
+                      />
+                    )}
                   />
                 </div>
 

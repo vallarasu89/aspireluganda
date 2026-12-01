@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   CheckCircle2,
@@ -15,12 +15,9 @@ import {
   Zap,
 } from 'lucide-react';
 import { FileUploadDropzone } from '../../components/common/FileUploadDropzone';
-import {
-  FormInput,
-  FormSelect,
-  FormTextarea,
-} from '../../components/common/FormField';
+import { FormInput, FormTextarea } from '../../components/common/FormField';
 import { FadeInView } from '../../components/common/MotionPrimitives';
+import { SearchableDropdown } from '../../components/common/SearchableDropdown';
 import { CONTACT_INFO } from '../../constants/navigation';
 import {
   formalQuotationSchema,
@@ -43,6 +40,7 @@ export function ContactQuotationFormSection() {
 
   const {
     register,
+    control,
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
@@ -203,18 +201,24 @@ export function ContactQuotationFormSection() {
 
                   {/* Row 3: Product Category & Location */}
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <FormSelect
-                      id="category"
-                      variant="tinted"
-                      fieldSize="md"
-                      label="Primary Product / Service Category"
-                      requiredMark
-                      asteriskTone="red"
-                      placeholder="Select Category"
-                      defaultValue=""
-                      options={CATEGORY_OPTIONS}
-                      error={errors.category?.message}
-                      {...register('category')}
+                    <Controller
+                      name="category"
+                      control={control}
+                      render={({ field }) => (
+                        <SearchableDropdown
+                          id="category"
+                          variant="tinted"
+                          fieldSize="md"
+                          label="Primary Product / Service Category"
+                          requiredMark
+                          asteriskTone="red"
+                          placeholder="Select Category"
+                          options={CATEGORY_OPTIONS}
+                          value={field.value}
+                          onChange={field.onChange}
+                          error={errors.category?.message}
+                        />
+                      )}
                     />
 
                     <FormInput

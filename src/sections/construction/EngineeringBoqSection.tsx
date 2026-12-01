@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   CheckCircle2,
@@ -10,12 +10,9 @@ import {
   Truck,
 } from 'lucide-react';
 import { FileUploadDropzone } from '../../components/common/FileUploadDropzone';
-import {
-  FormInput,
-  FormSelect,
-  FormTextarea,
-} from '../../components/common/FormField';
+import { FormInput, FormTextarea } from '../../components/common/FormField';
 import { FadeInView } from '../../components/common/MotionPrimitives';
+import { SearchableDropdown } from '../../components/common/SearchableDropdown';
 import {
   boqFastTrackSchema,
   type BoqFastTrackFormValues,
@@ -56,6 +53,7 @@ export function EngineeringBoqSection() {
 
   const {
     register,
+    control,
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
@@ -220,13 +218,20 @@ export function EngineeringBoqSection() {
 
                   {/* Row 3: Procurement Scope & Project Delivery Location */}
                   <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                    <FormSelect
-                      id="boq-scope"
-                      label="Procurement Scope"
-                      requiredMark
-                      options={SCOPE_OPTIONS}
-                      error={errors.procurementScope?.message}
-                      {...register('procurementScope')}
+                    <Controller
+                      name="procurementScope"
+                      control={control}
+                      render={({ field }) => (
+                        <SearchableDropdown
+                          id="boq-scope"
+                          label="Procurement Scope"
+                          requiredMark
+                          options={SCOPE_OPTIONS}
+                          value={field.value}
+                          onChange={field.onChange}
+                          error={errors.procurementScope?.message}
+                        />
+                      )}
                     />
 
                     <FormInput

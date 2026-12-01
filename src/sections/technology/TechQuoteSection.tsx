@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { CheckCircle2 } from 'lucide-react';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import ctaBadgeBoltIcon from '../../assets/icons/technology/cta-badge-bolt.svg';
 import ctaMailIcon from '../../assets/icons/technology/cta-mail.svg';
 import ctaWhatsappIcon from '../../assets/icons/technology/cta-whatsapp.svg';
-import { FormInput, FormSelect } from '../../components/common/FormField';
+import { FormInput } from '../../components/common/FormField';
 import { FadeInView } from '../../components/common/MotionPrimitives';
+import { SearchableDropdown } from '../../components/common/SearchableDropdown';
 import { Button } from '../../components/ui/Button';
 import { CONTACT_INFO } from '../../constants/navigation';
 import { TECH_QUOTE_PRODUCT_OPTIONS } from '../../constants/technologyData';
@@ -20,6 +21,7 @@ export function TechQuoteSection() {
 
   const {
     register,
+    control,
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
@@ -189,14 +191,21 @@ export function TechQuoteSection() {
                     />
                   </div>
 
-                  <FormSelect
-                    id="tech-product-line"
-                    variant="white"
-                    fieldSize="md"
-                    label="Required Products or Software Lines"
-                    options={TECH_QUOTE_PRODUCT_OPTIONS}
-                    error={errors.productLine?.message}
-                    {...register('productLine')}
+                  <Controller
+                    name="productLine"
+                    control={control}
+                    render={({ field }) => (
+                      <SearchableDropdown
+                        id="tech-product-line"
+                        variant="white"
+                        fieldSize="md"
+                        label="Required Products or Software Lines"
+                        options={TECH_QUOTE_PRODUCT_OPTIONS}
+                        value={field.value}
+                        onChange={field.onChange}
+                        error={errors.productLine?.message}
+                      />
+                    )}
                   />
 
                   <button
