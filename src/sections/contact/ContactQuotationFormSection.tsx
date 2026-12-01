@@ -14,6 +14,7 @@ import {
   ShieldCheck,
   Zap,
 } from 'lucide-react';
+import { ActionButton } from '../../components/common/ActionButton';
 import { FileUploadDropzone } from '../../components/common/FileUploadDropzone';
 import { FormInput, FormTextarea } from '../../components/common/FormField';
 import { FadeInView } from '../../components/common/MotionPrimitives';
@@ -87,13 +88,13 @@ export function ContactQuotationFormSection() {
                     Thank you, <strong className="text-[#0f2482]">{submitted.fullName}</strong>. Your request for{' '}
                     <strong className="text-[#0f2482]">{submitted.organization}</strong> has been received. Our Kampala desk will issue your official quotation within 24 business hours.
                   </p>
-                  <button
-                    type="button"
+                  <ActionButton
+                    variant="gold"
                     onClick={() => setSubmitted(null)}
-                    className="mt-6 rounded-[6px] bg-[#e8c265] px-6 py-2.5 font-[var(--font-body)] text-[14px] font-bold text-[#251a00] transition-colors hover:bg-[#ddb552]"
+                    className="mt-6 !rounded-[6px] px-6"
                   >
                     Submit Another Request
-                  </button>
+                  </ActionButton>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4 sm:gap-5" noValidate>
@@ -280,14 +281,17 @@ export function ContactQuotationFormSection() {
 
                   {/* Row 7: Submit CTA & SLA */}
                   <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:gap-4">
-                    <button
+                    <ActionButton
                       type="submit"
-                      disabled={isSubmitting}
-                      className="inline-flex h-[44px] w-full items-center justify-center gap-2 rounded-[6px] bg-[#e8c265] px-6 font-[var(--font-body)] text-[14px] font-bold text-[#251a00] shadow-xs transition-colors hover:bg-[#ddb552] disabled:opacity-70 cursor-pointer sm:w-auto"
+                      variant="gold"
+                      icon={Play}
+                      iconPosition="right"
+                      iconClassName="size-3 shrink-0 fill-[#251a00] text-[#251a00]"
+                      isLoading={isSubmitting}
+                      className="w-full !rounded-[6px] px-6 sm:w-auto"
                     >
-                      <span>Submit Quotation Request</span>
-                      <Play className="size-3 fill-[#251a00] text-[#251a00]" />
-                    </button>
+                      Submit Quotation Request
+                    </ActionButton>
 
                     <div className="flex items-center justify-center gap-1 font-[var(--font-body)] text-[11.5px] text-[#64748b] sm:justify-start sm:text-[12px]">
                       <Zap className="size-3.5 shrink-0 text-[#0f2482]" />

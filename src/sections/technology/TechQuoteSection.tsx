@@ -5,6 +5,7 @@ import { Controller, useForm } from 'react-hook-form';
 import ctaBadgeBoltIcon from '../../assets/icons/technology/cta-badge-bolt.svg';
 import ctaMailIcon from '../../assets/icons/technology/cta-mail.svg';
 import ctaWhatsappIcon from '../../assets/icons/technology/cta-whatsapp.svg';
+import { ActionButton } from '../../components/common/ActionButton';
 import { FormInput } from '../../components/common/FormField';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { SearchableDropdown } from '../../components/common/SearchableDropdown';
@@ -208,13 +209,15 @@ export function TechQuoteSection() {
                     )}
                   />
 
-                  <button
+                  <ActionButton
                     type="submit"
-                    disabled={isSubmitting}
-                    className="mt-1 inline-flex h-[48px] w-full items-center justify-center rounded-[8px] bg-[var(--color-primary)] px-6 font-[var(--font-heading)] text-[16px] font-normal leading-[24px] tracking-[0.16px] text-[var(--color-white)] shadow-[var(--shadow-cta)] transition-colors hover:bg-[var(--color-primary-hover)] disabled:opacity-60 cursor-pointer"
+                    variant="navy"
+                    fullWidth
+                    isLoading={isSubmitting}
+                    className="mt-1 h-[48px]"
                   >
                     Submit Quote Request
-                  </button>
+                  </ActionButton>
                 </form>
               )}
             </div>

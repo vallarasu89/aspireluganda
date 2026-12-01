@@ -9,6 +9,7 @@ import {
   Timer,
   Truck,
 } from 'lucide-react';
+import { ActionButton } from '../../components/common/ActionButton';
 import { FileUploadDropzone } from '../../components/common/FileUploadDropzone';
 import { FormInput, FormTextarea } from '../../components/common/FormField';
 import { FadeInView } from '../../components/common/MotionPrimitives';
@@ -160,13 +161,12 @@ export function EngineeringBoqSection() {
                     <strong className="text-[#0f2482]">{submitted.organization}</strong> and will
                     respond within 24 hours.
                   </p>
-                  <button
-                    type="button"
+                  <ActionButton
                     onClick={() => setSubmitted(null)}
-                    className="mt-6 rounded-[8px] bg-[#17227c] px-5 py-2.5 font-[var(--font-body)] text-[13px] font-bold text-white transition-colors hover:bg-[#111b63] cursor-pointer"
+                    className="mt-6"
                   >
                     Submit Another BOQ
-                  </button>
+                  </ActionButton>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-3.5" noValidate>
@@ -266,14 +266,16 @@ export function EngineeringBoqSection() {
                   />
 
                   {/* Submit Button */}
-                  <button
+                  <ActionButton
                     type="submit"
-                    disabled={isSubmitting}
-                    className="mt-1 inline-flex h-[44px] w-full items-center justify-center gap-2 rounded-[8px] bg-[#17227c] px-5 font-[var(--font-body)] text-[13.5px] font-bold text-white shadow-xs transition-colors hover:bg-[#111b63] active:scale-[0.99] disabled:opacity-70 cursor-pointer"
+                    variant="navy"
+                    icon={SendHorizontal}
+                    fullWidth
+                    isLoading={isSubmitting}
+                    className="mt-1"
                   >
-                    <SendHorizontal className="size-4" />
-                    <span>Submit Specifications for Quotation</span>
-                  </button>
+                    Submit Specifications for Quotation
+                  </ActionButton>
                 </form>
               )}
             </div>

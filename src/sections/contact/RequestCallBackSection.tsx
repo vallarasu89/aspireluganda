@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CheckCircle2, PhoneCall } from 'lucide-react';
+import { ActionButton } from '../../components/common/ActionButton';
 import { FormInput } from '../../components/common/FormField';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { SearchableDropdown } from '../../components/common/SearchableDropdown';
@@ -156,13 +157,15 @@ export function RequestCallBackSection() {
                   </div>
 
                   {/* Submit CTA */}
-                  <button
+                  <ActionButton
                     type="submit"
-                    className="mt-2 inline-flex h-[44px] w-full items-center justify-center gap-2 rounded-[6px] bg-[#e8c265] font-[var(--font-body)] text-[14px] font-bold text-[#251a00] shadow-xs transition-colors hover:bg-[#ddb552] active:scale-[0.99] cursor-pointer"
+                    variant="gold"
+                    icon={PhoneCall}
+                    fullWidth
+                    className="mt-2 !rounded-[6px]"
                   >
-                    <PhoneCall className="size-4" />
-                    <span>Call me back</span>
-                  </button>
+                    Call me back
+                  </ActionButton>
                 </form>
               )}
             </div>
