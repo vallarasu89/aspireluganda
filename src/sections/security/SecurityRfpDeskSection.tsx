@@ -2,6 +2,11 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { CheckCircle2 } from 'lucide-react';
+import {
+  FormInput,
+  FormSelect,
+  FormTextarea,
+} from '../../components/common/FormField';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { Button } from '../../components/ui/Button';
 import {
@@ -86,152 +91,86 @@ export function SecurityRfpDeskSection() {
             ) : (
               <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-5" noValidate>
                 <div className="grid gap-5 sm:grid-cols-2">
-                  <div>
-                    <label
-                      htmlFor="sec-fullName"
-                      className="mb-1.5 block text-[13px] font-semibold text-slate-700"
-                    >
-                      Full Name *
-                    </label>
-                    <input
-                      id="sec-fullName"
-                      type="text"
-                      placeholder="e.g. Samuel Okello"
-                      {...register('fullName')}
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-[14px] text-slate-900 placeholder:text-slate-400 focus:border-[#1a2881] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1a2881]/15"
-                    />
-                    {errors.fullName && (
-                      <p className="mt-1 text-[12px] text-red-600">{errors.fullName.message}</p>
-                    )}
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="sec-organization"
-                      className="mb-1.5 block text-[13px] font-semibold text-slate-700"
-                    >
-                      Company / Organization *
-                    </label>
-                    <input
-                      id="sec-organization"
-                      type="text"
-                      placeholder="e.g. Stanbic Bank / NGO / Site Contractor"
-                      {...register('organization')}
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-[14px] text-slate-900 placeholder:text-slate-400 focus:border-[#1a2881] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1a2881]/15"
-                    />
-                    {errors.organization && (
-                      <p className="mt-1 text-[12px] text-red-600">
-                        {errors.organization.message}
-                      </p>
-                    )}
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="sec-email"
-                      className="mb-1.5 block text-[13px] font-semibold text-slate-700"
-                    >
-                      Work Email Address *
-                    </label>
-                    <input
-                      id="sec-email"
-                      type="email"
-                      placeholder="name@company.co.ug"
-                      {...register('email')}
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-[14px] text-slate-900 placeholder:text-slate-400 focus:border-[#1a2881] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1a2881]/15"
-                    />
-                    {errors.email && (
-                      <p className="mt-1 text-[12px] text-red-600">{errors.email.message}</p>
-                    )}
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="sec-phone"
-                      className="mb-1.5 block text-[13px] font-semibold text-slate-700"
-                    >
-                      Phone / WhatsApp Number *
-                    </label>
-                    <input
-                      id="sec-phone"
-                      type="tel"
-                      placeholder="+256 7XX XXX XXX"
-                      {...register('phone')}
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-[14px] text-slate-900 placeholder:text-slate-400 focus:border-[#1a2881] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1a2881]/15"
-                    />
-                    {errors.phone && (
-                      <p className="mt-1 text-[12px] text-red-600">{errors.phone.message}</p>
-                    )}
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="sec-equipmentRequirement"
-                      className="mb-1.5 block text-[13px] font-semibold text-slate-700"
-                    >
-                      Equipment Requirement *
-                    </label>
-                    <select
-                      id="sec-equipmentRequirement"
-                      {...register('equipmentRequirement')}
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-[14px] text-slate-900 focus:border-[#1a2881] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1a2881]/15"
-                    >
-                      <option value="">Select category...</option>
-                      {EQUIPMENT_REQUIREMENT_OPTIONS.map((opt) => (
-                        <option key={opt} value={opt}>
-                          {opt}
-                        </option>
-                      ))}
-                    </select>
-                    {errors.equipmentRequirement && (
-                      <p className="mt-1 text-[12px] text-red-600">
-                        {errors.equipmentRequirement.message}
-                      </p>
-                    )}
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="sec-procurementTimeline"
-                      className="mb-1.5 block text-[13px] font-semibold text-slate-700"
-                    >
-                      Procurement Timeline
-                    </label>
-                    <select
-                      id="sec-procurementTimeline"
-                      {...register('procurementTimeline')}
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-[14px] text-slate-900 focus:border-[#1a2881] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1a2881]/15"
-                    >
-                      <option value="">Select timeline...</option>
-                      {PROCUREMENT_TIMELINE_OPTIONS.map((opt) => (
-                        <option key={opt} value={opt}>
-                          {opt}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="sec-specifications"
-                    className="mb-1.5 block text-[13px] font-semibold text-slate-700"
-                  >
-                    Equipment Specifications / Quantity / Site Details
-                  </label>
-                  <textarea
-                    id="sec-specifications"
-                    rows={4}
-                    placeholder="Specify camera counts, radio channels, satellite airtime needs, or delivery location..."
-                    {...register('specifications')}
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-[14px] text-slate-900 placeholder:text-slate-400 focus:border-[#1a2881] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1a2881]/15"
+                  <FormInput
+                    id="sec-fullName"
+                    type="text"
+                    variant="tinted"
+                    fieldSize="md"
+                    label="Full Name"
+                    requiredMark
+                    placeholder="e.g. Samuel Okello"
+                    error={errors.fullName?.message}
+                    {...register('fullName')}
                   />
-                  {errors.specifications && (
-                    <p className="mt-1 text-[12px] text-red-600">
-                      {errors.specifications.message}
-                    </p>
-                  )}
+
+                  <FormInput
+                    id="sec-organization"
+                    type="text"
+                    variant="tinted"
+                    fieldSize="md"
+                    label="Company / Organization"
+                    requiredMark
+                    placeholder="e.g. Stanbic Bank / NGO / Site Contractor"
+                    error={errors.organization?.message}
+                    {...register('organization')}
+                  />
+
+                  <FormInput
+                    id="sec-email"
+                    type="email"
+                    variant="tinted"
+                    fieldSize="md"
+                    label="Work Email Address"
+                    requiredMark
+                    placeholder="name@company.co.ug"
+                    error={errors.email?.message}
+                    {...register('email')}
+                  />
+
+                  <FormInput
+                    id="sec-phone"
+                    type="tel"
+                    variant="tinted"
+                    fieldSize="md"
+                    label="Phone / WhatsApp Number"
+                    requiredMark
+                    placeholder="+256 7XX XXX XXX"
+                    error={errors.phone?.message}
+                    {...register('phone')}
+                  />
+
+                  <FormSelect
+                    id="sec-equipmentRequirement"
+                    variant="tinted"
+                    fieldSize="md"
+                    label="Equipment Requirement"
+                    requiredMark
+                    placeholder="Select category..."
+                    options={EQUIPMENT_REQUIREMENT_OPTIONS}
+                    error={errors.equipmentRequirement?.message}
+                    {...register('equipmentRequirement')}
+                  />
+
+                  <FormSelect
+                    id="sec-procurementTimeline"
+                    variant="tinted"
+                    fieldSize="md"
+                    label="Procurement Timeline"
+                    placeholder="Select timeline..."
+                    options={PROCUREMENT_TIMELINE_OPTIONS}
+                    {...register('procurementTimeline')}
+                  />
                 </div>
+
+                <FormTextarea
+                  id="sec-specifications"
+                  variant="tinted"
+                  rows={4}
+                  label="Equipment Specifications / Quantity / Site Details"
+                  placeholder="Specify camera counts, radio channels, satellite airtime needs, or delivery location..."
+                  error={errors.specifications?.message}
+                  {...register('specifications')}
+                />
 
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-2">
                   <div className="flex items-center gap-2 text-[12.5px] text-slate-500">

@@ -15,6 +15,11 @@ import {
   Zap,
 } from 'lucide-react';
 import { FileUploadDropzone } from '../../components/common/FileUploadDropzone';
+import {
+  FormInput,
+  FormSelect,
+  FormTextarea,
+} from '../../components/common/FormField';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { CONTACT_INFO } from '../../constants/navigation';
 import {
@@ -140,163 +145,101 @@ export function ContactQuotationFormSection() {
 
                   {/* Row 1: Full Name & Organization */}
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="fullName"
-                        className="block font-[var(--font-body)] text-[13px] font-semibold text-[#1e293b]"
-                      >
-                        Full Name <span className="text-red-500">*</span>
-                      </label>
-                      <input
-                        id="fullName"
-                        type="text"
-                        {...register('fullName')}
-                        placeholder="e.g., Eng. Sarah Namukasa"
-                        className="mt-1 h-[42px] w-full rounded-[6px] border border-[#e2e8f4] bg-[#f4f6fc] px-3.5 font-[var(--font-body)] text-[13.5px] text-[#1e293b] placeholder:text-[#94a3b8] focus:border-[#0f2482] focus:bg-white focus:outline-none"
-                      />
-                      {errors.fullName && (
-                        <p className="mt-1 font-[var(--font-body)] text-[11.5px] text-red-600">
-                          {errors.fullName.message}
-                        </p>
-                      )}
-                    </div>
+                    <FormInput
+                      id="fullName"
+                      type="text"
+                      variant="tinted"
+                      fieldSize="md"
+                      label="Full Name"
+                      requiredMark
+                      asteriskTone="red"
+                      placeholder="e.g., Eng. Sarah Namukasa"
+                      error={errors.fullName?.message}
+                      {...register('fullName')}
+                    />
 
-                    <div>
-                      <label
-                        htmlFor="organization"
-                        className="block font-[var(--font-body)] text-[13px] font-semibold text-[#1e293b]"
-                      >
-                        Organization / Company Name <span className="text-red-500">*</span>
-                      </label>
-                      <input
-                        id="organization"
-                        type="text"
-                        {...register('organization')}
-                        placeholder="e.g., Kampala Infrastructure Authority Ltd."
-                        className="mt-1 h-[42px] w-full rounded-[6px] border border-[#e2e8f4] bg-[#f4f6fc] px-3.5 font-[var(--font-body)] text-[13.5px] text-[#1e293b] placeholder:text-[#94a3b8] focus:border-[#0f2482] focus:bg-white focus:outline-none"
-                      />
-                      {errors.organization && (
-                        <p className="mt-1 font-[var(--font-body)] text-[11.5px] text-red-600">
-                          {errors.organization.message}
-                        </p>
-                      )}
-                    </div>
+                    <FormInput
+                      id="organization"
+                      type="text"
+                      variant="tinted"
+                      fieldSize="md"
+                      label="Organization / Company Name"
+                      requiredMark
+                      asteriskTone="red"
+                      placeholder="e.g., Kampala Infrastructure Authority Ltd."
+                      error={errors.organization?.message}
+                      {...register('organization')}
+                    />
                   </div>
 
                   {/* Row 2: Official Email & Phone */}
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="email"
-                        className="block font-[var(--font-body)] text-[13px] font-semibold text-[#1e293b]"
-                      >
-                        Official Email Address <span className="text-red-500">*</span>
-                      </label>
-                      <input
-                        id="email"
-                        type="email"
-                        {...register('email')}
-                        placeholder="name@organization.or.ug"
-                        className="mt-1 h-[42px] w-full rounded-[6px] border border-[#e2e8f4] bg-[#f4f6fc] px-3.5 font-[var(--font-body)] text-[13.5px] text-[#1e293b] placeholder:text-[#94a3b8] focus:border-[#0f2482] focus:bg-white focus:outline-none"
-                      />
-                      {errors.email && (
-                        <p className="mt-1 font-[var(--font-body)] text-[11.5px] text-red-600">
-                          {errors.email.message}
-                        </p>
-                      )}
-                    </div>
+                    <FormInput
+                      id="email"
+                      type="email"
+                      variant="tinted"
+                      fieldSize="md"
+                      label="Official Email Address"
+                      requiredMark
+                      asteriskTone="red"
+                      placeholder="name@organization.or.ug"
+                      error={errors.email?.message}
+                      {...register('email')}
+                    />
 
-                    <div>
-                      <label
-                        htmlFor="phone"
-                        className="block font-[var(--font-body)] text-[13px] font-semibold text-[#1e293b]"
-                      >
-                        Phone / WhatsApp Number <span className="text-red-500">*</span>
-                      </label>
-                      <input
-                        id="phone"
-                        type="tel"
-                        {...register('phone')}
-                        placeholder="+256 700 000 000"
-                        className="mt-1 h-[42px] w-full rounded-[6px] border border-[#e2e8f4] bg-[#f4f6fc] px-3.5 font-[var(--font-body)] text-[13.5px] text-[#1e293b] placeholder:text-[#94a3b8] focus:border-[#0f2482] focus:bg-white focus:outline-none"
-                      />
-                      {errors.phone && (
-                        <p className="mt-1 font-[var(--font-body)] text-[11.5px] text-red-600">
-                          {errors.phone.message}
-                        </p>
-                      )}
-                    </div>
+                    <FormInput
+                      id="phone"
+                      type="tel"
+                      variant="tinted"
+                      fieldSize="md"
+                      label="Phone / WhatsApp Number"
+                      requiredMark
+                      asteriskTone="red"
+                      placeholder="+256 700 000 000"
+                      error={errors.phone?.message}
+                      {...register('phone')}
+                    />
                   </div>
 
                   {/* Row 3: Product Category & Location */}
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="category"
-                        className="block font-[var(--font-body)] text-[13px] font-semibold text-[#1e293b]"
-                      >
-                        Primary Product / Service Category <span className="text-red-500">*</span>
-                      </label>
-                      <select
-                        id="category"
-                        {...register('category')}
-                        defaultValue=""
-                        className="mt-1 h-[42px] w-full rounded-[6px] border border-[#e2e8f4] bg-[#f4f6fc] px-3.5 font-[var(--font-body)] text-[13.5px] text-[#1e293b] focus:border-[#0f2482] focus:bg-white focus:outline-none"
-                      >
-                        <option value="" disabled>
-                          Select Category
-                        </option>
-                        {CATEGORY_OPTIONS.map((cat) => (
-                          <option key={cat} value={cat}>
-                            {cat}
-                          </option>
-                        ))}
-                      </select>
-                      {errors.category && (
-                        <p className="mt-1 font-[var(--font-body)] text-[11.5px] text-red-600">
-                          {errors.category.message}
-                        </p>
-                      )}
-                    </div>
+                    <FormSelect
+                      id="category"
+                      variant="tinted"
+                      fieldSize="md"
+                      label="Primary Product / Service Category"
+                      requiredMark
+                      asteriskTone="red"
+                      placeholder="Select Category"
+                      defaultValue=""
+                      options={CATEGORY_OPTIONS}
+                      error={errors.category?.message}
+                      {...register('category')}
+                    />
 
-                    <div>
-                      <label
-                        htmlFor="location"
-                        className="block font-[var(--font-body)] text-[13px] font-semibold text-[#1e293b]"
-                      >
-                        Project / Delivery Location
-                      </label>
-                      <input
-                        id="location"
-                        type="text"
-                        {...register('location')}
-                        placeholder="e.g., Kampala Central, Jinja, or Gulu"
-                        className="mt-1 h-[42px] w-full rounded-[6px] border border-[#e2e8f4] bg-[#f4f6fc] px-3.5 font-[var(--font-body)] text-[13.5px] text-[#1e293b] placeholder:text-[#94a3b8] focus:border-[#0f2482] focus:bg-white focus:outline-none"
-                      />
-                    </div>
+                    <FormInput
+                      id="location"
+                      type="text"
+                      variant="tinted"
+                      fieldSize="md"
+                      label="Project / Delivery Location"
+                      placeholder="e.g., Kampala Central, Jinja, or Gulu"
+                      {...register('location')}
+                    />
                   </div>
 
                   {/* Row 4: Quotation Details / Requirements */}
-                  <div>
-                    <label
-                      htmlFor="requirements"
-                      className="block font-[var(--font-body)] text-[13px] font-semibold text-[#1e293b]"
-                    >
-                      Quotation Details / Item Requirements <span className="text-red-500">*</span>
-                    </label>
-                    <textarea
-                      id="requirements"
-                      rows={4}
-                      {...register('requirements')}
-                      placeholder="Describe items required, estimated quantities, software seat counts, target delivery timeline, or tender reference numbers..."
-                      className="mt-1 w-full rounded-[6px] border border-[#e2e8f4] bg-[#f4f6fc] p-3.5 font-[var(--font-body)] text-[13.5px] text-[#1e293b] placeholder:text-[#94a3b8] focus:border-[#0f2482] focus:bg-white focus:outline-none"
-                    />
-                    {errors.requirements && (
-                      <p className="mt-1 font-[var(--font-body)] text-[11.5px] text-red-600">
-                        {errors.requirements.message}
-                      </p>
-                    )}
-                  </div>
+                  <FormTextarea
+                    id="requirements"
+                    variant="tinted"
+                    rows={4}
+                    label="Quotation Details / Item Requirements"
+                    requiredMark
+                    asteriskTone="red"
+                    placeholder="Describe items required, estimated quantities, software seat counts, target delivery timeline, or tender reference numbers..."
+                    error={errors.requirements?.message}
+                    {...register('requirements')}
+                  />
 
                   {/* Row 5: Document Upload */}
                   <FileUploadDropzone

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import whatsappDeskIcon from '../../assets/icons/whatsapp-desk.svg';
+import { FormInput, FormTextarea } from '../../components/common/FormField';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { Button } from '../../components/ui/Button';
 import { CONTACT_INFO } from '../../constants/navigation';
@@ -124,90 +125,38 @@ export function FinalCtaSection() {
                 noValidate
                 className="mt-4 flex flex-col gap-2"
               >
-                <div className="flex flex-col gap-1">
-                  <label
-                    htmlFor="express-requisition-org"
-                    className="font-[var(--font-body)] text-[12px] font-semibold leading-[16px] tracking-[0.48px] text-[var(--color-muted)]"
-                  >
-                    Full Name / Organization
-                  </label>
-                  <input
-                    id="express-requisition-org"
-                    type="text"
-                    placeholder="e.g. TotalEnergies E&P Uganda"
-                    aria-invalid={Boolean(errors.organization)}
-                    aria-describedby={
-                      errors.organization ? 'error-organization' : undefined
-                    }
-                    {...register('organization')}
-                    className="h-[48px] w-full rounded-[4px] bg-[var(--color-surface-alt)] px-4 font-[var(--font-body)] text-[14px] text-[var(--color-body)] placeholder:text-[var(--color-placeholder)]"
-                  />
-                  {errors.organization ? (
-                    <p
-                      id="error-organization"
-                      role="alert"
-                      className="font-[var(--font-body)] text-[12px] text-red-600"
-                    >
-                      {errors.organization.message}
-                    </p>
-                  ) : null}
-                </div>
+                <FormInput
+                  id="express-requisition-org"
+                  type="text"
+                  variant="tinted"
+                  fieldSize="md"
+                  label="Full Name / Organization"
+                  placeholder="e.g. TotalEnergies E&P Uganda"
+                  error={errors.organization?.message}
+                  {...register('organization')}
+                />
 
-                <div className="flex flex-col gap-1">
-                  <label
-                    htmlFor="express-requisition-email"
-                    className="font-[var(--font-body)] text-[12px] font-semibold leading-[16px] tracking-[0.48px] text-[var(--color-muted)]"
-                  >
-                    Corporate Email Address
-                  </label>
-                  <input
-                    id="express-requisition-email"
-                    type="email"
-                    placeholder="procurement@company.com"
-                    aria-invalid={Boolean(errors.email)}
-                    aria-describedby={errors.email ? 'error-email' : undefined}
-                    {...register('email')}
-                    className="h-[48px] w-full rounded-[4px] bg-[var(--color-surface-alt)] px-4 font-[var(--font-body)] text-[14px] text-[var(--color-body)] placeholder:text-[var(--color-placeholder)]"
-                  />
-                  {errors.email ? (
-                    <p
-                      id="error-email"
-                      role="alert"
-                      className="font-[var(--font-body)] text-[12px] text-red-600"
-                    >
-                      {errors.email.message}
-                    </p>
-                  ) : null}
-                </div>
+                <FormInput
+                  id="express-requisition-email"
+                  type="email"
+                  variant="tinted"
+                  fieldSize="md"
+                  label="Corporate Email Address"
+                  placeholder="procurement@company.com"
+                  error={errors.email?.message}
+                  {...register('email')}
+                />
 
-                <div className="flex flex-col gap-1">
-                  <label
-                    htmlFor="express-requisition-requirements"
-                    className="font-[var(--font-body)] text-[12px] font-semibold leading-[16px] tracking-[0.48px] text-[var(--color-muted)]"
-                  >
-                    Items or Software Required
-                  </label>
-                  <textarea
-                    id="express-requisition-requirements"
-                    rows={3}
-                    placeholder="Specify software seats, quantities or attach BOQ reference..."
-                    aria-invalid={Boolean(errors.requirements)}
-                    aria-describedby={
-                      errors.requirements ? 'error-requirements' : undefined
-                    }
-                    {...register('requirements')}
-                    className="min-h-[90px] w-full resize-y rounded-[4px] bg-[var(--color-surface-alt)] p-3 font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-body)] placeholder:text-[var(--color-placeholder)]"
-                  />
-                  {errors.requirements ? (
-                    <p
-                      id="error-requirements"
-                      role="alert"
-                      className="font-[var(--font-body)] text-[12px] text-red-600"
-                    >
-                      {errors.requirements.message}
-                    </p>
-                  ) : null}
-                </div>
+                <FormTextarea
+                  id="express-requisition-requirements"
+                  variant="tinted"
+                  rows={3}
+                  label="Items or Software Required"
+                  placeholder="Specify software seats, quantities or attach BOQ reference..."
+                  className="min-h-[90px]"
+                  error={errors.requirements?.message}
+                  {...register('requirements')}
+                />
 
                 <div className="pt-2">
                   <Button

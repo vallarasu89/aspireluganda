@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CheckCircle2, PhoneCall } from 'lucide-react';
+import { FormInput, FormSelect } from '../../components/common/FormField';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 
 const TIME_WINDOWS = [
@@ -105,86 +106,52 @@ export function RequestCallBackSection() {
                 <form onSubmit={handleSubmit} className="flex flex-col gap-4">
                   {/* Row 1: Name and Phone */}
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="cb-name"
-                        className="block font-[var(--font-body)] text-[12px] font-semibold text-[#1e293b]"
-                      >
-                        Your Name <span className="text-red-500">*</span>
-                      </label>
-                      <input
-                        id="cb-name"
-                        type="text"
-                        required
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder="e.g., David Mukasa"
-                        className="mt-1 h-[40px] w-full rounded-[6px] border border-[#e2e8f4] bg-[#f4f6fc] px-3 font-[var(--font-body)] text-[13px] text-[#1e293b] placeholder:text-[#94a3b8] focus:border-[#0f2482] focus:bg-white focus:outline-none"
-                      />
-                    </div>
+                    <FormInput
+                      id="cb-name"
+                      type="text"
+                      variant="tinted"
+                      required
+                      requiredMark
+                      asteriskTone="red"
+                      label="Your Name"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="e.g., David Mukasa"
+                    />
 
-                    <div>
-                      <label
-                        htmlFor="cb-phone"
-                        className="block font-[var(--font-body)] text-[12px] font-semibold text-[#1e293b]"
-                      >
-                        Phone Number <span className="text-red-500">*</span>
-                      </label>
-                      <input
-                        id="cb-phone"
-                        type="tel"
-                        required
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+256 700 000 000"
-                        className="mt-1 h-[40px] w-full rounded-[6px] border border-[#e2e8f4] bg-[#f4f6fc] px-3 font-[var(--font-body)] text-[13px] text-[#1e293b] placeholder:text-[#94a3b8] focus:border-[#0f2482] focus:bg-white focus:outline-none"
-                      />
-                    </div>
+                    <FormInput
+                      id="cb-phone"
+                      type="tel"
+                      variant="tinted"
+                      required
+                      requiredMark
+                      asteriskTone="red"
+                      label="Phone Number"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="+256 700 000 000"
+                    />
                   </div>
 
                   {/* Row 2: Best Time to Call and Topic */}
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="cb-time"
-                        className="block font-[var(--font-body)] text-[12px] font-semibold text-[#1e293b]"
-                      >
-                        Best Time to Call
-                      </label>
-                      <select
-                        id="cb-time"
-                        value={timeWindow}
-                        onChange={(e) => setTimeWindow(e.target.value)}
-                        className="mt-1 h-[40px] w-full rounded-[6px] border border-[#e2e8f4] bg-[#f4f6fc] px-3 font-[var(--font-body)] text-[13px] text-[#1e293b] focus:border-[#0f2482] focus:bg-white focus:outline-none"
-                      >
-                        {TIME_WINDOWS.map((win) => (
-                          <option key={win} value={win}>
-                            {win}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
+                    <FormSelect
+                      id="cb-time"
+                      variant="tinted"
+                      label="Best Time to Call"
+                      value={timeWindow}
+                      onChange={(e) => setTimeWindow(e.target.value)}
+                      options={TIME_WINDOWS}
+                    />
 
-                    <div>
-                      <label
-                        htmlFor="cb-topic"
-                        className="block font-[var(--font-body)] text-[12px] font-semibold text-[#1e293b]"
-                      >
-                        Topic / Subject
-                      </label>
-                      <select
-                        id="cb-topic"
-                        value={topic}
-                        onChange={(e) => setTopic(e.target.value)}
-                        className="mt-1 h-[40px] w-full rounded-[6px] border border-[#e2e8f4] bg-[#f4f6fc] px-3 font-[var(--font-body)] text-[13px] text-[#1e293b] focus:border-[#0f2482] focus:bg-white focus:outline-none"
-                      >
-                        {TOPIC_OPTIONS.map((top) => (
-                          <option key={top} value={top}>
-                            {top}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
+                    <FormSelect
+                      id="cb-topic"
+                      variant="tinted"
+                      label="Topic / Subject"
+                      value={topic}
+                      onChange={(e) => setTopic(e.target.value)}
+                      options={TOPIC_OPTIONS}
+                    />
                   </div>
 
                   {/* Submit CTA */}

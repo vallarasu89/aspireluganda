@@ -5,6 +5,7 @@ import boqCheckIcon from '../../assets/icons/construction/boq-check.svg';
 import boqFormatsIcon from '../../assets/icons/construction/boq-formats.svg';
 import boqSubmitMailIcon from '../../assets/icons/construction/boq-submit-mail.svg';
 import { FileUploadDropzone } from '../../components/common/FileUploadDropzone';
+import { FormInput } from '../../components/common/FormField';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { Button } from '../../components/ui/Button';
 import {
@@ -144,105 +145,68 @@ export function ProjectSupplyBoqSection() {
 
             <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="flex flex-col gap-1.5">
-                  <label
-                    htmlFor="boq-company"
-                    className="font-[var(--font-body)] text-[13px] font-semibold text-[var(--color-ink-dark)]"
-                  >
-                    Company / Contractor Name *
-                  </label>
-                  <input
-                    id="boq-company"
-                    type="text"
-                    placeholder="e.g. Nile Civil Works Ltd"
-                    {...register('companyName')}
-                    className="h-11 rounded-[10px] border border-[var(--color-surface-tint)] bg-[var(--color-surface-alt)] px-3.5 font-[var(--font-body)] text-[14px] text-[var(--color-ink-dark)] outline-none transition-colors focus:border-[var(--color-primary)]"
-                  />
-                  {errors.companyName && (
-                    <span className="text-[12px] text-red-600">{errors.companyName.message}</span>
-                  )}
-                </div>
+                <FormInput
+                  id="boq-company"
+                  type="text"
+                  variant="tinted"
+                  fieldSize="md"
+                  label="Company / Contractor Name"
+                  requiredMark
+                  placeholder="e.g. Nile Civil Works Ltd"
+                  error={errors.companyName?.message}
+                  {...register('companyName')}
+                />
 
-                <div className="flex flex-col gap-1.5">
-                  <label
-                    htmlFor="boq-contact"
-                    className="font-[var(--font-body)] text-[13px] font-semibold text-[var(--color-ink-dark)]"
-                  >
-                    Contact Person *
-                  </label>
-                  <input
-                    id="boq-contact"
-                    type="text"
-                    placeholder="e.g. Eng. Samuel Kato"
-                    {...register('contactPerson')}
-                    className="h-11 rounded-[10px] border border-[var(--color-surface-tint)] bg-[var(--color-surface-alt)] px-3.5 font-[var(--font-body)] text-[14px] text-[var(--color-ink-dark)] outline-none transition-colors focus:border-[var(--color-primary)]"
-                  />
-                  {errors.contactPerson && (
-                    <span className="text-[12px] text-red-600">
-                      {errors.contactPerson.message}
-                    </span>
-                  )}
-                </div>
+                <FormInput
+                  id="boq-contact"
+                  type="text"
+                  variant="tinted"
+                  fieldSize="md"
+                  label="Contact Person"
+                  requiredMark
+                  placeholder="e.g. Eng. Samuel Kato"
+                  error={errors.contactPerson?.message}
+                  {...register('contactPerson')}
+                />
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="flex flex-col gap-1.5">
-                  <label
-                    htmlFor="boq-email"
-                    className="font-[var(--font-body)] text-[13px] font-semibold text-[var(--color-ink-dark)]"
-                  >
-                    Work Email *
-                  </label>
-                  <input
-                    id="boq-email"
-                    type="email"
-                    placeholder="procurement@company.ug"
-                    {...register('email')}
-                    className="h-11 rounded-[10px] border border-[var(--color-surface-tint)] bg-[var(--color-surface-alt)] px-3.5 font-[var(--font-body)] text-[14px] text-[var(--color-ink-dark)] outline-none transition-colors focus:border-[var(--color-primary)]"
-                  />
-                  {errors.email && (
-                    <span className="text-[12px] text-red-600">{errors.email.message}</span>
-                  )}
-                </div>
-
-                <div className="flex flex-col gap-1.5">
-                  <label
-                    htmlFor="boq-phone"
-                    className="font-[var(--font-body)] text-[13px] font-semibold text-[var(--color-ink-dark)]"
-                  >
-                    Phone / WhatsApp *
-                  </label>
-                  <input
-                    id="boq-phone"
-                    type="tel"
-                    placeholder="+256 7XX XXX XXX"
-                    {...register('phone')}
-                    className="h-11 rounded-[10px] border border-[var(--color-surface-tint)] bg-[var(--color-surface-alt)] px-3.5 font-[var(--font-body)] text-[14px] text-[var(--color-ink-dark)] outline-none transition-colors focus:border-[var(--color-primary)]"
-                  />
-                  {errors.phone && (
-                    <span className="text-[12px] text-red-600">{errors.phone.message}</span>
-                  )}
-                </div>
-              </div>
-
-              <div className="flex flex-col gap-1.5">
-                <label
-                  htmlFor="boq-location"
-                  className="font-[var(--font-body)] text-[13px] font-semibold text-[var(--color-ink-dark)]"
-                >
-                  Project Site Location *
-                </label>
-                <input
-                  id="boq-location"
-                  type="text"
-                  placeholder="e.g. Kampala-Jinja Corridor / Hoima"
-                  {...register('location')}
-                  className="h-11 rounded-[10px] border border-[var(--color-surface-tint)] bg-[var(--color-surface-alt)] px-3.5 font-[var(--font-body)] text-[14px] text-[var(--color-ink-dark)] outline-none transition-colors focus:border-[var(--color-primary)]"
+                <FormInput
+                  id="boq-email"
+                  type="email"
+                  variant="tinted"
+                  fieldSize="md"
+                  label="Work Email"
+                  requiredMark
+                  placeholder="procurement@company.ug"
+                  error={errors.email?.message}
+                  {...register('email')}
                 />
-                {errors.location && (
-                  <span className="text-[12px] text-red-600">{errors.location.message}</span>
-                )}
+
+                <FormInput
+                  id="boq-phone"
+                  type="tel"
+                  variant="tinted"
+                  fieldSize="md"
+                  label="Phone / WhatsApp"
+                  requiredMark
+                  placeholder="+256 7XX XXX XXX"
+                  error={errors.phone?.message}
+                  {...register('phone')}
+                />
               </div>
+
+              <FormInput
+                id="boq-location"
+                type="text"
+                variant="tinted"
+                fieldSize="md"
+                label="Project Site Location"
+                requiredMark
+                placeholder="e.g. Kampala-Jinja Corridor / Hoima"
+                error={errors.location?.message}
+                {...register('location')}
+              />
 
               {/* Category Checkboxes */}
               <div className="flex flex-col gap-2">

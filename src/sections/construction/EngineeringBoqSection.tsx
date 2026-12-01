@@ -10,6 +10,11 @@ import {
   Truck,
 } from 'lucide-react';
 import { FileUploadDropzone } from '../../components/common/FileUploadDropzone';
+import {
+  FormInput,
+  FormSelect,
+  FormTextarea,
+} from '../../components/common/FormField';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import {
   boqFastTrackSchema,
@@ -169,136 +174,68 @@ export function EngineeringBoqSection() {
                 <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-3.5" noValidate>
                   {/* Row 1: Contact Name & Organization */}
                   <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="boq-contactName"
-                        className="block font-[var(--font-body)] text-[11.5px] font-semibold text-[#1e293b]"
-                      >
-                        Contact Name <span className="text-[#0f2482]">*</span>
-                      </label>
-                      <input
-                        id="boq-contactName"
-                        type="text"
-                        {...register('contactName')}
-                        placeholder="Eng. Robert Mukasa"
-                        className="mt-1 h-[38px] w-full rounded-[6px] border border-[#e2e8f5] bg-white px-3 font-[var(--font-body)] text-[12.5px] text-[#1e293b] placeholder:text-[#94a3b8] focus:border-[#17227c] focus:outline-none"
-                      />
-                      {errors.contactName && (
-                        <p className="mt-1 font-[var(--font-body)] text-[11px] text-red-600">
-                          {errors.contactName.message}
-                        </p>
-                      )}
-                    </div>
+                    <FormInput
+                      id="boq-contactName"
+                      type="text"
+                      label="Contact Name"
+                      requiredMark
+                      placeholder="Eng. Robert Mukasa"
+                      error={errors.contactName?.message}
+                      {...register('contactName')}
+                    />
 
-                    <div>
-                      <label
-                        htmlFor="boq-organization"
-                        className="block font-[var(--font-body)] text-[11.5px] font-semibold text-[#1e293b]"
-                      >
-                        Organization / Contractor <span className="text-[#0f2482]">*</span>
-                      </label>
-                      <input
-                        id="boq-organization"
-                        type="text"
-                        {...register('organization')}
-                        placeholder="e.g. Dott Services Ltd"
-                        className="mt-1 h-[38px] w-full rounded-[6px] border border-[#e2e8f5] bg-white px-3 font-[var(--font-body)] text-[12.5px] text-[#1e293b] placeholder:text-[#94a3b8] focus:border-[#17227c] focus:outline-none"
-                      />
-                      {errors.organization && (
-                        <p className="mt-1 font-[var(--font-body)] text-[11px] text-red-600">
-                          {errors.organization.message}
-                        </p>
-                      )}
-                    </div>
+                    <FormInput
+                      id="boq-organization"
+                      type="text"
+                      label="Organization / Contractor"
+                      requiredMark
+                      placeholder="e.g. Dott Services Ltd"
+                      error={errors.organization?.message}
+                      {...register('organization')}
+                    />
                   </div>
 
                   {/* Row 2: Corporate Email & Phone */}
                   <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="boq-email"
-                        className="block font-[var(--font-body)] text-[11.5px] font-semibold text-[#1e293b]"
-                      >
-                        Official Corporate Email <span className="text-[#0f2482]">*</span>
-                      </label>
-                      <input
-                        id="boq-email"
-                        type="email"
-                        {...register('email')}
-                        placeholder="rmukasa@company.ug"
-                        className="mt-1 h-[38px] w-full rounded-[6px] border border-[#e2e8f5] bg-white px-3 font-[var(--font-body)] text-[12.5px] text-[#1e293b] placeholder:text-[#94a3b8] focus:border-[#17227c] focus:outline-none"
-                      />
-                      {errors.email && (
-                        <p className="mt-1 font-[var(--font-body)] text-[11px] text-red-600">
-                          {errors.email.message}
-                        </p>
-                      )}
-                    </div>
+                    <FormInput
+                      id="boq-email"
+                      type="email"
+                      label="Official Corporate Email"
+                      requiredMark
+                      placeholder="rmukasa@company.ug"
+                      error={errors.email?.message}
+                      {...register('email')}
+                    />
 
-                    <div>
-                      <label
-                        htmlFor="boq-phone"
-                        className="block font-[var(--font-body)] text-[11.5px] font-semibold text-[#1e293b]"
-                      >
-                        Phone Number / WhatsApp <span className="text-[#0f2482]">*</span>
-                      </label>
-                      <input
-                        id="boq-phone"
-                        type="tel"
-                        {...register('phone')}
-                        placeholder="+256 700 000 000"
-                        className="mt-1 h-[38px] w-full rounded-[6px] border border-[#e2e8f5] bg-white px-3 font-[var(--font-body)] text-[12.5px] text-[#1e293b] placeholder:text-[#94a3b8] focus:border-[#17227c] focus:outline-none"
-                      />
-                      {errors.phone && (
-                        <p className="mt-1 font-[var(--font-body)] text-[11px] text-red-600">
-                          {errors.phone.message}
-                        </p>
-                      )}
-                    </div>
+                    <FormInput
+                      id="boq-phone"
+                      type="tel"
+                      label="Phone Number / WhatsApp"
+                      requiredMark
+                      placeholder="+256 700 000 000"
+                      error={errors.phone?.message}
+                      {...register('phone')}
+                    />
                   </div>
 
                   {/* Row 3: Procurement Scope & Project Delivery Location */}
                   <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="boq-scope"
-                        className="block font-[var(--font-body)] text-[11.5px] font-semibold text-[#1e293b]"
-                      >
-                        Procurement Scope <span className="text-[#0f2482]">*</span>
-                      </label>
-                      <select
-                        id="boq-scope"
-                        {...register('procurementScope')}
-                        className="mt-1 h-[38px] w-full rounded-[6px] border border-[#e2e8f5] bg-white px-2.5 font-[var(--font-body)] text-[12.5px] font-medium text-[#1e293b] focus:border-[#17227c] focus:outline-none"
-                      >
-                        {SCOPE_OPTIONS.map((scope) => (
-                          <option key={scope} value={scope}>
-                            {scope}
-                          </option>
-                        ))}
-                      </select>
-                      {errors.procurementScope && (
-                        <p className="mt-1 font-[var(--font-body)] text-[11px] text-red-600">
-                          {errors.procurementScope.message}
-                        </p>
-                      )}
-                    </div>
+                    <FormSelect
+                      id="boq-scope"
+                      label="Procurement Scope"
+                      requiredMark
+                      options={SCOPE_OPTIONS}
+                      error={errors.procurementScope?.message}
+                      {...register('procurementScope')}
+                    />
 
-                    <div>
-                      <label
-                        htmlFor="boq-location"
-                        className="block font-[var(--font-body)] text-[11.5px] font-semibold text-[#1e293b]"
-                      >
-                        Project Delivery Location
-                      </label>
-                      <input
-                        id="boq-location"
-                        type="text"
-                        {...register('deliveryLocation')}
-                        placeholder="e.g. Kampala / Jinja Expressway"
-                        className="mt-1 h-[38px] w-full rounded-[6px] border border-[#e2e8f5] bg-white px-3 font-[var(--font-body)] text-[12.5px] text-[#1e293b] placeholder:text-[#94a3b8] focus:border-[#17227c] focus:outline-none"
-                      />
-                    </div>
+                    <FormInput
+                      id="boq-location"
+                      type="text"
+                      label="Project Delivery Location"
+                      placeholder="e.g. Kampala / Jinja Expressway"
+                      {...register('deliveryLocation')}
+                    />
                   </div>
 
                   {/* Row 4: Reusable Dashed BOQ File Upload Dropzone */}
@@ -314,21 +251,14 @@ export function EngineeringBoqSection() {
                   />
 
                   {/* Row 5: Additional Notes */}
-                  <div>
-                    <label
-                      htmlFor="boq-notes"
-                      className="block font-[var(--font-body)] text-[11.5px] font-semibold text-[#1e293b]"
-                    >
-                      Additional Notes or Tender Specifications
-                    </label>
-                    <textarea
-                      id="boq-notes"
-                      rows={3}
-                      {...register('notes')}
-                      placeholder="Specify required license seats, bitumen volume grades, or tender deadline..."
-                      className="mt-1 w-full resize-none rounded-[6px] border border-[#e2e8f5] bg-white p-3 font-[var(--font-body)] text-[12.5px] text-[#1e293b] placeholder:text-[#94a3b8] focus:border-[#17227c] focus:outline-none"
-                    />
-                  </div>
+                  <FormTextarea
+                    id="boq-notes"
+                    label="Additional Notes or Tender Specifications"
+                    rows={3}
+                    placeholder="Specify required license seats, bitumen volume grades, or tender deadline..."
+                    className="resize-none"
+                    {...register('notes')}
+                  />
 
                   {/* Submit Button */}
                   <button

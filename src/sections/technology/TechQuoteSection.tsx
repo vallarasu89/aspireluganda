@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import ctaBadgeBoltIcon from '../../assets/icons/technology/cta-badge-bolt.svg';
 import ctaMailIcon from '../../assets/icons/technology/cta-mail.svg';
 import ctaWhatsappIcon from '../../assets/icons/technology/cta-whatsapp.svg';
+import { FormInput, FormSelect } from '../../components/common/FormField';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { Button } from '../../components/ui/Button';
 import { CONTACT_INFO } from '../../constants/navigation';
@@ -153,99 +154,50 @@ export function TechQuoteSection() {
                   noValidate
                   className="flex flex-col gap-3"
                 >
-                  <div className="flex flex-col gap-1">
-                    <label
-                      htmlFor="tech-org"
-                      className="font-[var(--font-body)] text-[12px] font-semibold leading-[16px] tracking-[0.48px] text-[var(--color-muted)]"
-                    >
-                      Organization / Company Name
-                    </label>
-                    <input
-                      id="tech-org"
-                      type="text"
-                      placeholder="e.g. Uganda National Roads Authority"
-                      aria-invalid={errors.organization ? 'true' : 'false'}
-                      {...register('organization')}
-                      className="h-[44px] w-full rounded-[4px] bg-[var(--color-surface)] px-4 font-[var(--font-body)] text-[14px] text-[var(--color-ink-dark)] shadow-[var(--shadow-sm)] placeholder:text-[var(--color-placeholder)] focus:outline-2 focus:outline-[var(--color-primary)]"
-                    />
-                    {errors.organization ? (
-                      <p role="alert" className="text-[12px] text-[#c62828]">
-                        {errors.organization.message}
-                      </p>
-                    ) : null}
-                  </div>
+                  <FormInput
+                    id="tech-org"
+                    type="text"
+                    variant="white"
+                    fieldSize="md"
+                    label="Organization / Company Name"
+                    placeholder="e.g. Uganda National Roads Authority"
+                    error={errors.organization?.message}
+                    {...register('organization')}
+                  />
 
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    <div className="flex flex-col gap-1">
-                      <label
-                        htmlFor="tech-contact"
-                        className="font-[var(--font-body)] text-[12px] font-semibold leading-[16px] tracking-[0.48px] text-[var(--color-muted)]"
-                      >
-                        Contact Person
-                      </label>
-                      <input
-                        id="tech-contact"
-                        type="text"
-                        placeholder="Full Name"
-                        aria-invalid={errors.contactPerson ? 'true' : 'false'}
-                        {...register('contactPerson')}
-                        className="h-[44px] w-full rounded-[4px] bg-[var(--color-surface)] px-4 font-[var(--font-body)] text-[14px] text-[var(--color-ink-dark)] shadow-[var(--shadow-sm)] placeholder:text-[var(--color-placeholder)] focus:outline-2 focus:outline-[var(--color-primary)]"
-                      />
-                      {errors.contactPerson ? (
-                        <p role="alert" className="text-[12px] text-[#c62828]">
-                          {errors.contactPerson.message}
-                        </p>
-                      ) : null}
-                    </div>
+                    <FormInput
+                      id="tech-contact"
+                      type="text"
+                      variant="white"
+                      fieldSize="md"
+                      label="Contact Person"
+                      placeholder="Full Name"
+                      error={errors.contactPerson?.message}
+                      {...register('contactPerson')}
+                    />
 
-                    <div className="flex flex-col gap-1">
-                      <label
-                        htmlFor="tech-phone"
-                        className="font-[var(--font-body)] text-[12px] font-semibold leading-[16px] tracking-[0.48px] text-[var(--color-muted)]"
-                      >
-                        Phone / WhatsApp
-                      </label>
-                      <input
-                        id="tech-phone"
-                        type="tel"
-                        placeholder="+256 7..."
-                        aria-invalid={errors.phone ? 'true' : 'false'}
-                        {...register('phone')}
-                        className="h-[44px] w-full rounded-[4px] bg-[var(--color-surface)] px-4 font-[var(--font-body)] text-[14px] text-[var(--color-ink-dark)] shadow-[var(--shadow-sm)] placeholder:text-[var(--color-placeholder)] focus:outline-2 focus:outline-[var(--color-primary)]"
-                      />
-                      {errors.phone ? (
-                        <p role="alert" className="text-[12px] text-[#c62828]">
-                          {errors.phone.message}
-                        </p>
-                      ) : null}
-                    </div>
+                    <FormInput
+                      id="tech-phone"
+                      type="tel"
+                      variant="white"
+                      fieldSize="md"
+                      label="Phone / WhatsApp"
+                      placeholder="+256 7..."
+                      error={errors.phone?.message}
+                      {...register('phone')}
+                    />
                   </div>
 
-                  <div className="flex flex-col gap-1">
-                    <label
-                      htmlFor="tech-product-line"
-                      className="font-[var(--font-body)] text-[12px] font-semibold leading-[16px] tracking-[0.48px] text-[var(--color-muted)]"
-                    >
-                      Required Products or Software Lines
-                    </label>
-                    <select
-                      id="tech-product-line"
-                      aria-invalid={errors.productLine ? 'true' : 'false'}
-                      {...register('productLine')}
-                      className="h-[44px] w-full rounded-[4px] bg-[var(--color-surface)] px-4 font-[var(--font-body)] text-[14px] text-[var(--color-ink-dark)] shadow-[var(--shadow-xs)] focus:outline-2 focus:outline-[var(--color-primary)]"
-                    >
-                      {TECH_QUOTE_PRODUCT_OPTIONS.map((option) => (
-                        <option key={option} value={option}>
-                          {option}
-                        </option>
-                      ))}
-                    </select>
-                    {errors.productLine ? (
-                      <p role="alert" className="text-[12px] text-[#c62828]">
-                        {errors.productLine.message}
-                      </p>
-                    ) : null}
-                  </div>
+                  <FormSelect
+                    id="tech-product-line"
+                    variant="white"
+                    fieldSize="md"
+                    label="Required Products or Software Lines"
+                    options={TECH_QUOTE_PRODUCT_OPTIONS}
+                    error={errors.productLine?.message}
+                    {...register('productLine')}
+                  />
 
                   <button
                     type="submit"

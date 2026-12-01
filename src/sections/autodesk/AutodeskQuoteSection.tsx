@@ -4,6 +4,11 @@ import { useForm } from 'react-hook-form';
 import ctaMailIcon from '../../assets/icons/autodesk/cta-mail.svg';
 import ctaPhoneIcon from '../../assets/icons/autodesk/cta-phone.svg';
 import ctaShieldIcon from '../../assets/icons/autodesk/cta-shield.svg';
+import {
+  FormInput,
+  FormSelect,
+  FormTextarea,
+} from '../../components/common/FormField';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { Button } from '../../components/ui/Button';
 import { CONTACT_INFO } from '../../constants/navigation';
@@ -144,115 +149,65 @@ export function AutodeskQuoteSection() {
                 noValidate
                 className="mt-5 flex flex-col gap-4"
               >
-                <div className="flex flex-col gap-1">
-                  <label
-                    htmlFor="aq-fullName"
-                    className="font-[var(--font-body)] text-[14px] font-medium leading-[20px] tracking-[0.28px] text-[var(--color-muted)]"
-                  >
-                    Full Name &amp; Title
-                  </label>
-                  <input
-                    id="aq-fullName"
-                    type="text"
-                    placeholder="e.g. Eng. Sarah Namukasa"
-                    aria-invalid={Boolean(errors.fullName)}
-                    {...register('fullName')}
-                    className="h-[48px] w-full rounded-[8px] bg-[var(--color-surface-tint-soft)] px-4 font-[var(--font-body)] text-[15px] text-[var(--color-ink-dark)] placeholder:text-[var(--color-placeholder)]"
-                  />
-                  {errors.fullName ? (
-                    <p role="alert" className="text-[12px] text-red-600">
-                      {errors.fullName.message}
-                    </p>
-                  ) : null}
-                </div>
+                <FormInput
+                  id="aq-fullName"
+                  type="text"
+                  variant="tinted"
+                  fieldSize="md"
+                  label="Full Name & Title"
+                  placeholder="e.g. Eng. Sarah Namukasa"
+                  error={errors.fullName?.message}
+                  {...register('fullName')}
+                />
 
-                <div className="flex flex-col gap-1">
-                  <label
-                    htmlFor="aq-company"
-                    className="font-[var(--font-body)] text-[14px] font-medium leading-[20px] tracking-[0.28px] text-[var(--color-muted)]"
-                  >
-                    Company / Organization
-                  </label>
-                  <input
-                    id="aq-company"
-                    type="text"
-                    placeholder="Consultancy or Institution Name"
-                    aria-invalid={Boolean(errors.company)}
-                    {...register('company')}
-                    className="h-[48px] w-full rounded-[8px] bg-[var(--color-surface-tint-soft)] px-4 font-[var(--font-body)] text-[15px] text-[var(--color-ink-dark)] placeholder:text-[var(--color-placeholder)]"
-                  />
-                  {errors.company ? (
-                    <p role="alert" className="text-[12px] text-red-600">
-                      {errors.company.message}
-                    </p>
-                  ) : null}
-                </div>
+                <FormInput
+                  id="aq-company"
+                  type="text"
+                  variant="tinted"
+                  fieldSize="md"
+                  label="Company / Organization"
+                  placeholder="Consultancy or Institution Name"
+                  error={errors.company?.message}
+                  {...register('company')}
+                />
 
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  <div className="flex flex-col gap-1">
-                    <label
-                      htmlFor="aq-phone"
-                      className="font-[var(--font-body)] text-[14px] font-medium leading-[20px] tracking-[0.28px] text-[var(--color-muted)]"
-                    >
-                      Phone / WhatsApp
-                    </label>
-                    <input
-                      id="aq-phone"
-                      type="tel"
-                      placeholder="+256 700 000000"
-                      aria-invalid={Boolean(errors.phone)}
-                      {...register('phone')}
-                      className="h-[48px] w-full rounded-[8px] bg-[var(--color-surface-tint-soft)] px-4 font-[var(--font-body)] text-[15px] text-[var(--color-ink-dark)] placeholder:text-[var(--color-placeholder)]"
-                    />
-                    {errors.phone ? (
-                      <p role="alert" className="text-[12px] text-red-600">
-                        {errors.phone.message}
-                      </p>
-                    ) : null}
-                  </div>
-
-                  <div className="flex flex-col gap-1">
-                    <label
-                      htmlFor="aq-collection"
-                      className="font-[var(--font-body)] text-[14px] font-medium leading-[20px] tracking-[0.28px] text-[var(--color-muted)]"
-                    >
-                      Software Collection
-                    </label>
-                    <select
-                      id="aq-collection"
-                      {...register('collection')}
-                      className="h-[48px] w-full rounded-[8px] bg-[var(--color-surface-tint-soft)] px-4 font-[var(--font-body)] text-[15px] text-[var(--color-ink-dark)]"
-                    >
-                      <option value="AEC Collection">AEC Collection</option>
-                      <option value="PD&M Collection">PD&amp;M Collection</option>
-                      <option value="Autodesk Forma">Autodesk Forma</option>
-                      <option value="M&E Collection">M&amp;E Collection</option>
-                      <option value="AutoCAD / AutoCAD LT">AutoCAD / AutoCAD LT</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div className="flex flex-col gap-1">
-                  <label
-                    htmlFor="aq-details"
-                    className="font-[var(--font-body)] text-[14px] font-medium leading-[20px] tracking-[0.28px] text-[var(--color-muted)]"
-                  >
-                    Seats / License Requirement Details
-                  </label>
-                  <textarea
-                    id="aq-details"
-                    rows={3}
-                    placeholder="e.g. 5 AEC seats, renewal for Ntinda Kampala office..."
-                    aria-invalid={Boolean(errors.details)}
-                    {...register('details')}
-                    className="min-h-[84px] w-full resize-y rounded-[8px] bg-[var(--color-surface-tint-soft)] p-3 font-[var(--font-body)] text-[15px] leading-[24px] text-[var(--color-ink-dark)] placeholder:text-[var(--color-placeholder)]"
+                  <FormInput
+                    id="aq-phone"
+                    type="tel"
+                    variant="tinted"
+                    fieldSize="md"
+                    label="Phone / WhatsApp"
+                    placeholder="+256 700 000000"
+                    error={errors.phone?.message}
+                    {...register('phone')}
                   />
-                  {errors.details ? (
-                    <p role="alert" className="text-[12px] text-red-600">
-                      {errors.details.message}
-                    </p>
-                  ) : null}
+
+                  <FormSelect
+                    id="aq-collection"
+                    variant="tinted"
+                    fieldSize="md"
+                    label="Software Collection"
+                    options={[
+                      'AEC Collection',
+                      'PD&M Collection',
+                      'Autodesk Forma',
+                      'M&E Collection',
+                      'AutoCAD / AutoCAD LT',
+                    ]}
+                    {...register('collection')}
+                  />
                 </div>
+
+                <FormTextarea
+                  id="aq-details"
+                  variant="tinted"
+                  rows={3}
+                  label="Seats / License Requirement Details"
+                  placeholder="e.g. 5 AEC seats, renewal for Ntinda Kampala office..."
+                  error={errors.details?.message}
+                  {...register('details')}
+                />
 
                 <Button
                   type="submit"

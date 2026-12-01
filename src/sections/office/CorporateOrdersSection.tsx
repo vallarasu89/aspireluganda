@@ -6,6 +6,7 @@ import corpCheckIcon from '../../assets/icons/office/corp-check.svg';
 import corpRfqIcon from '../../assets/icons/office/corp-rfq-icon.svg';
 import corpSendIcon from '../../assets/icons/office/corp-send.svg';
 import corporateOrdersImg from '../../assets/images/office/corporate-orders.png';
+import { FormInput, FormTextarea } from '../../components/common/FormField';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { Button } from '../../components/ui/Button';
 import {
@@ -156,85 +157,51 @@ export function CorporateOrdersSection() {
 
             <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="flex flex-col gap-1">
-                  <label
-                    htmlFor="rfq-org"
-                    className="font-[var(--font-body)] text-[14px] font-medium leading-[20px] tracking-[0.28px] text-[var(--color-muted)]"
-                  >
-                    Company / Organization
-                  </label>
-                  <input
-                    id="rfq-org"
-                    type="text"
-                    placeholder="e.g. Stanbic Bank Uganda / NGO Mission"
-                    {...register('organization')}
-                    className="h-12 rounded-[4px] border border-[var(--color-border)] bg-[var(--color-surface)] px-4 font-[var(--font-body)] text-[15px] text-[var(--color-ink-dark)] placeholder:text-[var(--color-placeholder)] shadow-[var(--shadow-sm)] outline-none focus:border-[var(--color-primary)]"
-                  />
-                  {errors.organization && (
-                    <span className="text-[12px] text-red-600">{errors.organization.message}</span>
-                  )}
-                </div>
+                <FormInput
+                  id="rfq-org"
+                  type="text"
+                  variant="white"
+                  fieldSize="md"
+                  label="Company / Organization"
+                  placeholder="e.g. Stanbic Bank Uganda / NGO Mission"
+                  error={errors.organization?.message}
+                  {...register('organization')}
+                />
 
-                <div className="flex flex-col gap-1">
-                  <label
-                    htmlFor="rfq-officer"
-                    className="font-[var(--font-body)] text-[14px] font-medium leading-[20px] tracking-[0.28px] text-[var(--color-muted)]"
-                  >
-                    Contact Officer Name
-                  </label>
-                  <input
-                    id="rfq-officer"
-                    type="text"
-                    placeholder="Full Name"
-                    {...register('contactOfficer')}
-                    className="h-12 rounded-[4px] border border-[var(--color-border)] bg-[var(--color-surface)] px-4 font-[var(--font-body)] text-[15px] text-[var(--color-ink-dark)] placeholder:text-[var(--color-placeholder)] shadow-[var(--shadow-sm)] outline-none focus:border-[var(--color-primary)]"
-                  />
-                  {errors.contactOfficer && (
-                    <span className="text-[12px] text-red-600">
-                      {errors.contactOfficer.message}
-                    </span>
-                  )}
-                </div>
+                <FormInput
+                  id="rfq-officer"
+                  type="text"
+                  variant="white"
+                  fieldSize="md"
+                  label="Contact Officer Name"
+                  placeholder="Full Name"
+                  error={errors.contactOfficer?.message}
+                  {...register('contactOfficer')}
+                />
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="flex flex-col gap-1">
-                  <label
-                    htmlFor="rfq-email"
-                    className="font-[var(--font-body)] text-[14px] font-medium leading-[20px] tracking-[0.28px] text-[var(--color-muted)]"
-                  >
-                    Official Email Address
-                  </label>
-                  <input
-                    id="rfq-email"
-                    type="email"
-                    placeholder="name@company.co.ug"
-                    {...register('email')}
-                    className="h-12 rounded-[4px] border border-[var(--color-border)] bg-[var(--color-surface)] px-4 font-[var(--font-body)] text-[15px] text-[var(--color-ink-dark)] placeholder:text-[var(--color-placeholder)] shadow-[var(--shadow-sm)] outline-none focus:border-[var(--color-primary)]"
-                  />
-                  {errors.email && (
-                    <span className="text-[12px] text-red-600">{errors.email.message}</span>
-                  )}
-                </div>
+                <FormInput
+                  id="rfq-email"
+                  type="email"
+                  variant="white"
+                  fieldSize="md"
+                  label="Official Email Address"
+                  placeholder="name@company.co.ug"
+                  error={errors.email?.message}
+                  {...register('email')}
+                />
 
-                <div className="flex flex-col gap-1">
-                  <label
-                    htmlFor="rfq-phone"
-                    className="font-[var(--font-body)] text-[14px] font-medium leading-[20px] tracking-[0.28px] text-[var(--color-muted)]"
-                  >
-                    Phone / WhatsApp Number
-                  </label>
-                  <input
-                    id="rfq-phone"
-                    type="tel"
-                    placeholder="+256 700 000 000"
-                    {...register('phone')}
-                    className="h-12 rounded-[4px] border border-[var(--color-border)] bg-[var(--color-surface)] px-4 font-[var(--font-body)] text-[15px] text-[var(--color-ink-dark)] placeholder:text-[var(--color-placeholder)] shadow-[var(--shadow-sm)] outline-none focus:border-[var(--color-primary)]"
-                  />
-                  {errors.phone && (
-                    <span className="text-[12px] text-red-600">{errors.phone.message}</span>
-                  )}
-                </div>
+                <FormInput
+                  id="rfq-phone"
+                  type="tel"
+                  variant="white"
+                  fieldSize="md"
+                  label="Phone / WhatsApp Number"
+                  placeholder="+256 700 000 000"
+                  error={errors.phone?.message}
+                  {...register('phone')}
+                />
               </div>
 
               <div className="flex flex-col gap-1.5">
@@ -265,24 +232,15 @@ export function CorporateOrdersSection() {
                 )}
               </div>
 
-              <div className="flex flex-col gap-1">
-                <label
-                  htmlFor="rfq-specs"
-                  className="font-[var(--font-body)] text-[14px] font-medium leading-[20px] tracking-[0.28px] text-[var(--color-muted)]"
-                >
-                  Items List &amp; Specifications
-                </label>
-                <textarea
-                  id="rfq-specs"
-                  rows={4}
-                  placeholder="Paste item codes, ream quantities, desk specs, or event date/guest numbers here..."
-                  {...register('specifications')}
-                  className="rounded-[4px] border border-[var(--color-border)] bg-[var(--color-surface)] p-4 font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-ink-dark)] placeholder:text-[var(--color-placeholder)] shadow-[var(--shadow-sm)] outline-none focus:border-[var(--color-primary)]"
-                />
-                {errors.specifications && (
-                  <span className="text-[12px] text-red-600">{errors.specifications.message}</span>
-                )}
-              </div>
+              <FormTextarea
+                id="rfq-specs"
+                variant="white"
+                rows={4}
+                label="Items List & Specifications"
+                placeholder="Paste item codes, ream quantities, desk specs, or event date/guest numbers here..."
+                error={errors.specifications?.message}
+                {...register('specifications')}
+              />
 
               <div className="flex flex-col items-start justify-between gap-4 pt-2 sm:flex-row sm:items-center">
                 <span className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-muted)]">

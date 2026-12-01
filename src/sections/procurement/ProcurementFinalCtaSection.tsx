@@ -7,6 +7,7 @@ import ctaSubmitArrowIcon from '../../assets/icons/procurement/cta-submit-arrow.
 import ctaTurnaroundIcon from '../../assets/icons/procurement/cta-turnaround.svg';
 import ctaWhatsappIcon from '../../assets/icons/procurement/cta-whatsapp.svg';
 import { FileUploadDropzone } from '../../components/common/FileUploadDropzone';
+import { FormInput } from '../../components/common/FormField';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { Button } from '../../components/ui/Button';
 import { CONTACT_INFO } from '../../constants/navigation';
@@ -120,24 +121,16 @@ export function ProcurementFinalCtaSection() {
             )}
 
             <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-4">
-              <div className="flex flex-col gap-1">
-                <label
-                  htmlFor="dispatch-email"
-                  className="font-[var(--font-body)] text-[14px] font-medium leading-[20px] tracking-[0.28px] text-[var(--color-muted)]"
-                >
-                  Work Email / Organization
-                </label>
-                <input
-                  id="dispatch-email"
-                  type="text"
-                  placeholder="procurement@organization.com"
-                  {...register('workEmail')}
-                  className="h-12 rounded-[8px] bg-[var(--color-surface)] px-4 font-[var(--font-body)] text-[14px] text-[var(--color-ink-dark)] placeholder:text-[var(--color-placeholder)] outline-none ring-1 ring-transparent transition-shadow focus:ring-[var(--color-primary)]"
-                />
-                {errors.workEmail && (
-                  <span className="text-[12px] text-red-600">{errors.workEmail.message}</span>
-                )}
-              </div>
+              <FormInput
+                id="dispatch-email"
+                type="text"
+                variant="white"
+                fieldSize="md"
+                label="Work Email / Organization"
+                placeholder="procurement@organization.com"
+                error={errors.workEmail?.message}
+                {...register('workEmail')}
+              />
 
               <FileUploadDropzone
                 label="Attach BOQ / File (PDF, XLSX)"
