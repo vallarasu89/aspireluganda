@@ -1,3 +1,4 @@
+import { ClientPartnerCard } from '../../components/common/ClientPartnerCard';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { CLIENTS_LIST } from '../../constants/homeData';
 
@@ -31,17 +32,13 @@ export function ClientsSection() {
         <FadeInView delay={0.08}>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
             {CLIENTS_LIST.map((client) => (
-              <div
+              <ClientPartnerCard
                 key={client.id}
-                className="flex h-[96px] flex-col items-center justify-center rounded-[4px] bg-[var(--color-surface)] p-2 text-center shadow-[var(--shadow-xs)]"
-              >
-                <p className="font-[var(--font-heading)] text-[16px] font-bold leading-[24px] text-[var(--color-heading)] sm:text-[18px] sm:leading-[26px]">
-                  {client.name}
-                </p>
-                <p className="font-[var(--font-body)] text-[12px] font-semibold leading-[16px] tracking-[0.48px] text-[var(--color-muted)]">
-                  {client.sector}
-                </p>
-              </div>
+                name={client.name}
+                subtitle={client.sector}
+                size="sm"
+                disableAnimation
+              />
             ))}
           </div>
         </FadeInView>
