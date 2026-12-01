@@ -1,10 +1,9 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   CheckCircle2,
   Clock,
-  FileSpreadsheet,
   FileText,
   Lock,
   Mail,
@@ -13,10 +12,9 @@ import {
   Phone,
   Play,
   ShieldCheck,
-  UploadCloud,
-  X,
   Zap,
 } from 'lucide-react';
+import { FileUploadDropzone } from '../../components/common/FileUploadDropzone';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { CONTACT_INFO } from '../../constants/navigation';
 import {
@@ -35,9 +33,7 @@ const CATEGORY_OPTIONS = [
 ];
 
 export function ContactQuotationFormSection() {
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [fileError, setFileError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState<FormalQuotationFormValues | null>(null);
 
   const {
@@ -58,26 +54,6 @@ export function ContactQuotationFormSection() {
       consent: false,
     },
   });
-
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      if (file.size > 10 * 1024 * 1024) {
-        setFileError('File size exceeds the 10MB limit.');
-        return;
-      }
-      setFileError(null);
-      setSelectedFile(file);
-    }
-  };
-
-  const removeFile = () => {
-    setSelectedFile(null);
-    setFileError(null);
-    if (fileInputRef.current) {
-      fileInputRef.current.value = '';
-    }
-  };
 
   const onSubmit = (data: FormalQuotationFormValues) => {
     setSubmitted(data);
@@ -323,66 +299,16 @@ export function ContactQuotationFormSection() {
                   </div>
 
                   {/* Row 5: Document Upload */}
-                  <div>
-                    <label className="block font-[var(--font-body)] text-[13px] font-semibold text-[#1e293b]">
-                      Document Upload (BOQ, RFQ, or Specification Dossier)
-                    </label>
-
-                    <input
-                      ref={fileInputRef}
-                      type="file"
-                      onChange={handleFileChange}
-                      accept=".xlsx,.xls,.pdf,.doc,.docx,.zip"
-                      className="hidden"
-                      id="formal-boq-upload"
-                    />
-
-                    {selectedFile ? (
-                      <div className="mt-1.5 flex items-center justify-between rounded-[8px] border border-[#d8e3fb] bg-[#edf2fc] p-3">
-                        <div className="flex items-center gap-2.5 overflow-hidden">
-                          <FileSpreadsheet className="size-5 shrink-0 text-[#0f2482]" />
-                          <div className="truncate">
-                            <p className="truncate font-[var(--font-body)] text-[13px] font-medium text-[#1e293b]">
-                              {selectedFile.name}
-                            </p>
-                            <p className="font-[var(--font-body)] text-[11px] text-[#64748b]">
-                              {(selectedFile.size / (1024 * 1024)).toFixed(2)} MB
-                            </p>
-                          </div>
-                        </div>
-
-                        <button
-                          type="button"
-                          onClick={removeFile}
-                          className="rounded p-1 text-[#64748b] transition-colors hover:bg-white hover:text-red-500"
-                          title="Remove file"
-                        >
-                          <X className="size-4" />
-                        </button>
-                      </div>
-                    ) : (
-                      <div
-                        onClick={() => fileInputRef.current?.click()}
-                        className="mt-1.5 flex cursor-pointer flex-col items-center justify-center rounded-[8px] bg-[#edf2fc] py-5 px-4 text-center transition-colors hover:bg-[#e4ebfa]"
-                      >
-                        <div className="flex size-9 items-center justify-center rounded-full bg-white shadow-xs text-[#0f2482]">
-                          <UploadCloud className="size-5" />
-                        </div>
-                        <p className="mt-2 font-[var(--font-body)] text-[13px] font-semibold text-[#1e293b]">
-                          Choose file or drag &amp; drop here
-                        </p>
-                        <p className="font-[var(--font-body)] text-[11.5px] text-[#64748b]">
-                          PDF, Excel (XLSX), Word (DOCX) or ZIP • Max 10MB
-                        </p>
-                      </div>
-                    )}
-
-                    {fileError && (
-                      <p className="mt-1 font-[var(--font-body)] text-[11.5px] text-red-600">
-                        {fileError}
-                      </p>
-                    )}
-                  </div>
+                  <FileUploadDropzone
+                    id="formal-boq-upload"
+                    label="Document Upload (BOQ, RFQ, or Specification Dossier)"
+                    labelClassName="block font-[var(--font-body)] text-[13px] font-semibold text-[#1e293b]"
+                    file={selectedFile}
+                    onFileChange={setSelectedFile}
+                    accept=".xlsx,.xls,.pdf,.doc,.docx,.dwg,.dxf,.zip"
+                    maxSizeMB={25}
+                    subtitle="PDF, Excel, Word, or CAD zip up to 25MB"
+                  />
 
                   {/* Row 6: Consent Checkbox */}
                   <div>

@@ -1,10 +1,10 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import boqCheckIcon from '../../assets/icons/construction/boq-check.svg';
 import boqFormatsIcon from '../../assets/icons/construction/boq-formats.svg';
 import boqSubmitMailIcon from '../../assets/icons/construction/boq-submit-mail.svg';
-import boqUploadCloudIcon from '../../assets/icons/construction/boq-upload-cloud.svg';
+import { FileUploadDropzone } from '../../components/common/FileUploadDropzone';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { Button } from '../../components/ui/Button';
 import {
@@ -17,8 +17,7 @@ import {
 } from '../../schemas/constructionBoq';
 
 export function ProjectSupplyBoqSection() {
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const [selectedFileName, setSelectedFileName] = useState<string>('');
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [selectedCategories, setSelectedCategories] = useState<string[]>([
     'Road Signs',
     'Bitumen',
@@ -51,18 +50,11 @@ export function ProjectSupplyBoqSection() {
     setValue('categories', next, { shouldValidate: true });
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      setSelectedFileName(file.name);
-    }
-  };
-
   const onSubmit = (_data: ConstructionBoqFormValues) => {
     setSubmitted(true);
     reset();
     setSelectedCategories(['Road Signs', 'Bitumen']);
-    setSelectedFileName('');
+    setSelectedFile(null);
   };
 
   return (
@@ -283,40 +275,15 @@ export function ProjectSupplyBoqSection() {
               </div>
 
               {/* BOQ File Upload Box */}
-              <div className="flex flex-col gap-1.5">
-                <span className="font-[var(--font-body)] text-[13px] font-semibold text-[var(--color-ink-dark)]">
-                  Attach BOQ Document (Optional)
-                </span>
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept=".xlsx,.xls,.pdf,.csv"
-                  onChange={handleFileChange}
-                  className="sr-only"
-                  aria-label="Upload BOQ file"
-                />
-                <button
-                  type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  className="flex flex-col items-center justify-center gap-2 rounded-[12px] border border-dashed border-[var(--color-primary)]/40 bg-[var(--color-surface-alt)] px-4 py-5 text-center transition-colors hover:border-[var(--color-primary)] hover:bg-[var(--color-surface-tint)]/50"
-                >
-                  <img
-                    src={boqUploadCloudIcon}
-                    alt=""
-                    width={28}
-                    height={22}
-                    aria-hidden="true"
-                  />
-                  <span className="font-[var(--font-body)] text-[14px] font-medium text-[var(--color-ink-dark)]">
-                    {selectedFileName
-                      ? `Selected: ${selectedFileName}`
-                      : 'Click to attach Excel, PDF, or CSV BOQ schedule'}
-                  </span>
-                  <span className="font-[var(--font-body)] text-[12px] text-[var(--color-muted)]">
-                    Max file size 25MB
-                  </span>
-                </button>
-              </div>
+              <FileUploadDropzone
+                label="Attach BOQ Document (Optional)"
+                labelClassName="block font-[var(--font-body)] text-[13px] font-semibold text-[var(--color-ink-dark)]"
+                file={selectedFile}
+                onFileChange={setSelectedFile}
+                accept=".xlsx,.xls,.pdf,.csv,.doc,.docx,.dwg,.dxf,.zip"
+                maxSizeMB={25}
+                subtitle="PDF, Excel, Word, or CAD zip up to 25MB"
+              />
 
               <Button
                 type="submit"

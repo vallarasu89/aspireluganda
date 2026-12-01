@@ -1,16 +1,15 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   CheckCircle2,
-  CloudUpload,
   FileSpreadsheet,
   SendHorizontal,
   ShieldCheck,
   Timer,
   Truck,
-  X,
 } from 'lucide-react';
+import { FileUploadDropzone } from '../../components/common/FileUploadDropzone';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import {
   boqFastTrackSchema,
@@ -46,13 +45,8 @@ const HIGHLIGHTS = [
   },
 ];
 
-const MAX_FILE_SIZE_BYTES = 25 * 1024 * 1024;
-
 export function EngineeringBoqSection() {
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [fileError, setFileError] = useState<string | null>(null);
-  const [isDragging, setIsDragging] = useState(false);
   const [submitted, setSubmitted] = useState<BoqFastTrackFormValues | null>(null);
 
   const {
@@ -73,39 +67,10 @@ export function EngineeringBoqSection() {
     },
   });
 
-  const validateAndAttachFile = (file: File | undefined) => {
-    if (!file) return;
-    if (file.size > MAX_FILE_SIZE_BYTES) {
-      setFileError('File size exceeds the 25MB limit.');
-      return;
-    }
-    setFileError(null);
-    setSelectedFile(file);
-  };
-
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    validateAndAttachFile(e.target.files?.[0]);
-  };
-
-  const handleDrop = (e: React.DragEvent<HTMLButtonElement>) => {
-    e.preventDefault();
-    setIsDragging(false);
-    validateAndAttachFile(e.dataTransfer.files?.[0]);
-  };
-
-  const removeFile = () => {
-    setSelectedFile(null);
-    setFileError(null);
-    if (fileInputRef.current) {
-      fileInputRef.current.value = '';
-    }
-  };
-
   const onSubmit = (data: BoqFastTrackFormValues) => {
     setSubmitted(data);
     reset();
     setSelectedFile(null);
-    setFileError(null);
   };
 
   return (
@@ -336,77 +301,17 @@ export function EngineeringBoqSection() {
                     </div>
                   </div>
 
-                  {/* Row 4: Dashed BOQ File Upload Dropzone */}
-                  <div>
-                    <label
-                      htmlFor="boq-file-input"
-                      className="block font-[var(--font-body)] text-[11.5px] font-semibold text-[#1e293b]"
-                    >
-                      Attach BOQ File, Drawings, or Equipment Spec (.xlsx, .pdf, .dwg)
-                    </label>
-                    <input
-                      ref={fileInputRef}
-                      id="boq-file-input"
-                      type="file"
-                      accept=".pdf,.xlsx,.xls,.doc,.docx,.dwg,.dxf,.zip"
-                      onChange={handleFileChange}
-                      className="sr-only"
-                    />
-
-                    {selectedFile ? (
-                      <div className="mt-1.5 flex items-center justify-between rounded-[8px] border border-[#cbd5e1] bg-white px-3.5 py-3">
-                        <div className="flex items-center gap-2.5 overflow-hidden">
-                          <FileSpreadsheet className="size-5 shrink-0 text-[#17227c]" />
-                          <div className="truncate font-[var(--font-body)]">
-                            <p className="truncate text-[12.5px] font-semibold text-[#0f172a]">
-                              {selectedFile.name}
-                            </p>
-                            <p className="text-[11px] text-[#64748b]">
-                              {(selectedFile.size / (1024 * 1024)).toFixed(2)} MB
-                            </p>
-                          </div>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={removeFile}
-                          aria-label="Remove attached file"
-                          className="flex size-7 shrink-0 items-center justify-center rounded-full text-[#64748b] transition-colors hover:bg-[#f1f5f9] hover:text-red-600 cursor-pointer"
-                        >
-                          <X className="size-4" />
-                        </button>
-                      </div>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => fileInputRef.current?.click()}
-                        onDragOver={(e) => {
-                          e.preventDefault();
-                          setIsDragging(true);
-                        }}
-                        onDragLeave={() => setIsDragging(false)}
-                        onDrop={handleDrop}
-                        className={`mt-1.5 flex w-full flex-col items-center justify-center rounded-[8px] border-2 border-dashed px-4 py-5 text-center transition-colors cursor-pointer ${
-                          isDragging
-                            ? 'border-[#17227c] bg-[#edf2fc]'
-                            : 'border-[#cbd5e1] bg-white hover:border-[#17227c]'
-                        }`}
-                      >
-                        <CloudUpload className="size-6 text-[#17227c]" strokeWidth={2} />
-                        <span className="mt-1.5 font-[var(--font-body)] text-[12.5px] font-semibold text-[#0f172a]">
-                          Click to browse or drop your document here
-                        </span>
-                        <span className="mt-0.5 font-[var(--font-body)] text-[11px] text-[#64748b]">
-                          PDF, Excel, Word, or CAD zip up to 25MB
-                        </span>
-                      </button>
-                    )}
-
-                    {fileError && (
-                      <p className="mt-1 font-[var(--font-body)] text-[11px] text-red-600">
-                        {fileError}
-                      </p>
-                    )}
-                  </div>
+                  {/* Row 4: Reusable Dashed BOQ File Upload Dropzone */}
+                  <FileUploadDropzone
+                    id="boq-file-input"
+                    label="Attach BOQ File, Drawings, or Equipment Spec (.xlsx, .pdf, .dwg)"
+                    labelClassName="block font-[var(--font-body)] text-[11.5px] font-semibold text-[#1e293b]"
+                    file={selectedFile}
+                    onFileChange={setSelectedFile}
+                    accept=".pdf,.xlsx,.xls,.doc,.docx,.dwg,.dxf,.zip"
+                    maxSizeMB={25}
+                    subtitle="PDF, Excel, Word, or CAD zip up to 25MB"
+                  />
 
                   {/* Row 5: Additional Notes */}
                   <div>

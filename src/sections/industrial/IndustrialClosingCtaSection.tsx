@@ -1,9 +1,9 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import ctaBadgeIcon from '../../assets/icons/industrial/cta-badge.svg';
 import ctaSubmitArrowIcon from '../../assets/icons/industrial/cta-submit-arrow.svg';
-import ctaUploadIcon from '../../assets/icons/industrial/cta-upload.svg';
+import { FileUploadDropzone } from '../../components/common/FileUploadDropzone';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { Button } from '../../components/ui/Button';
 import { INDUSTRIAL_QUOTE_CATEGORIES } from '../../constants/industrialData';
@@ -13,8 +13,7 @@ import {
 } from '../../schemas/industrialQuote';
 
 export function IndustrialClosingCtaSection() {
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const [selectedFileName, setSelectedFileName] = useState('');
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
   const {
@@ -33,17 +32,10 @@ export function IndustrialClosingCtaSection() {
     },
   });
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      setSelectedFileName(file.name);
-    }
-  };
-
   const onSubmit = (_data: IndustrialQuoteFormValues) => {
     setSubmitted(true);
     reset();
-    setSelectedFileName('');
+    setSelectedFile(null);
   };
 
   return (
@@ -251,41 +243,15 @@ export function IndustrialClosingCtaSection() {
                 )}
               </div>
 
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept=".pdf,.xlsx,.xls,.doc,.docx,.csv"
-                onChange={handleFileChange}
-                className="sr-only"
-                aria-label="Upload BOQ or RFQ sheet"
+              <FileUploadDropzone
+                label="Upload BOQ / RFQ Sheet (Optional)"
+                labelClassName="block font-[var(--font-body)] text-[14px] font-medium leading-[20px] tracking-[0.28px] text-[var(--color-muted)]"
+                file={selectedFile}
+                onFileChange={setSelectedFile}
+                accept=".pdf,.xlsx,.xls,.doc,.docx,.csv,.zip"
+                maxSizeMB={25}
+                subtitle="PDF, Excel, Word, or CSV up to 25MB"
               />
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                className="flex items-center justify-between gap-3 rounded-[8px] border-2 border-dashed border-[#c6c5d4] bg-[var(--color-surface-alt)] p-3 text-left transition-colors hover:border-[var(--color-primary)] cursor-pointer"
-              >
-                <div className="flex items-center gap-2.5">
-                  <img
-                    src={ctaUploadIcon}
-                    alt=""
-                    width={12.5}
-                    height={20}
-                    aria-hidden="true"
-                    className="shrink-0"
-                  />
-                  <div className="flex flex-col">
-                    <span className="font-[var(--font-body)] text-[12px] font-semibold leading-[16px] tracking-[0.48px] text-[var(--color-ink-dark)]">
-                      {selectedFileName ? `Selected: ${selectedFileName}` : 'Upload BOQ / RFQ Sheet'}
-                    </span>
-                    <span className="font-[var(--font-body)] text-[12px] leading-[18px] text-[var(--color-muted)]">
-                      PDF, Excel, Word (Max 25MB)
-                    </span>
-                  </div>
-                </div>
-                <span className="rounded-[2px] bg-[var(--color-surface)] px-2 py-1 font-[var(--font-body)] text-[12px] font-semibold leading-[16px] tracking-[0.48px] text-[var(--color-primary)] shadow-[var(--shadow-xs)]">
-                  Browse
-                </span>
-              </button>
 
               <Button type="submit" variant="primary" disabled={isSubmitting} className="mt-1 w-full">
                 <span>Submit Quotation Request</span>
