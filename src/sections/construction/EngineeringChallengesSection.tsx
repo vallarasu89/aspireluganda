@@ -61,7 +61,7 @@ export function EngineeringChallengesSection() {
         </FadeInView>
 
         {/* 3 Challenge Cards using Reusable StepCard Component */}
-        <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 sm:gap-6 md:grid-cols-3">
+        <div className="mt-7 grid grid-cols-1 gap-4 sm:mt-10 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
           {CHALLENGES.map((item, index) => (
             <StepCard
               key={item.id}
@@ -71,6 +71,7 @@ export function EngineeringChallengesSection() {
               tagIcon={item.tagIcon}
               tagText={item.tagText}
               delay={index * 0.08}
+              className={index === 2 ? 'md:col-span-2 lg:col-span-1' : ''}
             />
           ))}
         </div>

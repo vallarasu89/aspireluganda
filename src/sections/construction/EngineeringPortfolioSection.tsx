@@ -135,7 +135,7 @@ export function EngineeringPortfolioSection() {
           </div>
 
           {/* Filter Tabs */}
-          <div className="flex flex-wrap items-center gap-1.5 rounded-[10px] bg-[#f2f4fc] p-1.5 sm:gap-2">
+          <div className="grid w-full grid-cols-2 gap-1.5 rounded-[10px] bg-[#f2f4fc] p-1.5 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-2">
             {TABS.map((tab) => {
               const isActive = activeTab === tab.id;
               return (
@@ -143,7 +143,7 @@ export function EngineeringPortfolioSection() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`rounded-[8px] px-3.5 py-2 font-[var(--font-body)] text-[12.5px] sm:text-[13px] font-semibold transition-all cursor-pointer ${
+                  className={`rounded-[8px] px-3 py-2 text-center font-[var(--font-body)] text-[12px] font-semibold transition-all cursor-pointer sm:px-3.5 sm:text-[13px] ${
                     isActive
                       ? 'bg-[#0c1e68] text-white shadow-xs'
                       : 'text-[#555b6e] hover:bg-white/80 hover:text-[#0f2482]'

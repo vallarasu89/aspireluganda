@@ -54,7 +54,7 @@ export function EngineeringWorkflowSection() {
         </FadeInView>
 
         {/* 4-Phase Steps Grid using Reusable ProcessStepItem */}
-        <div className="mt-10 grid grid-cols-1 gap-8 sm:mt-12 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-7">
+        <div className="mt-8 grid grid-cols-1 gap-7 sm:mt-12 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-7">
           {WORKFLOW_STEPS.map((item, index) => (
             <ProcessStepItem
               key={item.step}
@@ -62,6 +62,7 @@ export function EngineeringWorkflowSection() {
               title={item.title}
               description={item.description}
               delay={index * 0.08}
+              className="mx-auto max-w-[340px] sm:max-w-none"
             />
           ))}
         </div>

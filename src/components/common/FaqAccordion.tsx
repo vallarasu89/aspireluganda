@@ -24,6 +24,10 @@ export interface FaqAccordionProps {
   defaultOpenId?: string | null;
   /** Custom max-width class for the accordion list (defaults to max-w-[860px]) */
   maxWidthClass?: string;
+  /** Optional custom CSS classes for the section heading title */
+  titleClassName?: string;
+  /** Optional custom CSS classes for accordion question text */
+  questionClassName?: string;
   /** Custom CSS classes for the container */
   className?: string;
 }
@@ -40,6 +44,8 @@ export function FaqAccordion({
   id,
   defaultOpenId = null,
   maxWidthClass = 'max-w-[860px]',
+  titleClassName = 'mt-2 font-[var(--font-heading)] text-[22px] font-bold leading-tight text-[#0f2482] xs:text-[26px] sm:text-[32px] lg:text-[36px]',
+  questionClassName = 'font-[var(--font-heading)] text-[14px] font-bold leading-[20px] text-[#0f2482] sm:text-[15.5px] sm:leading-[22px]',
   className = '',
 }: FaqAccordionProps) {
   const [openId, setOpenId] = useState<string | null>(defaultOpenId);
@@ -60,11 +66,7 @@ export function FaqAccordion({
             </p>
           )}
 
-          {title && (
-            <h2 className="mt-2 font-[var(--font-heading)] text-[22px] font-bold leading-tight text-[#0f2482] xs:text-[26px] sm:text-[32px] lg:text-[36px]">
-              {title}
-            </h2>
-          )}
+          {title && <h2 className={titleClassName}>{title}</h2>}
 
           {subtitle && (
             <p className="mt-2 max-w-[650px] font-[var(--font-body)] text-[13.5px] leading-[21px] text-[#555b6e] sm:mt-2.5 sm:text-[14.5px] sm:leading-[23px]">
@@ -95,9 +97,7 @@ export function FaqAccordion({
                 onClick={() => toggleItem(item.id)}
                 className="flex w-full items-center justify-between gap-3 p-4 text-left transition-colors hover:bg-[#f8fafd] cursor-pointer sm:gap-4 sm:p-5 sm:px-6"
               >
-                <span className="font-[var(--font-heading)] text-[14px] font-bold leading-[20px] text-[#0f2482] sm:text-[15.5px] sm:leading-[22px]">
-                  {item.question}
-                </span>
+                <span className={questionClassName}>{item.question}</span>
 
                 {/* Smooth slow rotating Chevron */}
                 <motion.div

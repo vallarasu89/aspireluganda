@@ -78,7 +78,7 @@ export function ProductPortfolioCard({
         className={`group flex h-full flex-col overflow-hidden rounded-[14px] border border-[#e2e8f5] bg-white shadow-[0_4px_20px_rgba(17,37,135,0.05)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(17,37,135,0.1)] md:flex-row ${className}`}
       >
         {/* Left Image Showcase with Floating Badge */}
-        <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#edf2fc] md:aspect-auto md:w-1/2">
+        <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#edf2fc] md:aspect-auto md:min-h-[280px] md:w-1/2">
           <img
             src={image}
             alt={imageAlt || title}
@@ -202,8 +202,8 @@ export function ProductPortfolioCard({
       </div>
 
       {/* Card Footer: Left Tag & Right Arrow Button */}
-      <div className="flex items-center justify-between border-t border-[#f1f3f9] px-5 py-3.5 sm:px-6">
-        <div className="flex items-center gap-1.5 font-[var(--font-body)] text-[12px] font-semibold text-[#112587]">
+      <div className="flex items-center justify-between gap-2 border-t border-[#f1f3f9] px-4 py-3.5 sm:px-6">
+        <div className="flex min-w-0 items-center gap-1.5 font-[var(--font-body)] text-[12px] font-semibold text-[#112587]">
           {TagIcon ? <TagIcon className="size-3.5 shrink-0 text-[#112587]" /> : null}
           <span className="truncate">{tagText}</span>
         </div>

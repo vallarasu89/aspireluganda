@@ -72,6 +72,8 @@
 }
 
 @theme {
+  --breakpoint-xs: 30rem;
+
   --color-primary: var(--color-primary);
   --color-primary-hover: var(--color-primary-hover);
   --color-secondary: var(--color-secondary);

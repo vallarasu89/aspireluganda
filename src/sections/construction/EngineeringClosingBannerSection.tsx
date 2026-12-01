@@ -17,7 +17,7 @@ export function EngineeringClosingBannerSection() {
             href="#boq-fast-track"
             variant="navy"
             icon={FileText}
-            className="bg-[#112587] hover:bg-[#0d1d6b] px-5 sm:px-6"
+            className="w-full bg-[#112587] px-5 hover:bg-[#0d1d6b] sm:w-auto sm:px-6"
           >
             Request a Quote
           </ActionButton>
@@ -26,7 +26,7 @@ export function EngineeringClosingBannerSection() {
             href={CONTACT_INFO.whatsappHref}
             variant="whatsapp"
             icon={MessageSquareText}
-            className="px-5 sm:px-6"
+            className="w-full px-5 sm:w-auto sm:px-6"
           >
             WhatsApp Instant Chat
           </ActionButton>

@@ -62,7 +62,7 @@ export function ProjectServiceCard({
   return (
     <FadeInView
       delay={delay}
-      className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-[14px] border border-[#e2e8f5] bg-white p-6 shadow-[0_4px_24px_rgba(17,37,135,0.05)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(17,37,135,0.1)] sm:p-7 md:p-8 lg:p-9 ${className}`}
+      className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-[14px] border border-[#e2e8f5] bg-white p-5 pl-6 shadow-[0_4px_24px_rgba(17,37,135,0.05)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(17,37,135,0.1)] sm:p-7 sm:pl-8 lg:p-9 lg:pl-10 ${className}`}
     >
       {/* 5px Colored Vertical Accent Bar along the Left Edge */}
       <div

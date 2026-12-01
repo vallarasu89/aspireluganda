@@ -86,8 +86,8 @@ export function EngineeringClientsSection() {
           </p>
         </FadeInView>
 
-        {/* 8 Client Cards Grid (4 cols x 2 rows on desktop) */}
-        <div className="mt-10 grid grid-cols-2 gap-3.5 sm:gap-4 md:grid-cols-4 md:gap-5 lg:gap-6">
+        {/* 8 Client Cards Grid (4 cols x 2 rows on desktop, 2 cols on mobile) */}
+        <div className="mt-8 grid grid-cols-2 gap-2.5 xs:gap-3.5 sm:mt-10 sm:gap-4 md:grid-cols-4 md:gap-5 lg:gap-6">
           {CLIENTS.map((client, index) => (
             <ClientPartnerCard
               key={client.id}
@@ -95,24 +95,25 @@ export function EngineeringClientsSection() {
               name={client.name}
               subtitle={client.subtitle}
               delay={index * 0.05}
+              className="!px-2.5 !py-4 xs:!px-3.5 sm:!px-4 sm:!py-6"
             />
           ))}
         </div>
 
         {/* Bottom Compliance & Supplier Registration Banner */}
         <FadeInView delay={0.3} className="mt-8 sm:mt-10">
-          <div className="flex flex-col gap-4 rounded-[14px] border border-[#d6def7] bg-[#eaedff] p-5 shadow-xs sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div className="flex flex-col gap-4 rounded-[14px] border border-[#d6def7] bg-[#eaedff] p-4.5 shadow-xs sm:p-6 md:flex-row md:items-center md:justify-between">
             {/* Left: Badge Icon & Registration Details */}
-            <div className="flex items-center gap-3.5 sm:gap-4">
-              <div className="flex size-11 shrink-0 items-center justify-center rounded-[10px] bg-[#112587] text-white shadow-xs">
-                <BadgeCheck className="size-6" strokeWidth={2.2} />
+            <div className="flex items-start gap-3 xs:items-center sm:gap-4">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-[#112587] text-white shadow-xs sm:size-11">
+                <BadgeCheck className="size-5 sm:size-6" strokeWidth={2.2} />
               </div>
 
               <div>
-                <h3 className="font-[var(--font-heading)] text-[14.5px] font-bold text-[#0f2482] sm:text-[15.5px]">
-                  Registered Public & Private Sector Supplier
+                <h3 className="font-[var(--font-heading)] text-[14px] font-bold text-[#0f2482] sm:text-[15.5px]">
+                  Registered Public &amp; Private Sector Supplier
                 </h3>
-                <p className="mt-0.5 font-[var(--font-body)] text-[12px] text-[#555b6e] sm:text-[12.5px]">
+                <p className="mt-0.5 font-[var(--font-body)] text-[12px] leading-[18px] text-[#555b6e] sm:text-[12.5px]">
                   Compliant with Uganda National Bureau of Standards (UNBS), PPDA registration, and
                   formal URA e-Tax e-Receipt systems.
                 </p>
@@ -120,7 +121,7 @@ export function EngineeringClientsSection() {
             </div>
 
             {/* Right: Institutional Tax & Incorporation Numbers */}
-            <div className="flex shrink-0 items-center gap-4 border-t border-[#d0d9f5] pt-3 font-[var(--font-heading)] text-[12px] font-bold text-[#0f2482] sm:border-t-0 sm:pt-0 sm:text-[13px] sm:gap-6">
+            <div className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-[#d0d9f5] pt-3 font-[var(--font-heading)] text-[12px] font-bold text-[#0f2482] md:border-t-0 md:pt-0 sm:text-[13px] lg:gap-6">
               <span>TIN: 1002634611</span>
               <span>Inc. No: 96353</span>
             </div>
