@@ -146,7 +146,7 @@ export const PROCUREMENT_SOURCE_ITEMS: ProcurementSourceItem[] = [
     description:
       'Backup power generators, fluid control systems, three-phase motors, electrical switchgear, pneumatic tools, and PPE safety ensembles.',
     brands: 'Perkins, Cummins, Schneider',
-    href: '#dispatch',
+    href: '/industrial-supplies',
     image: sourceIndustrialImg,
     imageAlt: 'Industrial heavy supplies and warehouse inventory',
     icon: sourceIndustrialIcon,
@@ -172,7 +172,7 @@ export const PROCUREMENT_SOURCE_ITEMS: ProcurementSourceItem[] = [
     description:
       'Ergonomic workspace desking, heavy-duty commercial shredders, multifunction laser printers, and modular corporate exhibition setups.',
     brands: 'Turnkey Facility Outfitting',
-    href: '#dispatch',
+    href: '/office-home-event',
     image: sourceOfficeImg,
     imageAlt: 'Modern corporate office conference room interior',
     icon: sourceOfficeIcon,
@@ -185,7 +185,7 @@ export const PROCUREMENT_SOURCE_ITEMS: ProcurementSourceItem[] = [
     description:
       'IP optical CCTV arrays, motorized PTZ cameras, biometric turnstiles, walk-through metal detectors, and luggage scanner machines.',
     brands: 'Hikvision, Dahua, ZKTeco',
-    href: '#dispatch',
+    href: '/security-communications',
     image: sourceSecurityImg,
     imageAlt: 'Security operations center monitoring CCTV feeds',
     icon: sourceSecurityIcon,

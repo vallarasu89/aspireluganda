@@ -79,6 +79,27 @@ export function Footer() {
                     >
                       {item}
                     </Link>
+                  ) : item === 'Industrial & Heavy Supplies' ? (
+                    <Link
+                      to="/industrial-supplies"
+                      className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-on-dark)] transition-colors hover:text-[var(--color-white)]"
+                    >
+                      {item}
+                    </Link>
+                  ) : item === 'Corporate Office & Event Assets' ? (
+                    <Link
+                      to="/office-home-event"
+                      className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-on-dark)] transition-colors hover:text-[var(--color-white)]"
+                    >
+                      {item}
+                    </Link>
+                  ) : item === 'Security & Surveillance Systems' ? (
+                    <Link
+                      to="/security-communications"
+                      className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-on-dark)] transition-colors hover:text-[var(--color-white)]"
+                    >
+                      {item}
+                    </Link>
                   ) : (
                     <a
                       href={resolveHashHref('#products')}
@@ -103,6 +124,13 @@ export function Footer() {
                   {item === 'Engineering & Construction' ? (
                     <Link
                       to="/engineering-construction"
+                      className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-on-dark)] transition-colors hover:text-[var(--color-white)]"
+                    >
+                      {item}
+                    </Link>
+                  ) : item === 'Software Licensing & Support' ? (
+                    <Link
+                      to="/software-licensing"
                       className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-on-dark)] transition-colors hover:text-[var(--color-white)]"
                     >
                       {item}

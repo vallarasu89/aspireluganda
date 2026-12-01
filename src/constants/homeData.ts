@@ -121,7 +121,7 @@ export const PRODUCT_LINES: ProductLineItem[] = [
     image: productIndustrialImg,
     imageAlt: 'Industrial safety equipment and PPE supplies',
     highAvailability: true,
-    href: '#get-a-quote',
+    href: '/industrial-supplies',
   },
   {
     id: 'construction-infrastructure',
@@ -141,7 +141,7 @@ export const PRODUCT_LINES: ProductLineItem[] = [
     image: productOfficeImg,
     imageAlt: 'Corporate office furnishing and printing systems',
     highAvailability: true,
-    href: '#get-a-quote',
+    href: '/office-home-event',
   },
   {
     id: 'security-communications',
@@ -151,7 +151,7 @@ export const PRODUCT_LINES: ProductLineItem[] = [
     image: productSecurityImg,
     imageAlt: 'Security CCTV surveillance and communications equipment',
     highAvailability: false,
-    href: '#get-a-quote',
+    href: '/security-communications',
   },
 ];
 
@@ -204,6 +204,7 @@ export const SERVICES_LIST: ServiceItem[] = [
       'Installation scripts & admin tenant setup',
       'Guaranteed authentic software certificates',
     ],
+    href: '/software-licensing',
   },
   {
     id: 'procurement-supply-chain',
@@ -218,6 +219,7 @@ export const SERVICES_LIST: ServiceItem[] = [
       'Commercial kitchen equipment & corporate office fit-outs',
       'Single supplier credit terms for repeat institutional clients',
     ],
+    href: '/corporate-procurement',
   },
 ];
 

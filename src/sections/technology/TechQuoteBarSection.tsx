@@ -2,37 +2,39 @@ import quoteBarDocIcon from '../../assets/icons/technology/quote-bar-doc.svg';
 import quoteBarBtnDocIcon from '../../assets/icons/technology/quote-bar-btn-doc.svg';
 import quoteBarWhatsappIcon from '../../assets/icons/technology/quote-bar-whatsapp.svg';
 import quoteBarPhoneIcon from '../../assets/icons/technology/quote-bar-phone.svg';
+import { QuoteActionBar } from '../../components/common/QuoteActionBar';
 import { CONTACT_INFO } from '../../constants/navigation';
 
 export function TechQuoteBarSection() {
   return (
-    <section
-      aria-label="Quick technology quotation bar"
-      className="bg-[var(--color-cream)] shadow-[var(--shadow-xs)]"
-    >
-      <div className="mx-auto flex max-w-[var(--container-width)] flex-col items-start justify-between gap-4 px-4 py-4 sm:px-8 lg:flex-row lg:items-center">
-        <div className="flex items-center gap-4">
-          <div className="flex size-[40px] shrink-0 items-center justify-center rounded-[12px] bg-[var(--color-accent-light)]">
-            <img
-              src={quoteBarDocIcon}
-              alt=""
-              width={14.67}
-              height={18.33}
-              aria-hidden="true"
-              className="shrink-0"
-            />
-          </div>
-          <div>
-            <p className="font-[var(--font-heading)] text-[18px] font-bold leading-[22.5px] text-[var(--color-ink-dark)]">
-              Need technology products?
-            </p>
-            <p className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-muted)]">
-              Get a verified institutional quotation from Aspirel with rapid turnaround.
-            </p>
-          </div>
+    <QuoteActionBar
+      ariaLabel="Quick technology quotation bar"
+      sectionClassName="bg-[var(--color-cream)] shadow-[var(--shadow-xs)]"
+      containerClassName="mx-auto flex max-w-[var(--container-width)] flex-col items-start justify-between gap-4 px-4 py-4 sm:px-8 lg:flex-row lg:items-center"
+      icon={
+        <div className="flex size-[40px] shrink-0 items-center justify-center rounded-[12px] bg-[var(--color-accent-light)]">
+          <img
+            src={quoteBarDocIcon}
+            alt=""
+            width={14.67}
+            height={18.33}
+            aria-hidden="true"
+            className="shrink-0"
+          />
         </div>
-
-        <div className="flex flex-wrap items-center gap-2">
+      }
+      message={
+        <div>
+          <p className="font-[var(--font-heading)] text-[18px] font-bold leading-[22.5px] text-[var(--color-ink-dark)]">
+            Need technology products?
+          </p>
+          <p className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-muted)]">
+            Get a verified institutional quotation from Aspirel with rapid turnaround.
+          </p>
+        </div>
+      }
+      actions={
+        <>
           <a
             href="#tech-quote"
             className="inline-flex h-[40px] items-center justify-center gap-1.5 rounded-[4px] bg-[var(--color-primary)] px-4 font-[var(--font-body)] text-[14px] font-medium leading-[20px] tracking-[0.28px] text-[var(--color-white)] shadow-[var(--shadow-xs)] transition-colors hover:bg-[var(--color-primary-hover)]"
@@ -79,8 +81,8 @@ export function TechQuoteBarSection() {
             />
             <span>{CONTACT_INFO.phone}</span>
           </a>
-        </div>
-      </div>
-    </section>
+        </>
+      }
+    />
   );
 }

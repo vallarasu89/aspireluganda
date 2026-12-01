@@ -17,6 +17,20 @@ const CorporateProcurement = lazy(
   () => import('./pages/CorporateProcurement/CorporateProcurement'),
 );
 const Contact = lazy(() => import('./pages/Contact/Contact'));
+const IndustrialSupplies = lazy(
+  () => import('./pages/IndustrialSupplies/IndustrialSupplies'),
+);
+const OfficeEventSupplies = lazy(
+  () => import('./pages/OfficeEventSupplies/OfficeEventSupplies'),
+);
+const SecurityCommunications = lazy(() =>
+  import('./pages/SecurityCommunications/SecurityCommunications').then((m) => ({
+    default: m.SecurityCommunications,
+  })),
+);
+const SoftwareLicensing = lazy(
+  () => import('./pages/SoftwareLicensing/SoftwareLicensing'),
+);
 
 function PageSkeleton() {
   return (
@@ -56,6 +70,22 @@ export default function App() {
             <Route
               path="/corporate-procurement"
               element={<CorporateProcurement />}
+            />
+            <Route
+              path="/industrial-supplies"
+              element={<IndustrialSupplies />}
+            />
+            <Route
+              path="/office-home-event"
+              element={<OfficeEventSupplies />}
+            />
+            <Route
+              path="/security-communications"
+              element={<SecurityCommunications />}
+            />
+            <Route
+              path="/software-licensing"
+              element={<SoftwareLicensing />}
             />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />

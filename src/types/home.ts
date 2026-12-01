@@ -39,6 +39,7 @@ export interface ServiceItem {
   iconWidth: number;
   iconHeight: number;
   highlights: string[];
+  href?: string;
 }
 
 export interface IndustryItem {

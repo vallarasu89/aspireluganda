@@ -108,7 +108,7 @@ export function ConstructionHeroSection() {
             </Link>
 
             <a
-              href="/#clients"
+              href="#clients"
               className="inline-flex h-[44px] items-center justify-center gap-2 rounded-[8px] border border-white/25 bg-white/10 px-5 font-[var(--font-body)] text-[13.5px] font-medium text-white backdrop-blur-[8px] transition-all hover:bg-white/15 active:scale-[0.99] sm:h-[48px] sm:px-6 sm:text-[14px]"
             >
               <BadgeCheck className="size-4 shrink-0 text-white" />
