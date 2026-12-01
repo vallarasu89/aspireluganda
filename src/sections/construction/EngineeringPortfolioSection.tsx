@@ -116,7 +116,7 @@ export function EngineeringPortfolioSection() {
     <section
       id="products-portfolio"
       aria-labelledby="portfolio-heading"
-      className="bg-[#ffffff] py-12 sm:py-16 lg:py-20"
+      className="bg-[#ffffff] pt-10 pb-6 sm:pt-12 sm:pb-8 lg:pt-14 lg:pb-8"
     >
       <div className="mx-auto max-w-[1200px] px-3.5 sm:px-6 lg:px-8">
         {/* Section Header with Left Title and Right Filter Tabs */}

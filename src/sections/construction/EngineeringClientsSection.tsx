@@ -66,7 +66,7 @@ export function EngineeringClientsSection() {
     <section
       id="clients"
       aria-labelledby="clients-heading"
-      className="bg-[#f4f5fc] py-14 sm:py-18 lg:py-24"
+      className="bg-[#f4f5fc] pt-6 pb-12 sm:pt-8 sm:pb-14 lg:pt-8 lg:pb-16"
     >
       <div className="mx-auto max-w-[1200px] px-3.5 sm:px-6 lg:px-8">
         {/* Section Header */}

@@ -44,7 +44,7 @@ export function EngineeringServicesSection() {
     <section
       id="services-project-teams"
       aria-labelledby="services-project-teams-heading"
-      className="bg-[#faf8ff] py-14 sm:py-18 lg:py-24"
+      className="bg-[#faf8ff] py-6 sm:py-8 lg:py-8"
     >
       <div className="mx-auto max-w-[1200px] px-3.5 sm:px-6 lg:px-8">
         {/* Section Header */}
