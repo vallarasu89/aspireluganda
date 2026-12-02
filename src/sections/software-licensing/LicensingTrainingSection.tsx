@@ -12,9 +12,11 @@ import {
   trainingRequestSchema,
   type TrainingRequestValues,
 } from '../../schemas/trainingRequest';
+import { submitInquiryForm } from '../../services/formSubmission';
 
 export function LicensingTrainingSection() {
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const {
     register,
@@ -30,7 +32,20 @@ export function LicensingTrainingSection() {
     },
   });
 
-  const onSubmit = () => {
+  const onSubmit = async (data: TrainingRequestValues) => {
+    setSubmitError(null);
+    const result = await submitInquiryForm({
+      formType: 'software-training-request',
+      fields: {
+        organization: data.organization,
+        softwareModule: data.softwareModule,
+        expectedUsers: data.expectedUsers,
+      },
+    });
+    if (!result.ok) {
+      setSubmitError(result.error ?? 'Unable to send training request.');
+      return;
+    }
     setSubmitted(true);
     reset();
   };
@@ -238,6 +253,14 @@ export function LicensingTrainingSection() {
                   <p className="text-[12px] text-red-600">{errors.expectedUsers.message}</p>
                 )}
               </div>
+              {submitError && (
+                <p
+                  role="alert"
+                  className="lg:col-span-12 rounded-[8px] border border-red-200 bg-red-50 px-3 py-2 text-[13px] text-red-700"
+                >
+                  {submitError}
+                </p>
+              )}
             </form>
           )}
           </FadeInView>

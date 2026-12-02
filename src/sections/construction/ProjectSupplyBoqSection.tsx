@@ -15,15 +15,18 @@ import {
   constructionBoqSchema,
   type ConstructionBoqFormValues,
 } from '../../schemas/constructionBoq';
+import { submitInquiryForm } from '../../services/formSubmission';
 
 export function ProjectSupplyBoqSection() {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [selectedFileName, setSelectedFileName] = useState<string>('');
   const [selectedCategories, setSelectedCategories] = useState<string[]>([
     'Road Signs',
     'Bitumen',
   ]);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const {
     register,
@@ -54,14 +57,33 @@ export function ProjectSupplyBoqSection() {
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
+      setSelectedFile(file);
       setSelectedFileName(file.name);
     }
   };
 
-  const onSubmit = (_data: ConstructionBoqFormValues) => {
+  const onSubmit = async (data: ConstructionBoqFormValues) => {
+    setSubmitError(null);
+    const result = await submitInquiryForm({
+      formType: 'construction-boq',
+      fields: {
+        companyName: data.companyName,
+        contactPerson: data.contactPerson,
+        phone: data.phone,
+        email: data.email,
+        location: data.location,
+        categories: data.categories,
+      },
+      attachment: selectedFile,
+    });
+    if (!result.ok) {
+      setSubmitError(result.error ?? 'Unable to submit BOQ request.');
+      return;
+    }
     setSubmitted(true);
     reset();
     setSelectedCategories(['Road Signs', 'Bitumen']);
+    setSelectedFile(null);
     setSelectedFileName('');
   };
 
@@ -318,6 +340,15 @@ export function ProjectSupplyBoqSection() {
                 </button>
               </div>
 
+              {submitError && (
+                <p
+                  role="alert"
+                  className="rounded-[8px] border border-red-200 bg-red-50 px-3 py-2 text-[13px] text-red-700"
+                >
+                  {submitError}
+                </p>
+              )}
+
               <Button
                 type="submit"
                 variant="primary"
@@ -331,7 +362,7 @@ export function ProjectSupplyBoqSection() {
                   height={14}
                   aria-hidden="true"
                 />
-                <span>Submit Consolidated BOQ Request</span>
+                <span>{isSubmitting ? 'Submitting...' : 'Submit Consolidated BOQ Request'}</span>
               </Button>
             </form>
           </div>

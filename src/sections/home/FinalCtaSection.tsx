@@ -9,9 +9,11 @@ import {
   requisitionSchema,
   type RequisitionFormValues,
 } from '../../schemas/requisition';
+import { submitInquiryForm } from '../../services/formSubmission';
 
 export function FinalCtaSection() {
   const [submittedOrg, setSubmittedOrg] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const {
     register,
@@ -27,7 +29,20 @@ export function FinalCtaSection() {
     },
   });
 
-  const onSubmit = (data: RequisitionFormValues) => {
+  const onSubmit = async (data: RequisitionFormValues) => {
+    setSubmitError(null);
+    const result = await submitInquiryForm({
+      formType: 'home-express-requisition',
+      fields: {
+        organization: data.organization,
+        email: data.email,
+        requirements: data.requirements,
+      },
+    });
+    if (!result.ok) {
+      setSubmitError(result.error ?? 'Unable to submit requisition.');
+      return;
+    }
     setSubmittedOrg(data.organization);
     reset();
   };
@@ -210,13 +225,21 @@ export function FinalCtaSection() {
                 </div>
 
                 <div className="pt-2">
+                  {submitError && (
+                    <p
+                      role="alert"
+                      className="mb-3 rounded-[4px] border border-red-200 bg-red-50 px-3 py-2 font-[var(--font-body)] text-[13px] text-red-700"
+                    >
+                      {submitError}
+                    </p>
+                  )}
                   <Button
                     type="submit"
                     variant="primary"
                     disabled={isSubmitting}
                     className="w-full !rounded-[4px]"
                   >
-                    Submit Requisition
+                    {isSubmitting ? 'Submitting...' : 'Submit Requisition'}
                   </Button>
                 </div>
               </form>

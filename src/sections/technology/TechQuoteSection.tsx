@@ -13,9 +13,11 @@ import {
   technologyQuoteSchema,
   type TechnologyQuoteFormValues,
 } from '../../schemas/technologyQuote';
+import { submitInquiryForm } from '../../services/formSubmission';
 
 export function TechQuoteSection() {
   const [submittedValues, setSubmittedValues] = useState<TechnologyQuoteFormValues | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const {
     register,
@@ -32,7 +34,21 @@ export function TechQuoteSection() {
     },
   });
 
-  const onSubmit = (values: TechnologyQuoteFormValues) => {
+  const onSubmit = async (values: TechnologyQuoteFormValues) => {
+    setSubmitError(null);
+    const result = await submitInquiryForm({
+      formType: 'technology-quote',
+      fields: {
+        organization: values.organization,
+        contactPerson: values.contactPerson,
+        phone: values.phone,
+        productLine: values.productLine,
+      },
+    });
+    if (!result.ok) {
+      setSubmitError(result.error ?? 'Unable to submit quote request.');
+      return;
+    }
     setSubmittedValues(values);
   };
 
@@ -247,12 +263,21 @@ export function TechQuoteSection() {
                     ) : null}
                   </div>
 
+                  {submitError && (
+                    <p
+                      role="alert"
+                      className="rounded-[4px] border border-red-200 bg-red-50 px-3 py-2 text-[13px] text-red-700"
+                    >
+                      {submitError}
+                    </p>
+                  )}
+
                   <button
                     type="submit"
                     disabled={isSubmitting}
                     className="mt-1 inline-flex h-[48px] w-full items-center justify-center rounded-[8px] bg-[var(--color-primary)] px-6 font-[var(--font-heading)] text-[16px] font-normal leading-[24px] tracking-[0.16px] text-[var(--color-white)] shadow-[var(--shadow-cta)] transition-colors hover:bg-[var(--color-primary-hover)] disabled:opacity-60 cursor-pointer"
                   >
-                    Submit Quote Request
+                    {isSubmitting ? 'Submitting...' : 'Submit Quote Request'}
                   </button>
                 </form>
               )}

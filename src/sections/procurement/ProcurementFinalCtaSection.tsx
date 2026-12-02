@@ -14,11 +14,14 @@ import {
   procurementDispatchSchema,
   type ProcurementDispatchFormValues,
 } from '../../schemas/procurementDispatch';
+import { submitInquiryForm } from '../../services/formSubmission';
 
 export function ProcurementFinalCtaSection() {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [selectedFileName, setSelectedFileName] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const {
     register,
@@ -35,13 +38,27 @@ export function ProcurementFinalCtaSection() {
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
+      setSelectedFile(file);
       setSelectedFileName(file.name);
     }
   };
 
-  const onSubmit = (_data: ProcurementDispatchFormValues) => {
+  const onSubmit = async (data: ProcurementDispatchFormValues) => {
+    setSubmitError(null);
+    const result = await submitInquiryForm({
+      formType: 'corporate-procurement-rfq',
+      fields: {
+        workEmail: data.workEmail,
+      },
+      attachment: selectedFile,
+    });
+    if (!result.ok) {
+      setSubmitError(result.error ?? 'Unable to submit RFQ schedule.');
+      return;
+    }
     setSubmitted(true);
     reset();
+    setSelectedFile(null);
     setSelectedFileName('');
   };
 
@@ -179,13 +196,22 @@ export function ProcurementFinalCtaSection() {
                 </button>
               </div>
 
+              {submitError && (
+                <p
+                  role="alert"
+                  className="rounded-[8px] border border-red-200 bg-red-50 px-3 py-2 text-[13px] text-red-700"
+                >
+                  {submitError}
+                </p>
+              )}
+
               <Button
                 type="submit"
                 variant="primary"
                 disabled={isSubmitting}
                 className="w-full"
               >
-                <span>Submit RFQ Schedule</span>
+                <span>{isSubmitting ? 'Submitting...' : 'Submit RFQ Schedule'}</span>
                 <img
                   src={ctaSubmitArrowIcon}
                   alt=""
