@@ -1,6 +1,6 @@
 import storyHistoryIcon from '../../assets/icons/about/story-history.svg';
 import storyCertifiedIcon from '../../assets/icons/about/story-certified.svg';
-import ourStoryCollabImg from '../../assets/images/about/our-story-collaboration.png';
+import ourStoryCollabImg from '../../assets/images/about/our-story-collaboration.jpg';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { STORY_STATS } from '../../constants/aboutData';
 

@@ -6,18 +6,21 @@ import advantageSectorsIcon from '../assets/icons/advantage-sectors.svg';
 import advantageSupportIcon from '../assets/icons/advantage-support.svg';
 import serviceLicensingIcon from '../assets/icons/service-licensing.svg';
 import serviceSupplyIcon from '../assets/icons/service-supply.svg';
-import industryCorporateImg from '../assets/images/industry-corporate.png';
-import industryEnergyImg from '../assets/images/industry-energy.png';
-import industryEngineeringImg from '../assets/images/industry-engineering.png';
-import industryGovernmentImg from '../assets/images/industry-government.png';
-import industryManufacturingImg from '../assets/images/industry-manufacturing.png';
-import industryTradersImg from '../assets/images/industry-traders.png';
+import caseStudy1Img from '../assets/images/all images/case-study-1.webp';
+import caseStudy2Img from '../assets/images/all images/case-study-2.webp';
+import caseStudy3Img from '../assets/images/all images/case-study-3.webp';
+import industryCorporateImg from '../assets/images/all images/industry-corporate.webp';
+import industryEnergyImg from '../assets/images/all images/industry-energy.webp';
+import industryEngineeringImg from '../assets/images/all images/industry-engineering.webp';
+import industryGovernmentImg from '../assets/images/all images/industry-government.webp';
+import industryManufacturingImg from '../assets/images/all images/industry-manufacturing.webp';
+import industryTradersImg from '../assets/images/all images/industry-traders.webp';
 import productAutodeskImg from '../assets/images/product-autodesk.png';
 import productConstructionImg from '../assets/images/product-construction.jpg';
 import productIndustrialImg from '../assets/images/product-industrial-ppe-pipes.jpg';
 import productOfficeImg from '../assets/images/product-office.jpg';
 import productSecurityImg from '../assets/images/product-security.png';
-import productTechImg from '../assets/images/product-tech.png';
+import productTechImg from '../assets/images/all images/product-tech.webp';
 import type {
   AdvantageItem,
   AutodeskSuiteItem,
@@ -437,7 +440,7 @@ export const HOME_CASE_STUDIES: CaseStudyItem[] = [
       'Genuine Autodesk commercial seat provisioning',
       'Team onboarding & BIM workflow enablement',
     ],
-    image: industryEngineeringImg,
+    image: caseStudy1Img,
     imageAlt: 'Civil engineering and BIM design team collaborating on infrastructure blueprints',
     ctaLabel: 'Explore Autodesk Solutions',
     href: '/autodesk-software',
@@ -453,7 +456,7 @@ export const HOME_CASE_STUDIES: CaseStudyItem[] = [
       'Direct tier-1 OEM traceability & factory warranties',
       'Audit-ready COA, MSDS & UNBS compliance packs',
     ],
-    image: productIndustrialImg,
+    image: caseStudy2Img,
     imageAlt: 'Industrial engineer inspecting plant piping and valve assemblies',
     ctaLabel: 'Explore Industrial Supplies',
     href: '/industrial-supplies',
@@ -469,7 +472,7 @@ export const HOME_CASE_STUDIES: CaseStudyItem[] = [
       'PPDA-compliant institutional tender fulfilment',
       'Local commissioning & post-delivery SLA support',
     ],
-    image: industryGovernmentImg,
+    image: caseStudy3Img,
     imageAlt: 'Enterprise IT, surveying, and public-sector infrastructure deployment',
     ctaLabel: 'Explore Technology Solutions',
     href: '/technology-solutions',

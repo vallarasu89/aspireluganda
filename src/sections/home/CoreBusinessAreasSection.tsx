@@ -1,14 +1,17 @@
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import heroIndustrialImg from '../../assets/images/industrial/hero-industrial.png';
-import corporateOrdersImg from '../../assets/images/office/corporate-orders.png';
-import sourceTechnologyImg from '../../assets/images/procurement/source-technology.png';
+import heroIndustrialImg from '../../assets/images/all images/hero-industrial.webp';
+import corporateOrdersImg from '../../assets/images/all images/corporate-orders.webp';
+import softwareItCardImg from '../../assets/images/software-it-card.jpg';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { BUSINESS_AREAS } from '../../constants/homeData';
 
-const AREA_IMAGES = [sourceTechnologyImg, heroIndustrialImg, corporateOrdersImg];
+const AREA_IMAGES = [softwareItCardImg, heroIndustrialImg, corporateOrdersImg];
 
 export function CoreBusinessAreasSection() {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <section
       id="what-we-do"
@@ -46,33 +49,56 @@ export function CoreBusinessAreasSection() {
           {BUSINESS_AREAS.map((area, index) => {
             const areaImage = AREA_IMAGES[index % AREA_IMAGES.length];
             const cardContent = (
-              <article className="group relative h-[380px] w-full overflow-hidden rounded-[10px] bg-[#0f172a] sm:h-[420px]">
-                <img
-                  src={areaImage}
-                  alt={area.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                />
-
-                {/* Neutral Dark Bottom Scrim for Crisp Readability */}
-                <div
+              <motion.article
+                whileHover={prefersReducedMotion ? undefined : { y: -8 }}
+                transition={{ type: 'spring', stiffness: 280, damping: 22 }}
+                className="group relative flex h-full w-full flex-col overflow-hidden rounded-[14px] border border-[#e5e7eb]/80 bg-[#f4f5f7] shadow-[0_10px_30px_-12px_rgba(15,23,42,0.12)] transition-colors duration-300 hover:border-[#112587]/35 hover:bg-white hover:shadow-[0_24px_48px_-14px_rgba(17,37,135,0.2)]"
+              >
+                {/* Animated Top Accent Bar */}
+                <span
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#0f172a]/90 via-[#0f172a]/35 to-transparent"
+                  className="absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#112587] via-[#e8c265] to-[#112587] transition-transform duration-300 ease-out group-hover:scale-x-100"
                 />
 
-                <div className="absolute inset-x-0 bottom-0 flex flex-col gap-2 p-6 sm:p-7">
-                  <h3 className="font-[var(--font-heading)] text-[22px] font-bold leading-[28px] tracking-[-0.015em] text-white">
-                    {area.title}
-                  </h3>
-                  <p className="line-clamp-3 font-[var(--font-body)] text-[14px] leading-[21px] text-[#e2e8f0]">
-                    {area.description}
-                  </p>
-                  <span className="mt-1 inline-flex items-center gap-1.5 font-[var(--font-heading)] text-[13px] font-semibold text-[#e8c265] opacity-90 transition-all group-hover:translate-x-0.5 group-hover:opacity-100">
-                    <span>Explore division</span>
-                    <ArrowRight size={14} aria-hidden="true" />
-                  </span>
+                {/* Top Rounded Image */}
+                <div className="relative h-[195px] w-full overflow-hidden rounded-b-[12px] bg-[#e5e7eb] sm:h-[210px]">
+                  <img
+                    src={areaImage}
+                    alt={area.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.07]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-[#112587]/25 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                  />
                 </div>
-              </article>
+
+                {/* Card Body */}
+                <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                  <div>
+                    <h3 className="font-[var(--font-heading)] text-[21px] font-bold leading-[28px] tracking-[-0.015em] text-[#161b2a] transition-colors duration-200 group-hover:text-[#112587]">
+                      {area.title}
+                    </h3>
+                    <p className="mt-2.5 font-[var(--font-body)] text-[14.5px] leading-[22px] text-[#4b5563]">
+                      {area.description}
+                    </p>
+                  </div>
+
+                  {/* Bottom-Right Circular Arrow Button */}
+                  <div className="mt-6 flex items-center justify-between">
+                    <span className="font-[var(--font-heading)] text-[12px] font-semibold uppercase tracking-[0.8px] text-[#112587] opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100">
+                      Explore Division
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex size-11 items-center justify-center rounded-full border border-[#112587]/35 text-[#112587] transition-all duration-300 group-hover:rotate-[-45deg] group-hover:border-[#112587] group-hover:bg-[#112587] group-hover:text-white group-hover:shadow-md"
+                    >
+                      <ArrowRight size={17} />
+                    </span>
+                  </div>
+                </div>
+              </motion.article>
             );
 
             return (
@@ -80,14 +106,14 @@ export function CoreBusinessAreasSection() {
                 {area.href.startsWith('/') ? (
                   <Link
                     to={area.href}
-                    className="block w-full rounded-[10px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112587]"
+                    className="flex w-full rounded-[14px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112587]"
                   >
                     {cardContent}
                   </Link>
                 ) : (
                   <a
                     href={area.href}
-                    className="block w-full rounded-[10px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112587]"
+                    className="flex w-full rounded-[14px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112587]"
                   >
                     {cardContent}
                   </a>

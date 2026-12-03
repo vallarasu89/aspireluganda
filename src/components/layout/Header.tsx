@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import headerBadgeIcon from '../../assets/icons/header-badge.svg';
+import logoDark from '../../assets/images/logo-dark.png';
 import logoLight from '../../assets/images/logo-light.png';
 import { PRODUCT_LINES } from '../../constants/homeData';
 import { MEGA_MENUS, type MegaMenuKey } from '../../constants/megaMenuData';
@@ -211,16 +212,16 @@ export function Header() {
           <Link
             to="/"
             aria-label="Aspirel Uganda Limited Home"
-            className={`flex shrink-0 items-center transition-all ${
-              isTransparent ? 'rounded-[6px] bg-white/95 px-2 py-1 shadow-xs' : ''
-            }`}
+            className="flex shrink-0 items-center transition-all"
           >
             <img
-              src={logoLight}
+              src={isTransparent ? logoDark : logoLight}
               alt="Aspirel Uganda Limited"
               width={60.5}
               height={80}
-              className="h-[46px] w-auto object-contain sm:h-[58px]"
+              className={`h-[46px] w-auto object-contain transition-all sm:h-[58px] ${
+                isTransparent ? 'drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]' : ''
+              }`}
             />
           </Link>
 
@@ -248,7 +249,7 @@ export function Header() {
                       setSearchOpen(false);
                       setOpenMegaMenu((prev) => (prev === menu.key ? null : menu.key));
                     }}
-                    className={`relative inline-flex cursor-pointer items-center gap-1 py-2 font-[var(--font-body)] text-[14px] leading-[20px] tracking-[0.2px] transition-colors ${
+                    className={`relative inline-flex cursor-pointer items-center gap-1 py-2 font-[var(--font-body)] text-[13px] leading-[18px] tracking-[0.2px] transition-colors ${
                       isTransparent
                         ? isOpen || active
                           ? 'font-semibold text-[#e8c265]'
@@ -272,7 +273,7 @@ export function Header() {
             <Link
               to="/about"
               aria-current={pathname === '/about' ? 'page' : undefined}
-              className={`relative py-2 font-[var(--font-body)] text-[14px] leading-[20px] tracking-[0.2px] transition-colors ${
+              className={`relative py-2 font-[var(--font-body)] text-[13px] leading-[18px] tracking-[0.2px] transition-colors ${
                 isTransparent
                   ? 'font-medium text-white hover:text-[#e8c265]'
                   : pathname === '/about'
@@ -286,7 +287,7 @@ export function Header() {
             <Link
               to="/contact"
               aria-current={pathname === '/contact' ? 'page' : undefined}
-              className={`relative py-2 font-[var(--font-body)] text-[14px] leading-[20px] tracking-[0.2px] transition-colors ${
+              className={`relative py-2 font-[var(--font-body)] text-[13px] leading-[18px] tracking-[0.2px] transition-colors ${
                 isTransparent
                   ? 'font-medium text-white hover:text-[#e8c265]'
                   : pathname === '/contact'
@@ -320,7 +321,7 @@ export function Header() {
             <div className="hidden lg:block">
               <Link
                 to="/contact"
-                className={`inline-flex h-[42px] items-center justify-center gap-2 rounded-[6px] px-5 font-[var(--font-heading)] text-[14px] font-semibold leading-[20px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                className={`inline-flex h-[38px] items-center justify-center gap-2 rounded-[6px] px-4 font-[var(--font-heading)] text-[13px] font-semibold leading-[18px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${
                   isTransparent
                     ? 'bg-[#e8c265] text-[#161b2a] hover:bg-[#dfb54d] focus-visible:outline-[#e8c265]'
                     : 'bg-[#112587] text-white hover:bg-[#0d1d6b] focus-visible:outline-[#112587]'

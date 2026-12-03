@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link } from 'react-router-dom';
 import whatsappDeskIcon from '../../assets/icons/whatsapp-desk.svg';
-import ctaBgImg from '../../assets/images/procurement/hero-logistics.png';
+import ctaBgImg from '../../assets/images/all images/hero-logistics.webp';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { CONTACT_INFO } from '../../constants/navigation';
 import { requisitionSchema, type RequisitionFormValues } from '../../schemas/requisition';
