@@ -1,47 +1,85 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
-import { useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { PRODUCT_LINES } from '../../constants/homeData';
+
+gsap.registerPlugin(ScrollTrigger);
 
 type FilterTab = 'all' | 'high-availability';
 
 export function ProductsSection() {
   const [activeTab, setActiveTab] = useState<FilterTab>('all');
-  const [startIndex, setStartIndex] = useState(0);
   const prefersReducedMotion = useReducedMotion();
+
+  const sectionRef = useRef<HTMLElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
 
   const visibleProducts =
     activeTab === 'all'
       ? PRODUCT_LINES
       : PRODUCT_LINES.filter((product) => product.highAvailability);
 
-  const visibleCount = 3;
-  const maxStart = Math.max(0, visibleProducts.length - visibleCount);
-  const clampedStart = Math.min(startIndex, maxStart);
+  useEffect(() => {
+    const section = sectionRef.current;
+    const viewport = viewportRef.current;
+    const track = trackRef.current;
+
+    if (!section || !viewport || !track) return;
+
+    const mm = gsap.matchMedia();
+
+    mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
+      const getScrollDistance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
+
+      if (getScrollDistance() <= 0) return;
+
+      gsap.to(track, {
+        x: () => -getScrollDistance(),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: section,
+          start: 'top top',
+          end: () => `+=${getScrollDistance()}`,
+          pin: section,
+          scrub: 1,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        },
+      });
+    });
+
+    const handleResize = () => {
+      ScrollTrigger.refresh();
+    };
+    window.addEventListener('resize', handleResize);
+
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      mm.revert();
+    };
+  }, [activeTab]);
 
   const handleTabChange = (tab: FilterTab) => {
     setActiveTab(tab);
-    setStartIndex(0);
-  };
-
-  const handlePrev = () => {
-    setStartIndex((prev) => Math.max(0, prev - 1));
-  };
-
-  const handleNext = () => {
-    setStartIndex((prev) => Math.min(maxStart, prev + 1));
+    window.requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
   };
 
   return (
     <section
+      ref={sectionRef}
       id="products"
       aria-labelledby="products-heading"
-      className="overflow-hidden border-b border-[#e5e7eb] bg-[#f8f9fb] py-20 lg:py-28"
+      className="border-b border-[#e5e7eb] bg-[#f8f9fb] py-20 lg:flex lg:h-[100svh] lg:min-h-[620px] lg:flex-col lg:justify-start lg:pb-10 lg:pt-24"
     >
-      <div className="mx-auto flex max-w-[var(--container-width)] flex-col gap-10 px-4 sm:px-8">
-        {/* Header + Filter Pills + Carousel Controls */}
+      <div className="mx-auto flex w-full max-w-[var(--container-width)] flex-col gap-7 px-4 sm:px-8">
+        {/* Header + Filter Pills */}
         <FadeInView className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-[640px]">
             <div className="flex items-center gap-2.5">
@@ -62,97 +100,61 @@ export function ProductsSection() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            {/* Animated Segmented Filter */}
-            <div
-              role="tablist"
-              aria-label="Filter product lines"
-              className="inline-flex items-center gap-1 rounded-full border border-[#e5e7eb] bg-white p-1 shadow-2xs"
+          {/* Animated Segmented Filter */}
+          <div
+            role="tablist"
+            aria-label="Filter product lines"
+            className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#e5e7eb] bg-white p-1 shadow-2xs"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'all'}
+              onClick={() => handleTabChange('all')}
+              className={`relative cursor-pointer rounded-full px-4 py-1.5 font-[var(--font-body)] text-[12.5px] font-semibold transition-colors ${activeTab === 'all' ? 'text-white' : 'text-[#4b5563] hover:text-[#161b2a]'
+                }`}
             >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'all'}
-                onClick={() => handleTabChange('all')}
-                className={`relative cursor-pointer rounded-full px-4 py-1.5 font-[var(--font-body)] text-[12.5px] font-semibold transition-colors ${
-                  activeTab === 'all' ? 'text-white' : 'text-[#4b5563] hover:text-[#161b2a]'
-                }`}
-              >
-                {activeTab === 'all' && (
-                  <motion.span
-                    layoutId="products-filter-pill"
-                    transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                    className="absolute inset-0 rounded-full bg-[#112587]"
-                  />
-                )}
-                <span className="relative z-10">All Lines ({PRODUCT_LINES.length})</span>
-              </button>
+              {activeTab === 'all' && (
+                <motion.span
+                  layoutId="products-filter-pill"
+                  transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                  className="absolute inset-0 rounded-full bg-[#112587]"
+                />
+              )}
+              <span className="relative z-10">All Lines ({PRODUCT_LINES.length})</span>
+            </button>
 
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'high-availability'}
-                onClick={() => handleTabChange('high-availability')}
-                className={`relative cursor-pointer rounded-full px-4 py-1.5 font-[var(--font-body)] text-[12.5px] font-semibold transition-colors ${
-                  activeTab === 'high-availability'
-                    ? 'text-white'
-                    : 'text-[#4b5563] hover:text-[#161b2a]'
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'high-availability'}
+              onClick={() => handleTabChange('high-availability')}
+              className={`relative cursor-pointer rounded-full px-4 py-1.5 font-[var(--font-body)] text-[12.5px] font-semibold transition-colors ${activeTab === 'high-availability'
+                ? 'text-white'
+                : 'text-[#4b5563] hover:text-[#161b2a]'
                 }`}
-              >
-                {activeTab === 'high-availability' && (
-                  <motion.span
-                    layoutId="products-filter-pill"
-                    transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                    className="absolute inset-0 rounded-full bg-[#112587]"
-                  />
-                )}
-                <span className="relative z-10">In Stock</span>
-              </button>
-            </div>
-
-            {/* Desktop Prev/Next Carousel Controls */}
-            {maxStart > 0 && (
-              <div className="hidden items-center gap-2 lg:flex">
-                <button
-                  type="button"
-                  onClick={handlePrev}
-                  disabled={clampedStart === 0}
-                  aria-label="Previous product lines"
-                  className="inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-[#d1d5db] bg-white text-[#161b2a] transition-colors hover:border-[#112587] hover:bg-[#112587] hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[#d1d5db] disabled:hover:bg-white disabled:hover:text-[#161b2a]"
-                >
-                  <ArrowLeft size={16} aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={handleNext}
-                  disabled={clampedStart >= maxStart}
-                  aria-label="Next product lines"
-                  className="inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-[#d1d5db] bg-white text-[#161b2a] transition-colors hover:border-[#112587] hover:bg-[#112587] hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[#d1d5db] disabled:hover:bg-white disabled:hover:text-[#161b2a]"
-                >
-                  <ArrowRight size={16} aria-hidden="true" />
-                </button>
-              </div>
-            )}
+            >
+              {activeTab === 'high-availability' && (
+                <motion.span
+                  layoutId="products-filter-pill"
+                  transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                  className="absolute inset-0 rounded-full bg-[#112587]"
+                />
+              )}
+              <span className="relative z-10">In Stock</span>
+            </button>
           </div>
         </FadeInView>
 
-        {/* Desktop Sliding 3-Card Track */}
-        <div className="hidden overflow-hidden py-2 lg:block">
-          <motion.div
-            animate={{ x: `calc(-${clampedStart} * (100% / 3 + 8px))` }}
-            transition={
-              prefersReducedMotion
-                ? { duration: 0 }
-                : { duration: 0.55, ease: [0.22, 1, 0.36, 1] }
-            }
-            className="flex gap-6"
-          >
+        {/* Desktop Scroll-Pinned Horizontal Track */}
+        <div ref={viewportRef} className="hidden overflow-hidden py-2 lg:block">
+          <div ref={trackRef} className="flex w-max gap-6 will-change-transform">
             {visibleProducts.map((product, index) => (
               <motion.div
                 key={product.id}
                 whileHover={prefersReducedMotion ? undefined : { y: -7 }}
                 transition={{ type: 'spring', stiffness: 280, damping: 22 }}
-                className="w-[calc((100%-48px)/3)] shrink-0"
+                className="w-[380px] shrink-0 xl:w-[400px]"
               >
                 <Link
                   to={product.href.startsWith('/') ? product.href : '/products'}
@@ -167,8 +169,8 @@ export function ProductsSection() {
                     <img
                       src={product.image}
                       alt={product.imageAlt}
-                      width={389}
-                      height={243}
+                      width={400}
+                      height={250}
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
                     />
@@ -184,17 +186,17 @@ export function ProductsSection() {
                     </div>
                   </div>
 
-                  <div className="flex flex-1 flex-col justify-between p-6">
+                  <div className="flex flex-1 flex-col justify-between p-5">
                     <div>
-                      <h3 className="font-[var(--font-heading)] text-[19px] font-bold leading-[26px] text-[#161b2a] transition-colors group-hover:text-[#112587]">
+                      <h3 className="font-[var(--font-heading)] text-[18px] font-bold leading-[24px] text-[#161b2a] transition-colors group-hover:text-[#112587]">
                         {product.title}
                       </h3>
-                      <p className="mt-2 line-clamp-3 font-[var(--font-body)] text-[14.5px] leading-[22px] text-[#4b5563]">
+                      <p className="mt-1.5 line-clamp-2 font-[var(--font-body)] text-[14px] leading-[21px] text-[#4b5563]">
                         {product.description}
                       </p>
                     </div>
 
-                    <div className="mt-6 flex items-center justify-between border-t border-[#f1f5f9] pt-4">
+                    <div className="mt-4 flex items-center justify-between border-t border-[#f1f5f9] pt-3.5">
                       <span className="font-[var(--font-heading)] text-[13px] font-semibold text-[#112587]">
                         Explore range
                       </span>
@@ -206,28 +208,8 @@ export function ProductsSection() {
                 </Link>
               </motion.div>
             ))}
-          </motion.div>
-        </div>
-
-        {/* Desktop Carousel Progress Dots */}
-        {maxStart > 0 && (
-          <div className="hidden items-center justify-center gap-2 lg:flex">
-            {Array.from({ length: maxStart + 1 }).map((_, idx) => {
-              const isCurrent = idx === clampedStart;
-              return (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => setStartIndex(idx)}
-                  aria-label={`Show product group ${idx + 1}`}
-                  className={`h-2 cursor-pointer rounded-full transition-all duration-300 ${
-                    isCurrent ? 'w-7 bg-[#112587]' : 'w-2 bg-[#cbd5e1] hover:bg-[#94a3b8]'
-                  }`}
-                />
-              );
-            })}
           </div>
-        )}
+        </div>
 
         {/* Mobile / Tablet Grid */}
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:hidden">
