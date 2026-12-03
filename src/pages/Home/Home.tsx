@@ -1,6 +1,7 @@
 import { Footer } from '../../components/layout/Footer';
 import { Header } from '../../components/layout/Header';
 import { AutodeskFeatureSection } from '../../sections/home/AutodeskFeatureSection';
+import { CaseStudiesSection } from '../../sections/home/CaseStudiesSection';
 import { ClientsSection } from '../../sections/home/ClientsSection';
 import { CoreBusinessAreasSection } from '../../sections/home/CoreBusinessAreasSection';
 import { FaqSection } from '../../sections/home/FaqSection';
@@ -31,13 +32,14 @@ export default function Home() {
         <HeroSection />
         <WhoWeAreSection />
         <CoreBusinessAreasSection />
+        <ServicesSection />
         <ProductsSection />
         <AutodeskFeatureSection />
-        <ServicesSection />
         <IndustriesSection />
         <ReliabilitySection />
         <WhyAspirelSection />
         <ClientsSection />
+        <CaseStudiesSection />
         <PartnersSection />
         <HowWeWorkSection />
         <FinalCtaSection />

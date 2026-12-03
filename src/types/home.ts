@@ -88,3 +88,16 @@ export interface FaqItem {
   question: string;
   answer: string;
 }
+
+export interface CaseStudyItem {
+  id: string;
+  sector: string;
+  clientType: string;
+  title: string;
+  summary: string;
+  outcomes: string[];
+  image: string;
+  imageAlt: string;
+  ctaLabel: string;
+  href: string;
+}

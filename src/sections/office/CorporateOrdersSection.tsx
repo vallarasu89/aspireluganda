@@ -17,12 +17,14 @@ import {
   officeEventRfqSchema,
   type OfficeEventRfqFormValues,
 } from '../../schemas/officeEventRfq';
+import { submitInquiryForm } from '../../services/formSubmission';
 
 export function CorporateOrdersSection() {
   const [selectedCategories, setSelectedCategories] = useState<string[]>([
     'Stationery Consumables',
   ]);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const {
     register,
@@ -50,7 +52,23 @@ export function CorporateOrdersSection() {
     setValue('categories', next, { shouldValidate: true });
   };
 
-  const onSubmit = (_data: OfficeEventRfqFormValues) => {
+  const onSubmit = async (data: OfficeEventRfqFormValues) => {
+    setSubmitError(null);
+    const result = await submitInquiryForm({
+      formType: 'office-event-rfq',
+      fields: {
+        organization: data.organization,
+        contactOfficer: data.contactOfficer,
+        email: data.email,
+        phone: data.phone,
+        categories: data.categories,
+        specifications: data.specifications,
+      },
+    });
+    if (!result.ok) {
+      setSubmitError(result.error ?? 'Unable to send your list.');
+      return;
+    }
     setSubmitted(true);
     reset();
     setSelectedCategories(['Stationery Consumables']);
@@ -241,6 +259,15 @@ export function CorporateOrdersSection() {
                 error={errors.specifications?.message}
                 {...register('specifications')}
               />
+
+              {submitError && (
+                <p
+                  role="alert"
+                  className="rounded-[4px] border border-red-200 bg-red-50 px-3 py-2 text-[13px] text-red-700"
+                >
+                  {submitError}
+                </p>
+              )}
 
               <div className="flex flex-col items-start justify-between gap-4 pt-2 sm:flex-row sm:items-center">
                 <span className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-muted)]">

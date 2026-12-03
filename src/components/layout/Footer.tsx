@@ -18,92 +18,92 @@ export function Footer() {
     pathname === '/' || !href.startsWith('#') ? href : `/${href}`;
 
   return (
-    <footer className="bg-[var(--color-primary)] text-[var(--color-on-dark)]">
-      <div className="mx-auto flex max-w-[var(--container-width)] flex-col gap-14 px-4 pb-14 pt-24 sm:px-8">
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+    <footer className="bg-[#0f172a] text-[#cbd5e1]">
+      <div className="mx-auto flex max-w-[var(--container-width)] flex-col gap-12 px-4 pb-12 pt-16 sm:px-8 lg:pt-20">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {/* Brand Column */}
-          <div className="flex flex-col gap-4 pb-2">
+          <div className="flex flex-col gap-4">
             <img
               src={logoDark}
               alt="Aspirel Uganda Limited"
-              width={73}
-              height={104}
+              width={68}
+              height={96}
               loading="lazy"
-              className="h-[104px] w-[73px] object-contain"
+              className="h-[88px] w-auto self-start object-contain"
             />
-            <p className="font-[var(--font-body)] text-[14px] font-normal leading-[22px] text-[var(--color-on-dark)]">
+            <p className="font-[var(--font-body)] text-[14px] leading-[22px] text-[#94a3b8]">
               Leading provider of enterprise technology solutions, specialized engineering
               software, and comprehensive industrial procurement in Uganda and East Africa.
             </p>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 pt-1">
               <img
                 src={footerShieldIcon}
                 alt=""
-                width={18.33}
-                height={17.5}
+                width={16}
+                height={16}
                 aria-hidden="true"
                 className="shrink-0"
               />
-              <span className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-on-dark)]">
+              <span className="font-[var(--font-body)] text-[13px] font-medium text-[#e2e8f0]">
                 Authorized Institutional Partner
               </span>
             </div>
           </div>
 
           {/* Solutions Column */}
-          <div className="flex flex-col gap-2">
-            <h3 className="pb-1 font-[var(--font-heading)] text-[18px] font-semibold leading-[26px] text-[var(--color-accent-light)]">
+          <div className="flex flex-col gap-3">
+            <h3 className="font-[var(--font-heading)] text-[14px] font-bold uppercase tracking-[1px] text-[#e8c265]">
               Solutions
             </h3>
-            <ul className="flex flex-col gap-1">
+            <ul className="flex flex-col gap-2">
               {FOOTER_SOLUTIONS.map((item) => (
                 <li key={item}>
                   {item === 'Autodesk Software & Licensing' ? (
                     <Link
                       to="/autodesk-software"
-                      className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-on-dark)] transition-colors hover:text-[var(--color-white)]"
+                      className="font-[var(--font-body)] text-[14px] leading-[22px] text-[#cbd5e1] transition-colors hover:text-white"
                     >
                       {item}
                     </Link>
                   ) : item === 'Technology Solutions' ? (
                     <Link
                       to="/technology-solutions"
-                      className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-on-dark)] transition-colors hover:text-[var(--color-white)]"
+                      className="font-[var(--font-body)] text-[14px] leading-[22px] text-[#cbd5e1] transition-colors hover:text-white"
                     >
                       {item}
                     </Link>
                   ) : item === 'Civil Construction Equipment' ? (
                     <Link
                       to="/construction-infrastructure"
-                      className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-on-dark)] transition-colors hover:text-[var(--color-white)]"
+                      className="font-[var(--font-body)] text-[14px] leading-[22px] text-[#cbd5e1] transition-colors hover:text-white"
                     >
                       {item}
                     </Link>
                   ) : item === 'Industrial & Heavy Supplies' ? (
                     <Link
                       to="/industrial-supplies"
-                      className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-on-dark)] transition-colors hover:text-[var(--color-white)]"
+                      className="font-[var(--font-body)] text-[14px] leading-[22px] text-[#cbd5e1] transition-colors hover:text-white"
                     >
                       {item}
                     </Link>
                   ) : item === 'Corporate Office & Event Assets' ? (
                     <Link
                       to="/office-home-event"
-                      className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-on-dark)] transition-colors hover:text-[var(--color-white)]"
+                      className="font-[var(--font-body)] text-[14px] leading-[22px] text-[#cbd5e1] transition-colors hover:text-white"
                     >
                       {item}
                     </Link>
                   ) : item === 'Security & Surveillance Systems' ? (
                     <Link
                       to="/security-communications"
-                      className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-on-dark)] transition-colors hover:text-[var(--color-white)]"
+                      className="font-[var(--font-body)] text-[14px] leading-[22px] text-[#cbd5e1] transition-colors hover:text-white"
                     >
                       {item}
                     </Link>
                   ) : (
                     <a
                       href={resolveHashHref('#products')}
-                      className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-on-dark)] transition-colors hover:text-[var(--color-white)]"
+                      className="font-[var(--font-body)] text-[14px] leading-[22px] text-[#cbd5e1] transition-colors hover:text-white"
                     >
                       {item}
                     </a>
@@ -113,12 +113,12 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Industries Column */}
-          <div className="flex flex-col gap-2">
-            <h3 className="pb-1 font-[var(--font-heading)] text-[18px] font-semibold leading-[26px] text-[var(--color-accent-light)]">
-              Industries Served
+          {/* Industries & Company Column */}
+          <div className="flex flex-col gap-3">
+            <h3 className="font-[var(--font-heading)] text-[14px] font-bold uppercase tracking-[1px] text-[#e8c265]">
+              Industries &amp; Company
             </h3>
-            <ul className="flex flex-col gap-1">
+            <ul className="flex flex-col gap-2">
               {FOOTER_INDUSTRIES.map((item) => (
                 <li key={item}>
                   {item === 'Engineering & Construction' ? (
@@ -131,30 +131,46 @@ export function Footer() {
                   ) : item === 'Software Licensing & Support' ? (
                     <Link
                       to="/software-licensing"
-                      className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-on-dark)] transition-colors hover:text-[var(--color-white)]"
+                      className="font-[var(--font-body)] text-[14px] leading-[22px] text-[#cbd5e1] transition-colors hover:text-white"
                     >
                       {item}
                     </Link>
                   ) : (
                     <a
                       href={resolveHashHref('#industries')}
-                      className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-on-dark)] transition-colors hover:text-[var(--color-white)]"
+                      className="font-[var(--font-body)] text-[14px] leading-[22px] text-[#cbd5e1] transition-colors hover:text-white"
                     >
                       {item}
                     </a>
                   )}
                 </li>
               ))}
+              <li className="pt-1">
+                <Link
+                  to="/partners"
+                  className="font-[var(--font-body)] text-[14px] font-medium leading-[22px] text-[#e8c265] transition-colors hover:text-white"
+                >
+                  Business Partners
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/contact"
+                  className="font-[var(--font-body)] text-[14px] font-medium leading-[22px] text-[#e8c265] transition-colors hover:text-white"
+                >
+                  Contact &amp; Quote Desk
+                </Link>
+              </li>
             </ul>
           </div>
 
           {/* Headquarters Column */}
-          <div className="flex flex-col gap-2">
-            <h3 className="pb-1 font-[var(--font-heading)] text-[18px] font-semibold leading-[26px] text-[var(--color-accent-light)]">
+          <div className="flex flex-col gap-3">
+            <h3 className="font-[var(--font-heading)] text-[14px] font-bold uppercase tracking-[1px] text-[#e8c265]">
               Uganda Headquarters
             </h3>
-            <ul className="flex flex-col gap-1.5">
-              <li className="flex items-start gap-2">
+            <ul className="flex flex-col gap-2.5">
+              <li className="flex items-start gap-2.5">
                 <img
                   src={footerPinIcon}
                   alt=""
@@ -163,14 +179,14 @@ export function Footer() {
                   aria-hidden="true"
                   className="mt-0.5 shrink-0"
                 />
-                <span className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-on-dark)]">
+                <span className="font-[var(--font-body)] text-[14px] leading-[22px] text-[#cbd5e1]">
                   {CONTACT_INFO.address}
                 </span>
               </li>
               <li>
                 <a
                   href={CONTACT_INFO.phoneHref}
-                  className="inline-flex items-center gap-2 font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-on-dark)] transition-colors hover:text-[var(--color-white)]"
+                  className="inline-flex items-center gap-2.5 font-[var(--font-body)] text-[14px] leading-[22px] text-[#cbd5e1] transition-colors hover:text-white"
                 >
                   <img
                     src={footerPhoneIcon}
@@ -188,7 +204,7 @@ export function Footer() {
                   href={CONTACT_INFO.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-on-dark)] transition-colors hover:text-[var(--color-white)]"
+                  className="inline-flex items-center gap-2.5 font-[var(--font-body)] text-[14px] leading-[22px] text-[#cbd5e1] transition-colors hover:text-white"
                 >
                   <img
                     src={footerWhatsappIcon}
@@ -204,7 +220,7 @@ export function Footer() {
               <li>
                 <a
                   href={CONTACT_INFO.emailHref}
-                  className="inline-flex items-center gap-2 font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-on-dark)] transition-colors hover:text-[var(--color-white)]"
+                  className="inline-flex items-center gap-2.5 font-[var(--font-body)] text-[14px] leading-[22px] text-[#cbd5e1] transition-colors hover:text-white"
                 >
                   <img
                     src={footerMailIcon}
@@ -222,8 +238,8 @@ export function Footer() {
         </div>
 
         {/* Legal Bottom Bar */}
-        <div className="flex flex-col items-start justify-between gap-4 border-t border-[var(--color-border-dark)] pt-[25px] md:flex-row md:items-center">
-          <p className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-on-dark)]">
+        <div className="flex flex-col items-start justify-between gap-4 border-t border-[#1e293b] pt-6 md:flex-row md:items-center">
+          <p className="font-[var(--font-body)] text-[13.5px] leading-[22px] text-[#94a3b8]">
             © 2024 Aspirel Uganda Limited · Inc. No. 96353 · TIN 1002634611
           </p>
           <div className="flex flex-wrap items-center gap-6">
@@ -231,7 +247,7 @@ export function Footer() {
               <a
                 key={link.label}
                 href={link.href}
-                className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-on-dark)] transition-colors hover:text-[var(--color-white)]"
+                className="font-[var(--font-body)] text-[13.5px] leading-[22px] text-[#94a3b8] transition-colors hover:text-white"
               >
                 {link.label}
               </a>

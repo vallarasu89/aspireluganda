@@ -11,12 +11,14 @@ import {
   PROCUREMENT_TIMELINE_OPTIONS,
 } from '../../constants/securityData';
 import { securityRfpSchema, type SecurityRfpFormValues } from '../../schemas/securityRfp';
+import { submitInquiryForm } from '../../services/formSubmission';
 import rfpBadgeIcon from '../../assets/icons/security/rfp-badge.svg';
 import lockIcon from '../../assets/icons/security/rfp-lock.svg';
 import submitIcon from '../../assets/icons/security/rfp-submit.svg';
 
 export function SecurityRfpDeskSection() {
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const {
     register,
@@ -37,7 +39,24 @@ export function SecurityRfpDeskSection() {
     },
   });
 
-  const onSubmit = () => {
+  const onSubmit = async (data: SecurityRfpFormValues) => {
+    setSubmitError(null);
+    const result = await submitInquiryForm({
+      formType: 'security-rfp-boq',
+      fields: {
+        fullName: data.fullName,
+        organization: data.organization,
+        email: data.email,
+        phone: data.phone,
+        equipmentRequirement: data.equipmentRequirement,
+        procurementTimeline: data.procurementTimeline,
+        specifications: data.specifications,
+      },
+    });
+    if (!result.ok) {
+      setSubmitError(result.error ?? 'Unable to submit RFP request.');
+      return;
+    }
     setSubmitted(true);
     reset();
   };
@@ -174,6 +193,7 @@ export function SecurityRfpDeskSection() {
                   />
                 </div>
 
+<<<<<<< HEAD
                 <FormTextarea
                   id="sec-specifications"
                   variant="tinted"
@@ -183,6 +203,16 @@ export function SecurityRfpDeskSection() {
                   error={errors.specifications?.message}
                   {...register('specifications')}
                 />
+=======
+                {submitError && (
+                  <p
+                    role="alert"
+                    className="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-[13px] text-red-700"
+                  >
+                    {submitError}
+                  </p>
+                )}
+>>>>>>> f3d74947d0b7c964c0da239644681dc645878ed0
 
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-2">
                   <div className="flex items-center gap-2 text-[12.5px] text-slate-500">

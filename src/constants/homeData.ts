@@ -14,7 +14,7 @@ import industryManufacturingImg from '../assets/images/industry-manufacturing.pn
 import industryTradersImg from '../assets/images/industry-traders.png';
 import productAutodeskImg from '../assets/images/product-autodesk.png';
 import productConstructionImg from '../assets/images/product-construction.jpg';
-import productIndustrialImg from '../assets/images/product-industrial.png';
+import productIndustrialImg from '../assets/images/product-industrial-ppe-pipes.jpg';
 import productOfficeImg from '../assets/images/product-office.jpg';
 import productSecurityImg from '../assets/images/product-security.png';
 import productTechImg from '../assets/images/product-tech.png';
@@ -22,6 +22,7 @@ import type {
   AdvantageItem,
   AutodeskSuiteItem,
   BusinessAreaItem,
+  CaseStudyItem,
   ClientItem,
   FaqItem,
   IndustryItem,
@@ -421,5 +422,56 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: 'What payment terms and currencies do you support?',
     answer:
       'We invoice in both Ugandan Shillings (UGX) and US Dollars (USD) with all local withholding and VAT documentation handled. Approved corporate and repeat institutional clients qualify for structured credit terms.',
+  },
+];
+
+export const HOME_CASE_STUDIES: CaseStudyItem[] = [
+  {
+    id: 'aec-bim-rollout',
+    sector: 'Architecture & Engineering',
+    clientType: 'Civil & Infrastructure Consultancy',
+    title: 'Multi-Seat Autodesk AEC & BIM Deployment for Engineering Teams',
+    summary:
+      'Standardized engineering workstations on genuine AutoCAD, Civil 3D, and Revit subscriptions with structured CAD onboarding and centralized license governance.',
+    outcomes: [
+      'Genuine Autodesk commercial seat provisioning',
+      'Team onboarding & BIM workflow enablement',
+    ],
+    image: industryEngineeringImg,
+    imageAlt: 'Civil engineering and BIM design team collaborating on infrastructure blueprints',
+    ctaLabel: 'Explore Autodesk Solutions',
+    href: '/autodesk-software',
+  },
+  {
+    id: 'industrial-oem-supply',
+    sector: 'Energy & Utilities',
+    clientType: 'Hydro & Industrial Plant Operations',
+    title: 'Direct OEM Switchgear, Water Treatment & PPE Supply Chain',
+    summary:
+      'Consolidated recurring industrial procurement—including water treatment chemicals, certified electrical switchgear, and EN-rated PPE—with full COA and UNBS documentation.',
+    outcomes: [
+      'Direct tier-1 OEM traceability & factory warranties',
+      'Audit-ready COA, MSDS & UNBS compliance packs',
+    ],
+    image: productIndustrialImg,
+    imageAlt: 'Industrial engineer inspecting plant piping and valve assemblies',
+    ctaLabel: 'Explore Industrial Supplies',
+    href: '/industrial-supplies',
+  },
+  {
+    id: 'public-sector-it-comms',
+    sector: 'Government & Enterprise',
+    clientType: 'Public-Sector & Field Operations',
+    title: 'Enterprise Hardware, GNSS Surveying & Secure Communications',
+    summary:
+      'Delivered GNSS surveying rovers, enterprise workstations, and encrypted VHF/UHF site communications backed by local commissioning and SLA warranty support.',
+    outcomes: [
+      'PPDA-compliant institutional tender fulfilment',
+      'Local commissioning & post-delivery SLA support',
+    ],
+    image: industryGovernmentImg,
+    imageAlt: 'Enterprise IT, surveying, and public-sector infrastructure deployment',
+    ctaLabel: 'Explore Technology Solutions',
+    href: '/technology-solutions',
   },
 ];

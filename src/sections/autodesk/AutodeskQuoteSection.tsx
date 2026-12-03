@@ -13,9 +13,11 @@ import {
   autodeskQuoteSchema,
   type AutodeskQuoteFormValues,
 } from '../../schemas/autodeskQuote';
+import { submitInquiryForm } from '../../services/formSubmission';
 
 export function AutodeskQuoteSection() {
   const [submittedCompany, setSubmittedCompany] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const {
     register,
@@ -34,7 +36,22 @@ export function AutodeskQuoteSection() {
     },
   });
 
-  const onSubmit = (data: AutodeskQuoteFormValues) => {
+  const onSubmit = async (data: AutodeskQuoteFormValues) => {
+    setSubmitError(null);
+    const result = await submitInquiryForm({
+      formType: 'autodesk-quote',
+      fields: {
+        fullName: data.fullName,
+        company: data.company,
+        phone: data.phone,
+        collection: data.collection,
+        details: data.details,
+      },
+    });
+    if (!result.ok) {
+      setSubmitError(result.error ?? 'Unable to submit request.');
+      return;
+    }
     setSubmittedCompany(data.company);
     reset();
   };
@@ -204,6 +221,7 @@ export function AutodeskQuoteSection() {
                   />
                 </div>
 
+<<<<<<< HEAD
                 <FormTextarea
                   id="aq-details"
                   variant="tinted"
@@ -213,6 +231,16 @@ export function AutodeskQuoteSection() {
                   error={errors.details?.message}
                   {...register('details')}
                 />
+=======
+                {submitError && (
+                  <p
+                    role="alert"
+                    className="rounded-[8px] border border-red-200 bg-red-50 px-3 py-2 text-[13px] text-red-700"
+                  >
+                    {submitError}
+                  </p>
+                )}
+>>>>>>> f3d74947d0b7c964c0da239644681dc645878ed0
 
                 <Button
                   type="submit"
@@ -220,7 +248,7 @@ export function AutodeskQuoteSection() {
                   disabled={isSubmitting}
                   className="w-full"
                 >
-                  Send Request Now
+                  {isSubmitting ? 'Sending...' : 'Send Request Now'}
                 </Button>
               </form>
             )}

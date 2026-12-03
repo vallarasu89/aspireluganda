@@ -31,6 +31,16 @@ const SecurityCommunications = lazy(() =>
 const SoftwareLicensing = lazy(
   () => import('./pages/SoftwareLicensing/SoftwareLicensing'),
 );
+const RequestQuote = lazy(
+  () => import('./pages/RequestQuote/RequestQuote'),
+);
+const Training = lazy(() => import('./pages/Training/Training'));
+const CustomSoftware = lazy(
+  () => import('./pages/CustomSoftware/CustomSoftware'),
+);
+const Logistics = lazy(() => import('./pages/Logistics/Logistics'));
+const Partners = lazy(() => import('./pages/Partners/Partners'));
+const Contact = lazy(() => import('./pages/Contact/Contact'));
 
 function PageSkeleton() {
   return (
@@ -87,6 +97,15 @@ export default function App() {
               path="/software-licensing"
               element={<SoftwareLicensing />}
             />
+            <Route path="/request-quote" element={<RequestQuote />} />
+            <Route path="/training" element={<Training />} />
+            <Route
+              path="/custom-software-development"
+              element={<CustomSoftware />}
+            />
+            <Route path="/logistics-services" element={<Logistics />} />
+            <Route path="/partners" element={<Partners />} />
+            <Route path="/contact" element={<Contact />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/request-a-quote" element={<Contact />} />

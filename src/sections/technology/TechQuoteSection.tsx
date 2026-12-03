@@ -16,9 +16,11 @@ import {
   technologyQuoteSchema,
   type TechnologyQuoteFormValues,
 } from '../../schemas/technologyQuote';
+import { submitInquiryForm } from '../../services/formSubmission';
 
 export function TechQuoteSection() {
   const [submittedValues, setSubmittedValues] = useState<TechnologyQuoteFormValues | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const {
     register,
@@ -36,7 +38,21 @@ export function TechQuoteSection() {
     },
   });
 
-  const onSubmit = (values: TechnologyQuoteFormValues) => {
+  const onSubmit = async (values: TechnologyQuoteFormValues) => {
+    setSubmitError(null);
+    const result = await submitInquiryForm({
+      formType: 'technology-quote',
+      fields: {
+        organization: values.organization,
+        contactPerson: values.contactPerson,
+        phone: values.phone,
+        productLine: values.productLine,
+      },
+    });
+    if (!result.ok) {
+      setSubmitError(result.error ?? 'Unable to submit quote request.');
+      return;
+    }
     setSubmittedValues(values);
   };
 
@@ -209,15 +225,33 @@ export function TechQuoteSection() {
                     )}
                   />
 
+<<<<<<< HEAD
                   <ActionButton
+=======
+                  {submitError && (
+                    <p
+                      role="alert"
+                      className="rounded-[4px] border border-red-200 bg-red-50 px-3 py-2 text-[13px] text-red-700"
+                    >
+                      {submitError}
+                    </p>
+                  )}
+
+                  <button
+>>>>>>> f3d74947d0b7c964c0da239644681dc645878ed0
                     type="submit"
                     variant="navy"
                     fullWidth
                     isLoading={isSubmitting}
                     className="mt-1 h-[48px]"
                   >
+<<<<<<< HEAD
                     Submit Quote Request
                   </ActionButton>
+=======
+                    {isSubmitting ? 'Submitting...' : 'Submit Quote Request'}
+                  </button>
+>>>>>>> f3d74947d0b7c964c0da239644681dc645878ed0
                 </form>
               )}
             </div>

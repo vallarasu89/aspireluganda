@@ -13,10 +13,18 @@ import {
   industrialQuoteSchema,
   type IndustrialQuoteFormValues,
 } from '../../schemas/industrialQuote';
+import { submitInquiryForm } from '../../services/formSubmission';
 
 export function IndustrialClosingCtaSection() {
+<<<<<<< HEAD
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
+=======
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [selectedFileName, setSelectedFileName] = useState('');
+>>>>>>> f3d74947d0b7c964c0da239644681dc645878ed0
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const {
     register,
@@ -35,10 +43,42 @@ export function IndustrialClosingCtaSection() {
     },
   });
 
+<<<<<<< HEAD
   const onSubmit = (_data: IndustrialQuoteFormValues) => {
     setSubmitted(true);
     reset();
     setSelectedFile(null);
+=======
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setSelectedFile(file);
+      setSelectedFileName(file.name);
+    }
+  };
+
+  const onSubmit = async (data: IndustrialQuoteFormValues) => {
+    setSubmitError(null);
+    const result = await submitInquiryForm({
+      formType: 'industrial-quote',
+      fields: {
+        organization: data.organization,
+        email: data.email,
+        phone: data.phone,
+        category: data.category,
+        details: data.details,
+      },
+      attachment: selectedFile,
+    });
+    if (!result.ok) {
+      setSubmitError(result.error ?? 'Unable to submit quotation request.');
+      return;
+    }
+    setSubmitted(true);
+    reset();
+    setSelectedFile(null);
+    setSelectedFileName('');
+>>>>>>> f3d74947d0b7c964c0da239644681dc645878ed0
   };
 
   return (
@@ -217,8 +257,17 @@ export function IndustrialClosingCtaSection() {
                 subtitle="PDF, Excel, Word, or CSV up to 25MB"
               />
 
+              {submitError && (
+                <p
+                  role="alert"
+                  className="rounded-[8px] border border-red-200 bg-red-50 px-3 py-2 text-[13px] text-red-700"
+                >
+                  {submitError}
+                </p>
+              )}
+
               <Button type="submit" variant="primary" disabled={isSubmitting} className="mt-1 w-full">
-                <span>Submit Quotation Request</span>
+                <span>{isSubmitting ? 'Submitting...' : 'Submit Quotation Request'}</span>
                 <img
                   src={ctaSubmitArrowIcon}
                   alt=""
