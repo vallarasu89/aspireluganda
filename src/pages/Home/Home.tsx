@@ -32,9 +32,9 @@ export default function Home() {
         <HeroSection />
         <WhoWeAreSection />
         <CoreBusinessAreasSection />
+        <ServicesSection />
         <ProductsSection />
         <AutodeskFeatureSection />
-        <ServicesSection />
         <IndustriesSection />
         <ReliabilitySection />
         <WhyAspirelSection />

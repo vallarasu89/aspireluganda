@@ -14,7 +14,7 @@ import industryManufacturingImg from '../assets/images/industry-manufacturing.pn
 import industryTradersImg from '../assets/images/industry-traders.png';
 import productAutodeskImg from '../assets/images/product-autodesk.png';
 import productConstructionImg from '../assets/images/product-construction.jpg';
-import productIndustrialImg from '../assets/images/product-industrial.png';
+import productIndustrialImg from '../assets/images/product-industrial-ppe-pipes.jpg';
 import productOfficeImg from '../assets/images/product-office.jpg';
 import productSecurityImg from '../assets/images/product-security.png';
 import productTechImg from '../assets/images/product-tech.png';
@@ -453,8 +453,8 @@ export const HOME_CASE_STUDIES: CaseStudyItem[] = [
       'Direct tier-1 OEM traceability & factory warranties',
       'Audit-ready COA, MSDS & UNBS compliance packs',
     ],
-    image: industryEnergyImg,
-    imageAlt: 'Power generation and industrial utility infrastructure',
+    image: productIndustrialImg,
+    imageAlt: 'Industrial engineer inspecting plant piping and valve assemblies',
     ctaLabel: 'Explore Industrial Supplies',
     href: '/industrial-supplies',
   },

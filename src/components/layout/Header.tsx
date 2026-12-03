@@ -1,12 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, ChevronDown, Menu, Phone, X } from 'lucide-react';
+import {
+  ArrowRight,
+  ChevronDown,
+  Mail,
+  Menu,
+  MessageCircle,
+  Phone,
+  Search,
+  X,
+} from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import headerBadgeIcon from '../../assets/icons/header-badge.svg';
-import mailWhiteIcon from '../../assets/icons/mail-white.svg';
-import phoneWhiteIcon from '../../assets/icons/phone-white.svg';
-import searchIcon from '../../assets/icons/search.svg';
-import whatsappWhiteIcon from '../../assets/icons/whatsapp-white.svg';
 import logoLight from '../../assets/images/logo-light.png';
 import { PRODUCT_LINES } from '../../constants/homeData';
 import { MEGA_MENUS, type MegaMenuKey } from '../../constants/megaMenuData';
@@ -41,6 +46,10 @@ export function Header() {
   const [openMegaMenu, setOpenMegaMenu] = useState<MegaMenuKey | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  const isHome = pathname === '/';
+  const isTransparent = isHome && !isScrolled && !searchOpen && !mobileMenuOpen;
 
   const activeMegaConfig = MEGA_MENUS.find((m) => m.key === openMegaMenu) ?? null;
 
@@ -87,10 +96,17 @@ export function Header() {
         setSearchOpen(false);
       }
     };
+    const handleScroll = () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      setIsScrolled(scrollTop > 10);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('keydown', handleKeyDown);
     document.addEventListener('mousedown', handleClickOutside);
     return () => {
       clearCloseTimer();
+      window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('mousedown', handleClickOutside);
     };
@@ -110,23 +126,34 @@ export function Header() {
           setOpenMegaMenu(null);
         }
       }}
-      className="sticky top-0 z-50 w-full shadow-[var(--shadow-header)]"
+      className={`${
+        isHome ? 'fixed left-0 right-0 top-0' : 'sticky top-0'
+      } z-50 w-full transition-all duration-200 ${
+        isTransparent ? 'bg-transparent' : 'shadow-[var(--shadow-header)]'
+      }`}
     >
-      {/* Top Utility Bar */}
-      <div className="bg-[var(--color-primary)] text-[var(--color-white)]">
-        <div className="mx-auto flex min-h-[36px] max-w-[var(--container-width)] flex-wrap items-center justify-between gap-2 px-3 py-1 sm:min-h-[40px] sm:px-8 sm:py-1.5">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 sm:gap-x-6 sm:gap-y-1">
+      {/* Top Utility Bar (Hides on scroll) */}
+      <div
+        className={`overflow-hidden transition-all duration-200 ${
+          isScrolled
+            ? 'max-h-0 border-b-0 opacity-0'
+            : isTransparent
+              ? 'max-h-16 border-b border-white/15 bg-transparent text-white/90 opacity-100'
+              : 'max-h-16 border-b border-[#e5e7eb] bg-[#f8f9fb] text-[#4b5563] opacity-100'
+        }`}
+      >
+        <div className="mx-auto flex min-h-[36px] max-w-[var(--container-width)] flex-wrap items-center justify-between gap-2 px-3 py-1 sm:px-8 sm:py-1.5">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-0.5 sm:gap-x-6">
             <a
               href={CONTACT_INFO.phoneHref}
-              className="inline-flex items-center gap-1 font-[var(--font-body)] text-[11.5px] leading-[20px] whitespace-nowrap text-[var(--color-white)] transition-opacity hover:opacity-85 sm:gap-1.5 sm:text-[14px] sm:leading-[22px]"
+              className={`inline-flex items-center gap-1.5 font-[var(--font-body)] text-[11.5px] font-medium leading-[20px] whitespace-nowrap transition-colors sm:text-[12.5px] ${
+                isTransparent ? 'text-white/90 hover:text-[#e8c265]' : 'text-[#374151] hover:text-[#112587]'
+              }`}
             >
-              <img
-                src={phoneWhiteIcon}
-                alt=""
-                width={12}
-                height={12}
+              <Phone
+                size={12}
                 aria-hidden="true"
-                className="shrink-0"
+                className={`shrink-0 ${isTransparent ? 'text-[#e8c265]' : 'text-[#112587]'}`}
               />
               <span>{CONTACT_INFO.phone}</span>
             </a>
@@ -135,55 +162,65 @@ export function Header() {
               href={CONTACT_INFO.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-[var(--font-body)] text-[11.5px] leading-[20px] whitespace-nowrap text-[var(--color-white)] transition-opacity hover:opacity-85 sm:gap-1.5 sm:text-[14px] sm:leading-[22px]"
+              className={`inline-flex items-center gap-1.5 font-[var(--font-body)] text-[11.5px] font-medium leading-[20px] whitespace-nowrap transition-colors sm:text-[12.5px] ${
+                isTransparent ? 'text-white/90 hover:text-[#e8c265]' : 'text-[#374151] hover:text-[#112587]'
+              }`}
             >
-              <img
-                src={whatsappWhiteIcon}
-                alt=""
-                width={13.33}
-                height={13.33}
+              <MessageCircle
+                size={12}
                 aria-hidden="true"
-                className="shrink-0"
+                className={`shrink-0 ${isTransparent ? 'text-[#e8c265]' : 'text-[#112587]'}`}
               />
               <span>{CONTACT_INFO.whatsappDisplay}</span>
             </a>
 
             <a
               href={CONTACT_INFO.emailHref}
-              className="hidden items-center gap-1.5 font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-white)] transition-opacity hover:opacity-85 md:inline-flex"
+              className={`hidden items-center gap-1.5 font-[var(--font-body)] text-[12.5px] font-medium leading-[20px] transition-colors md:inline-flex ${
+                isTransparent ? 'text-white/90 hover:text-[#e8c265]' : 'text-[#374151] hover:text-[#112587]'
+              }`}
             >
-              <img
-                src={mailWhiteIcon}
-                alt=""
-                width={13.33}
-                height={10.67}
+              <Mail
+                size={12}
                 aria-hidden="true"
-                className="shrink-0"
+                className={`shrink-0 ${isTransparent ? 'text-[#e8c265]' : 'text-[#112587]'}`}
               />
               <span>{CONTACT_INFO.email}</span>
             </a>
           </div>
 
-          <p className="hidden font-[var(--font-body)] text-[12px] font-semibold uppercase leading-[16px] tracking-[0.6px] text-[var(--color-on-dark)] lg:block">
+          <p
+            className={`hidden font-[var(--font-body)] text-[11px] font-semibold uppercase leading-[16px] tracking-[0.8px] lg:block ${
+              isTransparent ? 'text-white/75' : 'text-[#6b7280]'
+            }`}
+          >
             {CONTACT_INFO.topBarTagline}
           </p>
         </div>
       </div>
 
       {/* Main Navigation Bar */}
-      <div className="relative bg-[var(--color-surface)]">
-        <div className="mx-auto flex h-[64px] max-w-[var(--container-width)] items-center justify-between px-4 sm:h-[80px] sm:px-8">
+      <div
+        className={`relative transition-colors duration-200 ${
+          isTransparent
+            ? 'border-b border-white/10 bg-transparent'
+            : 'border-b border-[#e5e7eb] bg-white shadow-sm'
+        }`}
+      >
+        <div className="mx-auto flex h-[64px] max-w-[var(--container-width)] items-center justify-between px-4 sm:h-[74px] sm:px-8">
           <Link
             to="/"
             aria-label="Aspirel Uganda Limited Home"
-            className="flex shrink-0 items-center"
+            className={`flex shrink-0 items-center transition-all ${
+              isTransparent ? 'rounded-[6px] bg-white/95 px-2 py-1 shadow-xs' : ''
+            }`}
           >
             <img
               src={logoLight}
               alt="Aspirel Uganda Limited"
               width={60.5}
               height={80}
-              className="h-[56px] w-auto object-contain sm:h-[80px] sm:w-[60.5px]"
+              className="h-[46px] w-auto object-contain sm:h-[58px]"
             />
           </Link>
 
@@ -211,10 +248,14 @@ export function Header() {
                       setSearchOpen(false);
                       setOpenMegaMenu((prev) => (prev === menu.key ? null : menu.key));
                     }}
-                    className={`inline-flex items-center gap-1 py-2 font-[var(--font-body)] text-[14px] leading-[20px] tracking-[0.28px] transition-colors cursor-pointer ${
-                      isOpen || active
-                        ? 'font-semibold text-[var(--color-primary)]'
-                        : 'font-medium text-[var(--color-body)] hover:text-[var(--color-primary)]'
+                    className={`relative inline-flex cursor-pointer items-center gap-1 py-2 font-[var(--font-body)] text-[14px] leading-[20px] tracking-[0.2px] transition-colors ${
+                      isTransparent
+                        ? isOpen || active
+                          ? 'font-semibold text-[#e8c265]'
+                          : 'font-medium text-white hover:text-[#e8c265]'
+                        : isOpen || active
+                          ? 'font-semibold text-[#112587] after:absolute after:inset-x-0 after:-bottom-[1px] after:h-[2px] after:bg-[#112587]'
+                          : 'font-medium text-[#374151] hover:text-[#112587]'
                     }`}
                   >
                     <span>{menu.label}</span>
@@ -231,10 +272,12 @@ export function Header() {
             <Link
               to="/about"
               aria-current={pathname === '/about' ? 'page' : undefined}
-              className={`py-2 font-[var(--font-body)] text-[14px] leading-[20px] tracking-[0.28px] transition-colors ${
-                pathname === '/about'
-                  ? 'font-semibold text-[var(--color-primary)]'
-                  : 'font-medium text-[var(--color-body)] hover:text-[var(--color-primary)]'
+              className={`relative py-2 font-[var(--font-body)] text-[14px] leading-[20px] tracking-[0.2px] transition-colors ${
+                isTransparent
+                  ? 'font-medium text-white hover:text-[#e8c265]'
+                  : pathname === '/about'
+                    ? 'font-semibold text-[#112587] after:absolute after:inset-x-0 after:-bottom-[1px] after:h-[2px] after:bg-[#112587]'
+                    : 'font-medium text-[#374151] hover:text-[#112587]'
               }`}
             >
               About
@@ -243,10 +286,12 @@ export function Header() {
             <Link
               to="/contact"
               aria-current={pathname === '/contact' ? 'page' : undefined}
-              className={`py-2 font-[var(--font-body)] text-[14px] leading-[20px] tracking-[0.28px] transition-colors ${
-                pathname === '/contact'
-                  ? 'font-semibold text-[var(--color-primary)]'
-                  : 'font-medium text-[var(--color-body)] hover:text-[var(--color-primary)]'
+              className={`relative py-2 font-[var(--font-body)] text-[14px] leading-[20px] tracking-[0.2px] transition-colors ${
+                isTransparent
+                  ? 'font-medium text-white hover:text-[#e8c265]'
+                  : pathname === '/contact'
+                    ? 'font-semibold text-[#112587] after:absolute after:inset-x-0 after:-bottom-[1px] after:h-[2px] after:bg-[#112587]'
+                    : 'font-medium text-[#374151] hover:text-[#112587]'
               }`}
             >
               Contact
@@ -263,15 +308,23 @@ export function Header() {
               }}
               aria-label="Search Product Catalog"
               aria-expanded={searchOpen}
-              className="inline-flex size-[40px] items-center justify-center rounded-[12px] transition-colors hover:bg-[var(--color-surface-tint)] cursor-pointer"
+              className={`inline-flex size-[40px] cursor-pointer items-center justify-center rounded-[12px] transition-colors ${
+                isTransparent
+                  ? 'text-white hover:bg-white/15'
+                  : 'text-[#374151] hover:bg-[var(--color-surface-tint)]'
+              }`}
             >
-              <img src={searchIcon} alt="" width={16.5} height={16.5} aria-hidden="true" />
+              <Search size={17} aria-hidden="true" />
             </button>
 
             <div className="hidden lg:block">
               <Link
                 to="/contact"
-                className="inline-flex h-[48px] items-center justify-center gap-2 rounded-[8px] bg-[var(--color-accent)] px-6 font-[var(--font-heading)] text-[16px] font-normal leading-[24px] tracking-[0.16px] text-[var(--color-accent-text)] shadow-[var(--shadow-cta)] transition-all duration-200 hover:bg-[var(--color-accent-hover)] active:scale-[0.98]"
+                className={`inline-flex h-[42px] items-center justify-center gap-2 rounded-[6px] px-5 font-[var(--font-heading)] text-[14px] font-semibold leading-[20px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                  isTransparent
+                    ? 'bg-[#e8c265] text-[#161b2a] hover:bg-[#dfb54d] focus-visible:outline-[#e8c265]'
+                    : 'bg-[#112587] text-white hover:bg-[#0d1d6b] focus-visible:outline-[#112587]'
+                }`}
               >
                 Request a Quote
               </Link>
@@ -301,7 +354,11 @@ export function Header() {
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-nav-menu"
-              className="inline-flex size-[40px] items-center justify-center rounded-[8px] text-[var(--color-primary)] hover:bg-[var(--color-surface-tint)] lg:hidden cursor-pointer"
+              className={`inline-flex size-[40px] cursor-pointer items-center justify-center rounded-[8px] transition-colors lg:hidden ${
+                isTransparent
+                  ? 'text-white hover:bg-white/15'
+                  : 'text-[var(--color-primary)] hover:bg-[var(--color-surface-tint)]'
+              }`}
             >
               {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
@@ -318,11 +375,11 @@ export function Header() {
               aria-label={`${activeMegaConfig.label} menu`}
               onMouseEnter={clearCloseTimer}
               onMouseLeave={scheduleCloseMegaMenu}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: -8 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: -6 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
-              transition={{ duration: 0.18, ease: 'easeOut' }}
-              className="absolute left-0 right-0 top-full z-50 hidden border-t border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-lg)] lg:block"
+              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+              transition={{ duration: 0.15, ease: 'easeOut' }}
+              className="absolute left-0 right-0 top-full z-50 hidden border-t border-[#e5e7eb] bg-white shadow-xl lg:block"
             >
               <div className="mx-auto max-w-[var(--container-width)] px-8 py-7">
                 {activeMegaConfig.sectionTitle && (
