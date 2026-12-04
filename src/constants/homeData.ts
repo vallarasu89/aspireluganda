@@ -166,7 +166,7 @@ export const AUTODESK_SUITES: AutodeskSuiteItem[] = [
     title: 'AEC Collection',
     description:
       'Includes Revit, AutoCAD, Civil 3D, Navisworks Manage, and InfraWorks in one complete design package.',
-    footerLabel: 'Annual & 3-Year Subscriptions →',
+    footerLabel: 'Annual & 3-Year Subscriptions',
   },
   {
     id: 'product-design-mfg',
@@ -174,7 +174,7 @@ export const AUTODESK_SUITES: AutodeskSuiteItem[] = [
     title: 'Product Design & Manufacturing Collection (PDMC)',
     description:
       'Inventor, AutoCAD, Fusion 360, and Navisworks tailored for mechanical drafting, fabrication, and tooling.',
-    footerLabel: 'Dedicated Workstation Keys →',
+    footerLabel: 'Dedicated Workstation Keys',
   },
   {
     id: 'autodesk-forma',
@@ -182,7 +182,7 @@ export const AUTODESK_SUITES: AutodeskSuiteItem[] = [
     title: 'Autodesk Forma',
     description:
       'AI-native, end-to-end industry cloud platform (formerly Autodesk Construction Cloud) connecting planning, design, and construction workflows.',
-    footerLabel: 'Explore Autodesk Forma →',
+    footerLabel: 'Explore Autodesk Forma',
   },
   {
     id: 'media-entertainment',
@@ -190,7 +190,7 @@ export const AUTODESK_SUITES: AutodeskSuiteItem[] = [
     title: 'Media & Entertainment (M&E) Collection',
     description:
       '3ds Max, Maya, and Arnold rendering for architectural walkthroughs, broadcast design, and simulations.',
-    footerLabel: 'Studio Network Licensing →',
+    footerLabel: 'Studio Network Licensing',
   },
 ];
 

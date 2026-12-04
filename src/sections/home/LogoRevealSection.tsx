@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import logoLight from '../../assets/images/logo-light.png';
+import logoMask from '../../assets/images/logo-mask.svg';
 import teamworkImg from '../../assets/images/who-we-are.jpg';
 
 export function LogoRevealSection() {
@@ -85,8 +86,8 @@ export function LogoRevealSection() {
             {
               opacity: maskOverlayOpacity,
               '--logo-size': logoMaskPx,
-              maskImage: `linear-gradient(#000, #000), url(${logoLight})`,
-              WebkitMaskImage: `linear-gradient(#000, #000), url(${logoLight})`,
+              maskImage: `linear-gradient(#000, #000), url(${logoMask})`,
+              WebkitMaskImage: `linear-gradient(#000, #000), url(${logoMask})`,
               maskPosition: 'center, center 44%',
               WebkitMaskPosition: 'center, center 44%',
               maskRepeat: 'no-repeat, no-repeat',
