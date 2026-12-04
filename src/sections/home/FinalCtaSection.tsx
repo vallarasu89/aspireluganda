@@ -5,10 +5,14 @@ import { useForm } from 'react-hook-form';
 import { Link } from 'react-router-dom';
 import whatsappDeskIcon from '../../assets/icons/whatsapp-desk.svg';
 <<<<<<< HEAD
+<<<<<<< HEAD
 import { FormInput, FormTextarea } from '../../components/common/FormField';
 =======
 import ctaBgImg from '../../assets/images/procurement/hero-logistics.png';
 >>>>>>> f3d74947d0b7c964c0da239644681dc645878ed0
+=======
+import ctaBgImg from '../../assets/images/all images/hero-logistics.webp';
+>>>>>>> 8d9032dd1d18f68e12edd8dc27aea7d324545f3a
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { CONTACT_INFO } from '../../constants/navigation';
 import { requisitionSchema, type RequisitionFormValues } from '../../schemas/requisition';

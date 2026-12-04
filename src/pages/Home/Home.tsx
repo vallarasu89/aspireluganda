@@ -1,3 +1,4 @@
+import { ScrollProgressBar } from '../../components/common/MotionPrimitives';
 import { Footer } from '../../components/layout/Footer';
 import { Header } from '../../components/layout/Header';
 import { AutodeskFeatureSection } from '../../sections/home/AutodeskFeatureSection';
@@ -9,6 +10,7 @@ import { FinalCtaSection } from '../../sections/home/FinalCtaSection';
 import { HeroSection } from '../../sections/home/HeroSection';
 import { HowWeWorkSection } from '../../sections/home/HowWeWorkSection';
 import { IndustriesSection } from '../../sections/home/IndustriesSection';
+import { LogoRevealSection } from '../../sections/home/LogoRevealSection';
 import { PartnersSection } from '../../sections/home/PartnersSection';
 import { ProductsSection } from '../../sections/home/ProductsSection';
 import { ReliabilitySection } from '../../sections/home/ReliabilitySection';
@@ -26,6 +28,7 @@ export default function Home() {
         Skip to main content
       </a>
 
+      <ScrollProgressBar />
       <Header />
 
       <main id="main-content" className="flex-1">
@@ -42,6 +45,7 @@ export default function Home() {
         <CaseStudiesSection />
         <PartnersSection />
         <HowWeWorkSection />
+        <LogoRevealSection />
         <FinalCtaSection />
         <FaqSection />
       </main>
