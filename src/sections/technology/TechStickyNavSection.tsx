@@ -12,12 +12,26 @@ export function TechStickyNavSection() {
       items={TECH_PILL_NAV_ITEMS}
       activeId={activeId}
       onSelect={setActiveId}
-      navClassName="sticky top-[120px] z-30 border-b border-[var(--color-border)] bg-white/95 shadow-[var(--shadow-sm)] backdrop-blur-[12px]"
-      containerClassName="mx-auto flex max-w-[var(--container-width)] items-center gap-2 overflow-x-auto px-4 py-2 sm:px-8"
-      listClassName="flex items-center gap-2"
-      pillClassName="shrink-0 rounded-[12px] px-4 py-1 font-[var(--font-body)] text-[14px] font-medium leading-[20px] tracking-[0.28px] transition-colors"
+      navClassName="border-b border-[#e5e7eb] bg-white py-2 shadow-[0_4px_14px_-6px_rgba(15,23,42,0.06)]"
+      containerClassName="mx-auto flex max-w-[var(--container-width)] items-center gap-2 px-4 sm:px-8"
+      listClassName="flex flex-nowrap items-center gap-1.5 py-0.5"
+      pillClassName="shrink-0 whitespace-nowrap rounded-[8px] border px-3 py-1.5 font-[var(--font-body)] text-[12px] font-semibold leading-[16px] tracking-[0.3px] transition-all duration-200 sm:px-3.5"
+      scrollableWithArrows
+      activePillClassName="border-[#112587] bg-[#112587] text-white shadow-xs"
+      inactivePillClassName="border-[#e5e7eb] bg-[#f8f9fb] text-[#4b5563] hover:border-[#112587]/40 hover:bg-white hover:text-[#112587]"
+      rightSlot={
+        <div className="hidden shrink-0 items-center gap-2 pl-4 lg:flex">
+          <span aria-hidden="true" className="relative flex size-2">
+            <span className="absolute inline-flex h-full w-full rounded-full bg-[#1e8e5a] opacity-60 motion-safe:animate-ping" />
+            <span className="relative inline-flex size-2 rounded-full bg-[#1e8e5a]" />
+          </span>
+          <span className="font-[var(--font-body)] text-[13px] font-medium leading-[18px] text-[#4b5563]">
+            Kampala Desk Active
+          </span>
+        </div>
+      }
       prefix={
-        <div className="flex shrink-0 items-center gap-1 pr-1">
+        <div className="mr-0.5 flex shrink-0 items-center gap-1.5 border-r border-[#e5e7eb] pr-2 sm:mr-1 sm:pr-3">
           <img
             src={filterSlidersIcon}
             alt=""
@@ -26,7 +40,7 @@ export function TechStickyNavSection() {
             aria-hidden="true"
             className="shrink-0"
           />
-          <span className="font-[var(--font-body)] text-[12px] font-semibold uppercase leading-[16px] tracking-[0.6px] text-[var(--color-muted)]">
+          <span className="font-[var(--font-body)] text-[11.5px] font-bold uppercase leading-[16px] tracking-[0.8px] text-[#112587]">
             FILTER:
           </span>
         </div>

@@ -7,7 +7,7 @@ import arrowIcon from '../../assets/icons/security/sec-arrow.svg';
 
 export function CommunicationsSection() {
   return (
-    <section className="border-y border-slate-200 bg-[#f8fafc] py-16 sm:py-20">
+    <section className="border-y border-slate-200 bg-[#f8fafc] py-10 sm:py-12">
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <FadeInView>
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">

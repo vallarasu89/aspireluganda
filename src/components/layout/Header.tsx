@@ -36,7 +36,11 @@ const SERVICE_ROUTES = [
   '/logistics-services',
 ];
 
-export function Header() {
+export interface HeaderProps {
+  overlayHero?: boolean;
+}
+
+export function Header({ overlayHero = false }: HeaderProps = {}) {
   const { pathname, hash } = useLocation();
   const prefersReducedMotion = useReducedMotion();
   const headerRef = useRef<HTMLElement>(null);
@@ -50,7 +54,8 @@ export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
 
   const isHome = pathname === '/';
-  const isTransparent = isHome && !isScrolled && !searchOpen && !mobileMenuOpen;
+  const hasOverlayHero = isHome || overlayHero;
+  const isTransparent = hasOverlayHero && !isScrolled && !searchOpen && !mobileMenuOpen;
 
   const activeMegaConfig = MEGA_MENUS.find((m) => m.key === openMegaMenu) ?? null;
 
@@ -128,7 +133,7 @@ export function Header() {
         }
       }}
       className={`${
-        isHome ? 'fixed left-0 right-0 top-0' : 'sticky top-0'
+        hasOverlayHero ? 'fixed left-0 right-0 top-0' : 'sticky top-0'
       } z-50 w-full transition-all duration-200 ${
         isTransparent ? 'bg-transparent' : 'shadow-[var(--shadow-header)]'
       }`}
@@ -319,12 +324,6 @@ export function Header() {
             </button>
 
             <div className="hidden lg:block">
-<<<<<<< HEAD
-              <Button
-                href={pathname === '/contact' ? '#quotation-form-section' : '/contact#quotation-form-section'}
-                variant="accent"
-                className="!px-6 shadow-[var(--shadow-cta)]"
-=======
               <Link
                 to="/contact"
                 className={`inline-flex h-[38px] items-center justify-center gap-2 rounded-[6px] px-4 font-[var(--font-heading)] text-[13px] font-semibold leading-[18px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${
@@ -332,7 +331,6 @@ export function Header() {
                     ? 'bg-[#e8c265] text-[#161b2a] hover:bg-[#dfb54d] focus-visible:outline-[#e8c265]'
                     : 'bg-[#112587] text-white hover:bg-[#0d1d6b] focus-visible:outline-[#112587]'
                 }`}
->>>>>>> f3d74947d0b7c964c0da239644681dc645878ed0
               >
                 Request a Quote
               </Link>
@@ -661,18 +659,9 @@ export function Header() {
                     </li>
                   );
                 })}
-<<<<<<< HEAD
-                <li className="pt-2">
-                  <Button
-                    href={pathname === '/contact' ? '#quotation-form-section' : '/contact#quotation-form-section'}
-                    variant="accent"
-                    className="w-full"
-=======
-
                 <li>
                   <Link
                     to="/about"
->>>>>>> f3d74947d0b7c964c0da239644681dc645878ed0
                     onClick={() => setMobileMenuOpen(false)}
                     className="block rounded-[8px] border border-[var(--color-border)] px-4 py-3 font-[var(--font-heading)] text-[15px] font-semibold text-[var(--color-ink-dark)] hover:text-[var(--color-primary)]"
                   >

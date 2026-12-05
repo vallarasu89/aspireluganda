@@ -62,51 +62,57 @@ export function SecurityRfpDeskSection() {
   };
 
   return (
-    <section id="security-rfp" className="border-t border-slate-200 bg-[#f8fafc] py-16 sm:py-20 scroll-mt-24">
-      <div className="mx-auto max-w-[920px] px-4 sm:px-6 lg:px-8">
+    <section id="security-rfp" className="border-t border-slate-200 bg-[#f8fafc] py-10 sm:py-12 scroll-mt-24">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <FadeInView>
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-sm">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-100 pb-6">
+          <div className="grid overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-md lg:grid-cols-12">
+            <div className="flex flex-col justify-between bg-slate-900 p-6 text-white sm:p-8 lg:col-span-5 lg:p-10">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full bg-[#eef1fb] px-3 py-1">
-                  <img src={rfpBadgeIcon} alt="" className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span className="text-[11px] font-bold uppercase tracking-[1px] text-[#1a2881]">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#b8963e]/40 bg-[#b8963e]/15 px-3 py-1">
+                  <img src={rfpBadgeIcon} alt="" className="h-3.5 w-3.5 brightness-0 invert" aria-hidden="true" />
+                  <span className="text-[11px] font-bold uppercase tracking-[1px] text-[#e6c773]">
                     Tenders, BOQs &amp; Bulk Procurement
                   </span>
                 </div>
-                <h2 className="mt-3 font-[var(--font-heading)] text-[24px] sm:text-[30px] font-bold text-slate-900">
+                <h2 className="mt-4 font-[var(--font-heading)] text-[26px] sm:text-[32px] font-bold leading-[1.2] text-white">
                   Quick Security RFP &amp; BOQ Desk
                 </h2>
-                <p className="mt-1.5 text-[14.5px] text-slate-600">
+                <p className="mt-3 text-[15px] leading-[1.65] text-slate-300">
                   Submit your equipment schedule or site requirements for an official proforma
                   invoice within 24 hours.
                 </p>
               </div>
+
+              <div className="mt-8 flex items-start gap-2.5 rounded-2xl border border-slate-700/80 bg-slate-800/70 p-4 text-[13px] leading-[1.5] text-slate-300">
+                <img src={lockIcon} alt="" className="mt-0.5 h-4 w-4 shrink-0 brightness-0 invert" aria-hidden="true" />
+                <span>Confidential tender &amp; BOQ handling under NDA upon request.</span>
+              </div>
             </div>
 
-            {submitted ? (
-              <div className="mt-8 rounded-2xl border border-emerald-200 bg-emerald-50 p-6 sm:p-8 text-center">
-                <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" />
-                <h3 className="mt-3 font-[var(--font-heading)] text-[20px] font-bold text-slate-900">
-                  RFP / BOQ Request Received
-                </h3>
-                <p className="mt-2 text-[14.5px] text-slate-600">
-                  Thank you. Our security and communications engineering desk in Kampala will review
-                  your requirements and send a formal quotation shortly.
-                </p>
-                <div className="mt-6">
-                  <Button
-                    type="button"
-                    variant="primary"
-                    onClick={() => setSubmitted(false)}
-                    className="bg-[#1a2881] hover:bg-[#142068]"
-                  >
-                    Submit Another Request
-                  </Button>
+            <div className="p-6 sm:p-8 lg:col-span-7 lg:p-10">
+              {submitted ? (
+                <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-emerald-200 bg-emerald-50 p-6 sm:p-8 text-center">
+                  <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" />
+                  <h3 className="mt-3 font-[var(--font-heading)] text-[20px] font-bold text-slate-900">
+                    RFP / BOQ Request Received
+                  </h3>
+                  <p className="mt-2 text-[14.5px] text-slate-600">
+                    Thank you. Our security and communications engineering desk in Kampala will review
+                    your requirements and send a formal quotation shortly.
+                  </p>
+                  <div className="mt-6">
+                    <Button
+                      type="button"
+                      variant="primary"
+                      onClick={() => setSubmitted(false)}
+                      className="bg-[#1a2881] hover:bg-[#142068]"
+                    >
+                      Submit Another Request
+                    </Button>
+                  </div>
                 </div>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-5" noValidate>
+              ) : (
+                <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
                 <div className="grid gap-5 sm:grid-cols-2">
                   <FormInput
                     id="sec-fullName"
@@ -193,7 +199,6 @@ export function SecurityRfpDeskSection() {
                   />
                 </div>
 
-<<<<<<< HEAD
                 <FormTextarea
                   id="sec-specifications"
                   variant="tinted"
@@ -203,7 +208,7 @@ export function SecurityRfpDeskSection() {
                   error={errors.specifications?.message}
                   {...register('specifications')}
                 />
-=======
+
                 {submitError && (
                   <p
                     role="alert"
@@ -212,19 +217,13 @@ export function SecurityRfpDeskSection() {
                     {submitError}
                   </p>
                 )}
->>>>>>> f3d74947d0b7c964c0da239644681dc645878ed0
 
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-2">
-                  <div className="flex items-center gap-2 text-[12.5px] text-slate-500">
-                    <img src={lockIcon} alt="" className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span>Confidential tender &amp; BOQ handling under NDA upon request.</span>
-                  </div>
-
+                <div className="flex justify-end pt-2">
                   <Button
                     type="submit"
                     variant="accent"
                     disabled={isSubmitting}
-                    className="gap-2 bg-[#b8963e] text-white hover:bg-[#a68534] border-0 shadow-sm"
+                    className="w-full sm:w-auto gap-2 bg-[#b8963e] text-white hover:bg-[#a68534] border-0 shadow-sm"
                   >
                     <img
                       src={submitIcon}
@@ -237,6 +236,7 @@ export function SecurityRfpDeskSection() {
                 </div>
               </form>
             )}
+            </div>
           </div>
         </FadeInView>
       </div>

@@ -1,35 +1,58 @@
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { TECH_INDUSTRY_ITEMS } from '../../constants/technologyData';
 
 export function TechIndustriesSection() {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <section
       aria-labelledby="tech-industries-heading"
-      className="bg-[var(--color-background)] py-16 lg:py-24"
+      className="border-b border-[#e5e7eb] bg-white py-8 lg:py-10"
     >
-      <div className="mx-auto flex max-w-[var(--container-width)] flex-col gap-8 px-4 sm:px-8">
-        <FadeInView className="flex flex-col items-start">
-          <p className="pb-1 font-[var(--font-body)] text-[12px] font-semibold uppercase leading-[16px] tracking-[0.6px] text-[var(--color-electric)]">
-            DOMAIN SPECIALIZATION
-          </p>
-          <h2
-            id="tech-industries-heading"
-            className="font-[var(--font-heading)] text-[28px] font-bold leading-[36px] tracking-[-0.36px] text-[var(--color-ink-dark)] sm:text-[34px] sm:leading-[42px] lg:text-[36px] lg:leading-[44px]"
-          >
-            Industries Served Across Uganda
-          </h2>
-          <p className="mt-1 max-w-[672px] font-[var(--font-body)] text-[16px] leading-[26px] text-[var(--color-muted)]">
-            Targeted technology infrastructure designed to meet sector-specific compliance,
-            performance benchmarks, and procurement regulations.
-          </p>
+      <div className="mx-auto flex max-w-[var(--container-width)] flex-col gap-5 px-4 sm:px-8 lg:gap-6">
+        <FadeInView className="flex flex-col items-center border-b border-[#e5e7eb] pb-5 text-center">
+          <div className="mx-auto flex max-w-[680px] flex-col items-center gap-2">
+            <div className="flex items-center justify-center gap-2.5">
+              <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
+              <p className="font-[var(--font-body)] text-[11.5px] font-bold uppercase leading-[16px] tracking-[1.4px] text-[#112587]">
+                DOMAIN SPECIALIZATION
+              </p>
+              <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
+            </div>
+            <h2
+              id="tech-industries-heading"
+              className="font-[var(--font-heading)] text-[24px] font-bold leading-[1.2] tracking-[-0.025em] text-[#161b2a] sm:text-[34px] lg:text-[40px]"
+            >
+              Industries Served Across Uganda
+            </h2>
+            <p className="font-[var(--font-body)] text-[14.5px] leading-[24px] text-[#4b5563] sm:text-[16px] sm:leading-[27px]">
+              Targeted technology infrastructure designed to meet sector-specific compliance,
+              performance benchmarks, and procurement regulations.
+            </p>
+          </div>
         </FadeInView>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {TECH_INDUSTRY_ITEMS.map((item, index) => (
-            <FadeInView key={item.id} delay={index * 0.04} className="flex">
-              <article className="flex w-full flex-col justify-between rounded-[8px] bg-[var(--color-surface)] p-4 shadow-[var(--shadow-xs)] transition-shadow duration-200 hover:shadow-[var(--shadow-md)]">
-                <div className="flex flex-col gap-1">
-                  <div className="flex size-[40px] items-center justify-center rounded-[4px] bg-[var(--color-surface-tint)]">
+            <FadeInView
+              key={item.id}
+              delay={index * 0.04}
+              className={`flex ${index === TECH_INDUSTRY_ITEMS.length - 1 ? 'sm:col-span-2 lg:col-span-1' : ''}`}
+            >
+              <motion.article
+                whileHover={prefersReducedMotion ? undefined : { y: -4 }}
+                transition={{ type: 'spring', stiffness: 280, damping: 22 }}
+                className="group relative flex w-full flex-col justify-between overflow-hidden rounded-[12px] border border-[#e5e7eb] bg-[#f8f9fb] p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-200 hover:border-[#112587]/40 hover:bg-white hover:shadow-[0_16px_32px_-14px_rgba(17,37,135,0.16)]"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-[#112587] transition-transform duration-300 ease-out group-hover:scale-x-100"
+                />
+
+                <div className="flex flex-col gap-1.5">
+                  <div className="flex size-10 items-center justify-center rounded-[8px] border border-[#e5e7eb] bg-white shadow-2xs transition-transform duration-200 group-hover:scale-105">
                     <img
                       src={item.icon}
                       alt=""
@@ -39,21 +62,26 @@ export function TechIndustriesSection() {
                       className="shrink-0"
                     />
                   </div>
-                  <h3 className="pt-1 font-[var(--font-heading)] text-[18px] font-bold leading-[26px] text-[var(--color-ink-dark)]">
+                  <h3 className="pt-1.5 font-[var(--font-heading)] text-[17px] font-bold leading-[24px] text-[#161b2a] transition-colors group-hover:text-[#112587]">
                     {item.title}
                   </h3>
-                  <p className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-muted)]">
+                  <p className="font-[var(--font-body)] text-[13.5px] leading-[21px] text-[#4b5563]">
                     {item.description}
                   </p>
                 </div>
 
                 <a
                   href="#tech-quote"
-                  className="mt-4 pt-1 font-[var(--font-body)] text-[12px] font-semibold leading-[16px] tracking-[0.48px] text-[var(--color-electric)] transition-opacity hover:opacity-80"
+                  className="mt-4 inline-flex items-center gap-1.5 border-t border-[#e5e7eb] pt-3 font-[var(--font-heading)] text-[12.5px] font-semibold leading-[18px] text-[#112587] transition-colors group-hover:text-[#0d1d6b]"
                 >
-                  Explore Solutions →
+                  <span>Explore Solutions</span>
+                  <ArrowRight
+                    size={13}
+                    aria-hidden="true"
+                    className="transition-transform duration-200 group-hover:translate-x-0.5"
+                  />
                 </a>
-              </article>
+              </motion.article>
             </FadeInView>
           ))}
         </div>

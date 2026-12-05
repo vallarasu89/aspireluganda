@@ -19,13 +19,7 @@ import {
 import { submitInquiryForm } from '../../services/formSubmission';
 
 export function ProjectSupplyBoqSection() {
-<<<<<<< HEAD
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
-=======
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [selectedFileName, setSelectedFileName] = useState<string>('');
->>>>>>> f3d74947d0b7c964c0da239644681dc645878ed0
   const [selectedCategories, setSelectedCategories] = useState<string[]>([
     'Road Signs',
     'Bitumen',
@@ -59,17 +53,6 @@ export function ProjectSupplyBoqSection() {
     setValue('categories', next, { shouldValidate: true });
   };
 
-<<<<<<< HEAD
-  const onSubmit = (_data: ConstructionBoqFormValues) => {
-=======
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      setSelectedFile(file);
-      setSelectedFileName(file.name);
-    }
-  };
-
   const onSubmit = async (data: ConstructionBoqFormValues) => {
     setSubmitError(null);
     const result = await submitInquiryForm({
@@ -88,15 +71,10 @@ export function ProjectSupplyBoqSection() {
       setSubmitError(result.error ?? 'Unable to submit BOQ request.');
       return;
     }
->>>>>>> f3d74947d0b7c964c0da239644681dc645878ed0
     setSubmitted(true);
     reset();
     setSelectedCategories(['Road Signs', 'Bitumen']);
     setSelectedFile(null);
-<<<<<<< HEAD
-=======
-    setSelectedFileName('');
->>>>>>> f3d74947d0b7c964c0da239644681dc645878ed0
   };
 
   return (

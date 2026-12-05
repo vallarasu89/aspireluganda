@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { ScrollProgressBar } from '../../components/common/MotionPrimitives';
 import { Footer } from '../../components/layout/Footer';
 import { Header } from '../../components/layout/Header';
 import { AecCollectionSection } from '../../sections/autodesk/AecCollectionSection';
@@ -24,7 +25,7 @@ export default function AutodeskSoftware() {
   }, []);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--color-background)]">
+    <div className="flex min-h-screen flex-col bg-[#f8f9fb] text-[#161b2a]">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-[6px] focus:bg-[var(--color-accent)] focus:px-4 focus:py-2 focus:font-semibold focus:text-[var(--color-accent-text)]"
@@ -32,7 +33,8 @@ export default function AutodeskSoftware() {
         Skip to main content
       </a>
 
-      <Header />
+      <ScrollProgressBar />
+      <Header overlayHero />
 
       <main id="main-content" className="flex-1">
         <AutodeskHeroSection />

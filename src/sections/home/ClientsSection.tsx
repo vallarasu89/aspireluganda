@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-import { ClientPartnerCard } from '../../components/common/ClientPartnerCard';
-=======
 import { useReducedMotion } from 'framer-motion';
->>>>>>> 8d9032dd1d18f68e12edd8dc27aea7d324545f3a
 import { FadeInView } from '../../components/common/MotionPrimitives';
 
 const trusterModules = import.meta.glob<string>(
@@ -58,21 +54,6 @@ export function ClientsSection() {
         </FadeInView>
       </div>
 
-<<<<<<< HEAD
-        <FadeInView delay={0.06}>
-          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-[6px] border border-[#e5e7eb] bg-[#e5e7eb] sm:grid-cols-3 lg:grid-cols-6">
-            {CLIENTS_LIST.map((client) => (
-              <ClientPartnerCard
-                key={client.id}
-<<<<<<< HEAD
-                name={client.name}
-                subtitle={client.sector}
-                size="sm"
-                disableAnimation
-              />
-=======
-                className="flex h-[96px] flex-col items-center justify-center bg-white p-3 text-center transition-colors hover:bg-[#f8f9fb]"
-=======
       {/* Smooth Infinite Client Logo Marquee */}
       <div className="relative mt-10 w-full overflow-hidden py-2">
         <div
@@ -90,7 +71,6 @@ export function ClientsSection() {
               <div
                 key={client.id}
                 className="flex h-[96px] min-w-[150px] items-center justify-center rounded-[12px] border border-[#e5e7eb] bg-white px-6 py-4 shadow-xs"
->>>>>>> 8d9032dd1d18f68e12edd8dc27aea7d324545f3a
               >
                 <img
                   src={client.src}
@@ -99,7 +79,6 @@ export function ClientsSection() {
                   className="max-h-12 w-auto max-w-[200px] object-contain sm:max-h-14"
                 />
               </div>
->>>>>>> f3d74947d0b7c964c0da239644681dc645878ed0
             ))}
           </div>
         ) : (

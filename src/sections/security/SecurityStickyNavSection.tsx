@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { StickySectionNav } from '../../components/common/StickySectionNav';
 import { SECURITY_NAV_ITEMS } from '../../constants/securityData';
-import deskIcon from '../../assets/icons/security/pill-desk.svg';
 
 const NAV_ITEMS = SECURITY_NAV_ITEMS.map((item) => ({
   id: item.id,
@@ -38,16 +37,20 @@ export function SecurityStickyNavSection() {
       items={NAV_ITEMS}
       activeId={activeId}
       onSelect={setActiveId}
-      navClassName="sticky top-[100px] z-30 border-b border-slate-200 bg-white/95 backdrop-blur-md sm:top-[120px]"
-      containerClassName="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 py-3"
-      listClassName="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5"
-      pillClassName="shrink-0 rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold transition-colors"
-      activePillClassName="bg-[#1a2881] text-white shadow-sm"
-      inactivePillClassName="bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900"
+      navClassName="border-b border-[#e5e7eb] bg-white py-2 shadow-[0_4px_14px_-6px_rgba(15,23,42,0.06)]"
+      containerClassName="mx-auto flex max-w-[var(--container-width)] items-center justify-between gap-2 px-4 sm:px-8"
+      listClassName="flex flex-nowrap items-center gap-1.5 py-0.5"
+      pillClassName="shrink-0 whitespace-nowrap rounded-[8px] border px-3 py-1.5 font-[var(--font-body)] text-[12px] font-semibold leading-[16px] tracking-[0.3px] transition-all duration-200 sm:px-3.5"
+      activePillClassName="border-[#112587] bg-[#112587] text-white shadow-xs"
+      inactivePillClassName="border-[#e5e7eb] bg-[#f8f9fb] text-[#4b5563] hover:border-[#112587]/40 hover:bg-white hover:text-[#112587]"
+      scrollableWithArrows
       rightSlot={
-        <div className="hidden lg:flex shrink-0 items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/80 px-3 py-1">
-          <img src={deskIcon} alt="" className="h-3.5 w-3.5" aria-hidden="true" />
-          <span className="text-[11.5px] font-semibold text-emerald-800">
+        <div className="hidden shrink-0 items-center gap-2 pl-4 lg:flex">
+          <span aria-hidden="true" className="relative flex size-2">
+            <span className="absolute inline-flex h-full w-full rounded-full bg-[#1e8e5a] opacity-60 motion-safe:animate-ping" />
+            <span className="relative inline-flex size-2 rounded-full bg-[#1e8e5a]" />
+          </span>
+          <span className="font-[var(--font-body)] text-[13px] font-medium leading-[18px] text-[#4b5563]">
             Procurement Desk Active
           </span>
         </div>

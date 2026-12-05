@@ -40,7 +40,6 @@ const CustomSoftware = lazy(
 );
 const Logistics = lazy(() => import('./pages/Logistics/Logistics'));
 const Partners = lazy(() => import('./pages/Partners/Partners'));
-const Contact = lazy(() => import('./pages/Contact/Contact'));
 
 function PageSkeleton() {
   return (
@@ -105,7 +104,6 @@ export default function App() {
             />
             <Route path="/logistics-services" element={<Logistics />} />
             <Route path="/partners" element={<Partners />} />
-            <Route path="/contact" element={<Contact />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/request-a-quote" element={<Contact />} />

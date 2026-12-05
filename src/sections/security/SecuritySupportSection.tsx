@@ -8,10 +8,10 @@ import labBadgeIcon from '../../assets/icons/security/sup-lab-badge.svg';
 
 export function SecuritySupportSection() {
   return (
-    <section id="security-support" className="bg-white py-16 sm:py-20 scroll-mt-32">
+    <section id="security-support" className="bg-white py-10 sm:py-12 scroll-mt-32">
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <FadeInView>
-          <div className="grid items-center gap-12 lg:grid-cols-12">
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
               <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[1.2px] text-[#b8963e]">
                 <img src={eyebrowIcon} alt="" className="h-3.5 w-3.5" aria-hidden="true" />

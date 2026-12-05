@@ -6,7 +6,7 @@ import arrowIcon from '../../assets/icons/security/sec-arrow.svg';
 
 export function SecuritySurveillanceSection() {
   return (
-    <section className="bg-white py-16 sm:py-20">
+    <section className="bg-white py-10 sm:py-12">
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <FadeInView>
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
@@ -26,7 +26,7 @@ export function SecuritySurveillanceSection() {
             </div>
           </div>
 
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {SURVEILLANCE_CARDS.map((card) => (
               <article
                 key={card.id}

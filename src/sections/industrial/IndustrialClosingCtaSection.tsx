@@ -16,13 +16,7 @@ import {
 import { submitInquiryForm } from '../../services/formSubmission';
 
 export function IndustrialClosingCtaSection() {
-<<<<<<< HEAD
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
-=======
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [selectedFileName, setSelectedFileName] = useState('');
->>>>>>> f3d74947d0b7c964c0da239644681dc645878ed0
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
@@ -42,20 +36,6 @@ export function IndustrialClosingCtaSection() {
       details: '',
     },
   });
-
-<<<<<<< HEAD
-  const onSubmit = (_data: IndustrialQuoteFormValues) => {
-    setSubmitted(true);
-    reset();
-    setSelectedFile(null);
-=======
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      setSelectedFile(file);
-      setSelectedFileName(file.name);
-    }
-  };
 
   const onSubmit = async (data: IndustrialQuoteFormValues) => {
     setSubmitError(null);
@@ -77,8 +57,6 @@ export function IndustrialClosingCtaSection() {
     setSubmitted(true);
     reset();
     setSelectedFile(null);
-    setSelectedFileName('');
->>>>>>> f3d74947d0b7c964c0da239644681dc645878ed0
   };
 
   return (

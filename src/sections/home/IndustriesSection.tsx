@@ -1,13 +1,6 @@
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-import { ArrowRight } from 'lucide-react';
->>>>>>> f3d74947d0b7c964c0da239644681dc645878ed0
-=======
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { useState } from 'react';
->>>>>>> 8d9032dd1d18f68e12edd8dc27aea7d324545f3a
 import { Link } from 'react-router-dom';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { INDUSTRIES_LIST } from '../../constants/homeData';
@@ -61,52 +54,6 @@ export function IndustriesSection() {
           </Link>
         </FadeInView>
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {INDUSTRIES_LIST.map((industry, index) => {
-            const isEng = industry.id === 'engineering-construction';
-            const cardContent = (
-              <article className="group relative h-[288px] w-full overflow-hidden rounded-[8px] shadow-[var(--shadow-md)]">
-                <img
-                  src={industry.image}
-                  alt={industry.imageAlt}
-                  width={389}
-                  height={288}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0"
-                  style={{
-                    background:
-                      'linear-gradient(0deg, rgba(17, 37, 135, 0.95) 0%, rgba(17, 37, 135, 0.6) 50%, rgba(17, 37, 135, 0) 100%)',
-                  }}
-                />
-                <div className="absolute inset-0 flex flex-col justify-end p-6">
-                  <h3 className="font-[var(--font-heading)] text-[18px] font-bold leading-[26px] text-[var(--color-white)]">
-                    {industry.title}
-                  </h3>
-                  <p className="mt-1 font-[var(--font-body)] text-[14px] font-normal leading-[22px] text-[var(--color-on-dark)]">
-                    {industry.description}
-                  </p>
-                </div>
-              </article>
-            );
-
-            return (
-              <FadeInView key={industry.id} delay={index * 0.05}>
-                {isEng ? (
-                  <Link to="/engineering-construction" className="block focus:outline-none">
-                    {cardContent}
-                  </Link>
-                ) : (
-                  cardContent
-                )}
-=======
-        <div className="grid grid-cols-1 gap-x-10 gap-y-8 lg:grid-cols-2">
-=======
         {/* Desktop Expanding Horizontal Accordion Showcase */}
         <FadeInView className="hidden h-[460px] w-full gap-3 lg:flex">
           {INDUSTRIES_LIST.map((industry, index) => {
@@ -127,35 +74,39 @@ export function IndustriesSection() {
                   }
                 }}
                 aria-expanded={isActive}
-                className={`group relative cursor-pointer overflow-hidden rounded-[14px] bg-[#0f172a] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112587] ${isActive ? 'flex-[3.4] shadow-2xl' : 'flex-[0.75] hover:flex-[0.95]'
-                  }`}
+                className={`group relative cursor-pointer overflow-hidden rounded-[14px] bg-[#0f172a] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112587] ${
+                  isActive ? 'flex-[3.4] shadow-2xl' : 'flex-[0.75] hover:flex-[0.95]'
+                }`}
               >
                 <img
                   src={industry.image}
                   alt={industry.imageAlt}
                   loading="lazy"
-                  className={`h-full w-full object-cover transition-all duration-700 ease-out ${isActive
-                    ? 'scale-100 opacity-100'
-                    : 'scale-110 opacity-45 grayscale-[30%] group-hover:opacity-65'
-                    }`}
+                  className={`h-full w-full object-cover transition-all duration-700 ease-out ${
+                    isActive
+                      ? 'scale-100 opacity-100'
+                      : 'scale-110 opacity-45 grayscale-[30%] group-hover:opacity-65'
+                  }`}
                 />
 
                 {/* Gradient Overlay */}
                 <div
                   aria-hidden="true"
-                  className={`absolute inset-0 transition-opacity duration-500 ${isActive
-                    ? 'bg-gradient-to-t from-[#091235]/95 via-[#091235]/45 to-transparent'
-                    : 'bg-[#091235]/65'
-                    }`}
+                  className={`absolute inset-0 transition-opacity duration-500 ${
+                    isActive
+                      ? 'bg-gradient-to-t from-[#091235]/95 via-[#091235]/45 to-transparent'
+                      : 'bg-[#091235]/65'
+                  }`}
                 />
 
                 {/* Top Index Badge */}
                 <div className="absolute left-4 top-4 z-10 flex items-center gap-2">
                   <span
-                    className={`inline-flex size-8 items-center justify-center rounded-full font-[var(--font-heading)] text-[12px] font-bold transition-colors duration-300 ${isActive
-                      ? 'bg-[#e8c265] text-[#161b2a]'
-                      : 'bg-white/15 text-white backdrop-blur-xs'
-                      }`}
+                    className={`inline-flex size-8 items-center justify-center rounded-full font-[var(--font-heading)] text-[12px] font-bold transition-colors duration-300 ${
+                      isActive
+                        ? 'bg-[#e8c265] text-[#161b2a]'
+                        : 'bg-white/15 text-white backdrop-blur-xs'
+                    }`}
                   >
                     0{index + 1}
                   </span>
@@ -207,7 +158,6 @@ export function IndustriesSection() {
 
         {/* Mobile / Tablet Stacked Interactive Cards */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:hidden">
->>>>>>> 8d9032dd1d18f68e12edd8dc27aea7d324545f3a
           {INDUSTRIES_LIST.map((industry, index) => {
             const href = INDUSTRY_ROUTE_MAP[industry.id] ?? '/corporate-procurement';
             return (
@@ -238,7 +188,6 @@ export function IndustriesSection() {
                     </p>
                   </div>
                 </Link>
->>>>>>> f3d74947d0b7c964c0da239644681dc645878ed0
               </FadeInView>
             );
           })}

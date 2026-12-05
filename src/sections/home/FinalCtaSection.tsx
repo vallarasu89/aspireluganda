@@ -4,15 +4,8 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link } from 'react-router-dom';
 import whatsappDeskIcon from '../../assets/icons/whatsapp-desk.svg';
-<<<<<<< HEAD
-<<<<<<< HEAD
-import { FormInput, FormTextarea } from '../../components/common/FormField';
-=======
 import ctaBgImg from '../../assets/images/procurement/hero-logistics.png';
->>>>>>> f3d74947d0b7c964c0da239644681dc645878ed0
-=======
-import ctaBgImg from '../../assets/images/all images/hero-logistics.webp';
->>>>>>> 8d9032dd1d18f68e12edd8dc27aea7d324545f3a
+import { FormInput, FormTextarea } from '../../components/common/FormField';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { CONTACT_INFO } from '../../constants/navigation';
 import { requisitionSchema, type RequisitionFormValues } from '../../schemas/requisition';
@@ -156,7 +149,6 @@ export function FinalCtaSection() {
                 noValidate
                 className="mt-4 flex flex-col gap-3.5"
               >
-<<<<<<< HEAD
                 <FormInput
                   id="express-requisition-org"
                   type="text"
@@ -189,76 +181,6 @@ export function FinalCtaSection() {
                   error={errors.requirements?.message}
                   {...register('requirements')}
                 />
-=======
-                <div className="flex flex-col gap-1">
-                  <label
-                    htmlFor="express-requisition-org"
-                    className="font-[var(--font-body)] text-[12px] font-semibold leading-[16px] text-[#4b5563]"
-                  >
-                    Full Name / Organization
-                  </label>
-                  <input
-                    id="express-requisition-org"
-                    type="text"
-                    placeholder="e.g. TotalEnergies E&P Uganda"
-                    aria-invalid={Boolean(errors.organization)}
-                    aria-describedby={errors.organization ? 'error-organization' : undefined}
-                    {...register('organization')}
-                    className="h-11 w-full rounded-[6px] border border-[#d1d5db] bg-[#f8f9fb] px-3.5 font-[var(--font-body)] text-[14px] text-[#161b2a] placeholder:text-[#9ca3af] focus:border-[#112587] focus:bg-white focus:outline-none"
-                  />
-                  {errors.organization && (
-                    <p id="error-organization" role="alert" className="text-[12px] text-red-600">
-                      {errors.organization.message}
-                    </p>
-                  )}
-                </div>
-
-                <div className="flex flex-col gap-1">
-                  <label
-                    htmlFor="express-requisition-email"
-                    className="font-[var(--font-body)] text-[12px] font-semibold leading-[16px] text-[#4b5563]"
-                  >
-                    Corporate Email Address
-                  </label>
-                  <input
-                    id="express-requisition-email"
-                    type="email"
-                    placeholder="procurement@company.com"
-                    aria-invalid={Boolean(errors.email)}
-                    aria-describedby={errors.email ? 'error-email' : undefined}
-                    {...register('email')}
-                    className="h-11 w-full rounded-[6px] border border-[#d1d5db] bg-[#f8f9fb] px-3.5 font-[var(--font-body)] text-[14px] text-[#161b2a] placeholder:text-[#9ca3af] focus:border-[#112587] focus:bg-white focus:outline-none"
-                  />
-                  {errors.email && (
-                    <p id="error-email" role="alert" className="text-[12px] text-red-600">
-                      {errors.email.message}
-                    </p>
-                  )}
-                </div>
-
-                <div className="flex flex-col gap-1">
-                  <label
-                    htmlFor="express-requisition-requirements"
-                    className="font-[var(--font-body)] text-[12px] font-semibold leading-[16px] text-[#4b5563]"
-                  >
-                    Items or Software Required
-                  </label>
-                  <textarea
-                    id="express-requisition-requirements"
-                    rows={3}
-                    placeholder="Specify software seats, quantities or attach BOQ reference..."
-                    aria-invalid={Boolean(errors.requirements)}
-                    aria-describedby={errors.requirements ? 'error-requirements' : undefined}
-                    {...register('requirements')}
-                    className="min-h-[88px] w-full resize-y rounded-[6px] border border-[#d1d5db] bg-[#f8f9fb] p-3 font-[var(--font-body)] text-[14px] leading-[22px] text-[#161b2a] placeholder:text-[#9ca3af] focus:border-[#112587] focus:bg-white focus:outline-none"
-                  />
-                  {errors.requirements && (
-                    <p id="error-requirements" role="alert" className="text-[12px] text-red-600">
-                      {errors.requirements.message}
-                    </p>
-                  )}
-                </div>
->>>>>>> f3d74947d0b7c964c0da239644681dc645878ed0
 
                 <div className="pt-1">
                   {submitError && (

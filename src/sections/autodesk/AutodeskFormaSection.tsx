@@ -1,19 +1,22 @@
+import { motion, useReducedMotion } from 'framer-motion';
 import formaCloudBadgeIcon from '../../assets/icons/autodesk/forma-cloud-badge.svg';
 import { FadeInView } from '../../components/common/MotionPrimitives';
+import { ProductTileCard } from '../../components/common/ProductTileCard';
 import { FORMA_PRODUCTS } from '../../constants/autodeskData';
-import { SoftwareProductTileCard } from './SoftwareProductTileCard';
 
 export function AutodeskFormaSection() {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <section
       id="autodesk-forma"
       aria-labelledby="forma-heading"
-      className="bg-[var(--color-background)] py-16 lg:py-24"
+      className="border-b border-[#e5e7eb] bg-[#f8f9fb] py-12 lg:py-16"
     >
-      <div className="mx-auto flex max-w-[var(--container-width)] flex-col gap-12 px-4 sm:px-8 lg:gap-14">
-        <FadeInView className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-start">
-          <div className="flex max-w-[672px] flex-col items-start gap-1">
-            <div className="inline-flex items-center gap-2 rounded-[12px] bg-[var(--color-surface-tint)] px-3 py-1">
+      <div className="mx-auto flex max-w-[var(--container-width)] flex-col gap-8 px-4 sm:px-8 lg:gap-10">
+        <FadeInView className="flex flex-col items-center gap-6 border-b border-[#e5e7eb] pb-6 text-center">
+          <div className="mx-auto flex max-w-[672px] flex-col items-center gap-2">
+            <div className="inline-flex items-center gap-2 rounded-[6px] border border-[#112587]/15 bg-white px-3 py-1 shadow-xs">
               <img
                 src={formaCloudBadgeIcon}
                 alt=""
@@ -21,44 +24,49 @@ export function AutodeskFormaSection() {
                 height={10.67}
                 aria-hidden="true"
               />
-              <span className="font-[var(--font-body)] text-[12px] font-semibold leading-[16px] tracking-[0.48px] text-[var(--color-primary)]">
+              <span className="font-[var(--font-body)] text-[11.5px] font-bold uppercase leading-[16px] tracking-[0.8px] text-[#112587]">
                 Cloud-Native Early Planning Solution
               </span>
             </div>
 
             <h2
               id="forma-heading"
-              className="mt-1 font-[var(--font-heading)] text-[28px] font-bold leading-[36px] tracking-[-0.36px] text-[var(--color-ink-dark)] sm:text-[34px] sm:leading-[42px] lg:text-[36px] lg:leading-[44px]"
+              className="mt-1 font-[var(--font-heading)] text-[24px] font-bold leading-[1.2] tracking-[-0.025em] text-[#161b2a] sm:text-[34px] lg:text-[40px]"
             >
               Autodesk Forma
             </h2>
 
-            <p className="pt-1 font-[var(--font-body)] text-[16px] font-normal leading-[26px] text-[var(--color-muted)]">
+            <p className="pt-1 font-[var(--font-body)] text-[14.5px] font-normal leading-[24px] text-[#4b5563] sm:text-[16px] sm:leading-[27px]">
               Harness real-time AI-powered analytics to design sustainable,
               high-performing urban developments from the initial conceptual stage.
               Seamlessly connect to Revit for continuous BIM execution.
             </p>
           </div>
 
-          <aside className="w-full max-w-[384px] rounded-[8px] bg-[var(--color-surface-tint)] p-4">
-            <h3 className="font-[var(--font-body)] text-[16px] font-semibold leading-[24px] tracking-[0.16px] text-[var(--color-primary)]">
+          <motion.aside
+            whileHover={prefersReducedMotion ? undefined : { y: -4 }}
+            transition={{ type: 'spring', stiffness: 280, damping: 24 }}
+            className="relative mx-auto w-full max-w-[672px] overflow-hidden rounded-[12px] border border-[#e5e7eb] border-l-[3px] border-l-[#112587] bg-white p-5 text-left shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_28px_-12px_rgba(15,23,42,0.1)] sm:p-6"
+          >
+            <h3 className="font-[var(--font-heading)] text-[17px] font-bold leading-[24px] text-[#112587]">
               Why Forma for Uganda?
             </h3>
-            <p className="mt-1 font-[var(--font-body)] text-[14px] font-normal leading-[22px] text-[var(--color-body)]">
+            <p className="mt-1.5 font-[var(--font-body)] text-[14.5px] font-normal leading-[23px] text-[#4b5563]">
               Rapidly model urban heat island impact, Kampala solar exposure, natural
               ventilation corridors, and land-use efficiency before breaking ground.
             </p>
-          </aside>
+          </motion.aside>
         </FadeInView>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {FORMA_PRODUCTS.map((product, index) => (
             <FadeInView key={product.id} delay={index * 0.05} className="flex">
               <div className="w-full">
-                <SoftwareProductTileCard
+                <ProductTileCard
                   item={product}
                   iconBoxSize="md"
                   paddingClass="p-6"
+                  variant="light"
                 />
               </div>
             </FadeInView>

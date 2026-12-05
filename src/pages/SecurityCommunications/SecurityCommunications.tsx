@@ -1,3 +1,4 @@
+import { ScrollProgressBar } from '../../components/common/MotionPrimitives';
 import { Header } from '../../components/layout/Header';
 import { Footer } from '../../components/layout/Footer';
 import { SecurityHeroSection } from '../../sections/security/SecurityHeroSection';
@@ -13,7 +14,8 @@ import { SecurityFaqSection } from '../../sections/security/SecurityFaqSection';
 export function SecurityCommunications() {
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-900">
-      <Header />
+      <ScrollProgressBar />
+      <Header overlayHero />
       <main className="flex-1">
         <SecurityHeroSection />
         <SecurityStickyNavSection />
