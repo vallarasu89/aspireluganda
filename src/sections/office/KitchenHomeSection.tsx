@@ -1,7 +1,7 @@
 import kitBadgeIcon from '../../assets/icons/office/kit-badge.svg';
 import kitBtnIcon from '../../assets/icons/office/kit-btn-icon.svg';
 import kitchenwareImg from '../../assets/images/office/kitchenware.png';
-import { FadeInView } from '../../components/common/MotionPrimitives';
+import { FadeInView, MotionCard } from '../../components/common/MotionPrimitives';
 import { Button } from '../../components/ui/Button';
 import { KITCHEN_FEATURES } from '../../constants/officeEventData';
 
@@ -10,19 +10,19 @@ export function KitchenHomeSection() {
     <section
       id="kitchen"
       aria-labelledby="kitchen-heading"
-      className="scroll-mt-36 bg-[var(--color-surface)] py-16 lg:py-24"
+      className="scroll-mt-24 border-b border-[#e2e8f0] bg-white/90 py-20 lg:py-28"
     >
-      <div className="mx-auto grid max-w-[var(--container-width)] grid-cols-1 items-center gap-8 px-4 sm:px-8 lg:grid-cols-12">
+      <div className="mx-auto grid max-w-[var(--container-width)] grid-cols-1 items-center gap-12 px-4 sm:px-8 lg:grid-cols-12">
         {/* 16:9 Image Column */}
-        <FadeInView className="lg:col-span-6">
-          <div className="relative overflow-hidden rounded-[8px] bg-[var(--color-surface-tint)] shadow-[var(--shadow-xl)]">
+        <FadeInView x={-24} y={20} duration={0.7} className="lg:col-span-6">
+          <div className="group relative overflow-hidden rounded-[20px] bg-[#0f172a] shadow-[0_24px_48px_-18px_rgba(15,23,42,0.22)]">
             <img
               src={kitchenwareImg}
               alt="Kitchenware and home-use catering products"
-              className="aspect-[16/9] w-full object-cover"
+              className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
             />
-            <div className="absolute right-4 top-4 rounded-[4px] bg-[var(--color-primary)] px-3 py-1.5 shadow-[var(--shadow-xs)]">
-              <span className="font-[var(--font-body)] text-[12px] font-semibold leading-[16px] tracking-[0.48px] text-[var(--color-white)]">
+            <div className="absolute right-4 top-4 rounded-full bg-[#112587] px-4 py-1.5 shadow-sm">
+              <span className="font-[var(--font-heading)] text-[12px] font-semibold text-white">
                 Institutional &amp; Hospitality Ready
               </span>
             </div>
@@ -30,66 +30,75 @@ export function KitchenHomeSection() {
         </FadeInView>
 
         {/* Text Column */}
-        <FadeInView delay={0.1} className="flex flex-col items-start gap-4 lg:col-span-6">
-          <div className="inline-flex items-center gap-2 rounded-[12px] bg-[var(--color-surface-tint)] px-3 py-1">
-            <img
-              src={kitBadgeIcon}
-              alt=""
-              width={12.41}
-              height={13.33}
-              aria-hidden="true"
-              className="shrink-0"
-            />
-            <span className="font-[var(--font-body)] text-[12px] font-semibold leading-[16px] tracking-[0.48px] text-[var(--color-primary)]">
-              Catering &amp; Hospitality Gear
-            </span>
-          </div>
-
-          <h2
-            id="kitchen-heading"
-            className="font-[var(--font-heading)] text-[28px] font-bold leading-[36px] tracking-[-0.36px] text-[var(--color-primary)] sm:text-[34px] sm:leading-[42px] lg:text-[36px] lg:leading-[44px]"
-          >
-            Kitchenware and home-use products
-          </h2>
-
-          <p className="font-[var(--font-body)] text-[16px] leading-[26px] text-[var(--color-body)] sm:text-[17px] sm:leading-[27.63px]">
-            Equip office kitchens, canteens, hotels and homes with quality kitchenware and home-use
-            products. We provide commercial durable appliances, heavy cooking pans, dining service
-            sets, and sanitary disposal dispensers.
-          </p>
-
-          <ul className="flex w-full flex-col gap-2 rounded-[8px] bg-[var(--color-surface-alt)] p-4">
-            {KITCHEN_FEATURES.map((feat) => (
-              <li key={feat.id} className="flex items-center gap-2.5">
-                <img
-                  src={feat.icon}
-                  alt=""
-                  width={feat.iconWidth}
-                  height={feat.iconHeight}
-                  aria-hidden="true"
-                  className="shrink-0"
-                />
-                <span className="font-[var(--font-body)] text-[15px] font-semibold leading-[24px] text-[var(--color-ink-dark)] sm:text-[16px] sm:leading-[26px]">
-                  {feat.label}
-                </span>
-              </li>
-            ))}
-          </ul>
-
-          <div className="pt-1">
-            <Button href="#corporate-orders" variant="primary" className="!px-6 shadow-[var(--shadow-xs)]">
+        <div className="flex flex-col items-start gap-6 lg:col-span-6">
+          <FadeInView y={28} duration={0.68} className="flex flex-col items-start gap-3">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#112587]/10 px-3.5 py-1">
               <img
-                src={kitBtnIcon}
+                src={kitBadgeIcon}
                 alt=""
-                width={13.33}
-                height={16.67}
+                width={12}
+                height={13}
                 aria-hidden="true"
                 className="shrink-0"
               />
+              <span className="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1px] text-[#112587]">
+                Catering &amp; Hospitality Gear
+              </span>
+            </div>
+
+            <h2
+              id="kitchen-heading"
+              className="font-[var(--font-heading)] text-[30px] font-bold leading-[1.15] tracking-[-0.025em] text-[#0f172a] sm:text-[36px] lg:text-[40px]"
+            >
+              Kitchenware and home-use products
+            </h2>
+
+            <p className="font-[var(--font-body)] text-[16px] leading-[26px] text-[#475569]">
+              Equip office kitchens, canteens, hotels and homes with quality kitchenware and
+              home-use products. We provide commercial durable appliances, heavy cooking pans,
+              dining service sets, and sanitary disposal dispensers.
+            </p>
+          </FadeInView>
+
+          <ul className="flex w-full flex-col gap-3">
+            {KITCHEN_FEATURES.map((feat, idx) => (
+              <MotionCard
+                key={feat.id}
+                delay={idx * 0.07}
+                hoverY={-3}
+                className="group flex items-center gap-3.5 rounded-[14px] border border-[#e2e8f0] bg-[#f8fafc] px-4 py-3.5 transition-all duration-300 hover:border-[#112587] hover:bg-white"
+              >
+                <div className="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-white shadow-2xs ring-1 ring-[#e2e8f0] transition-colors duration-300 group-hover:bg-[#112587] group-hover:ring-[#112587]">
+                  <img
+                    src={feat.icon}
+                    alt=""
+                    width={feat.iconWidth}
+                    height={feat.iconHeight}
+                    aria-hidden="true"
+                    className="shrink-0 transition-all duration-300 group-hover:brightness-0 group-hover:invert"
+                  />
+                </div>
+                <span className="font-[var(--font-heading)] text-[15px] font-semibold text-[#0f172a]">
+                  {feat.label}
+                </span>
+              </MotionCard>
+            ))}
+          </ul>
+
+          <FadeInView y={18} delay={0.18}>
+            <Button href="#corporate-orders" variant="primary" shape="pill">
+              <img
+                src={kitBtnIcon}
+                alt=""
+                width={13}
+                height={16}
+                aria-hidden="true"
+                className="shrink-0 brightness-0 invert"
+              />
               <span>Request a quote</span>
             </Button>
-          </div>
-        </FadeInView>
+          </FadeInView>
+        </div>
       </div>
     </section>
   );

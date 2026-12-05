@@ -8,16 +8,16 @@ export function ConstructionFaqSection() {
       id="faq"
       headingId="construction-faq-heading"
       eyebrow="TECHNICAL & PROCUREMENT FAQ"
-      eyebrowClassName="font-[var(--font-body)] text-[14px] font-semibold uppercase leading-[20px] tracking-[0.8px] text-[var(--color-primary)]"
+      eyebrowClassName="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1.4px] text-[#112587]"
       title="Frequently Asked Questions"
-      sectionClassName="scroll-mt-36 bg-[var(--color-surface)] py-16 lg:py-24"
+      sectionClassName="scroll-mt-24 bg-white/85 py-20 lg:py-24"
       containerClassName="mx-auto flex max-w-[880px] flex-col gap-10 px-4 sm:px-8"
       items={CONSTRUCTION_FAQ_ITEMS}
       chevronIcon={faqChevronIcon}
       defaultOpenId={CONSTRUCTION_FAQ_ITEMS[0]?.id ?? null}
-      itemClassName="overflow-hidden rounded-[14px] border border-[var(--color-surface-tint)] bg-[var(--color-surface-alt)] transition-colors"
-      buttonClassName="flex w-full items-center justify-between gap-4 px-6 py-5 text-left cursor-pointer"
-      answerClassName="border-t border-[var(--color-surface-tint)] px-6 pb-5 pt-4 font-[var(--font-body)] text-[15px] leading-[24px] text-[var(--color-muted)]"
+      itemClassName="overflow-hidden rounded-[16px] border border-[#e2e8f0] bg-[#f8fafc] transition-colors hover:border-[#cbd5e1]"
+      buttonClassName="flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-5 text-left"
+      answerClassName="border-t border-[#e2e8f0] bg-white px-6 pb-5 pt-4 font-[var(--font-body)] text-[15px] leading-[24px] text-[#475569]"
     />
   );
 }

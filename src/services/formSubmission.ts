@@ -61,9 +61,12 @@ export async function submitInquiryForm(
     }
 
     if (!response.ok) {
+      const data = (await response.json().catch(() => null)) as { error?: string } | null;
       return {
         ok: false,
-        error: `Submission failed (HTTP ${response.status}). Please try again or contact info@aspireluganda.com.`,
+        error:
+          data?.error ||
+          `Submission failed (HTTP ${response.status}). Please try again or contact info@aspireluganda.com.`,
       };
     }
 

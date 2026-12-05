@@ -91,18 +91,21 @@ export function ProjectSupplyBoqSection() {
     <section
       id="project-supply"
       aria-labelledby="project-supply-heading"
-      className="scroll-mt-36 bg-[var(--color-primary)] py-16 text-[var(--color-white)] lg:py-24"
+      className="scroll-mt-24 border-b border-[#1e293b] bg-gradient-to-br from-[#0f172a] via-[#111c3d] to-[#0b1644] py-20 text-[var(--color-white)] lg:py-24"
     >
       <div className="mx-auto grid max-w-[var(--container-width)] grid-cols-1 items-start gap-12 px-4 sm:px-8 lg:grid-cols-12">
         {/* Left Value Proposition */}
-        <FadeInView className="flex flex-col gap-6 lg:col-span-5">
+        <FadeInView x={-24} y={20} duration={0.68} className="flex flex-col gap-6 lg:col-span-5">
           <div className="flex flex-col gap-3">
-            <p className="font-[var(--font-body)] text-[14px] font-semibold uppercase leading-[20px] tracking-[0.8px] text-[var(--color-accent)]">
-              CONSOLIDATED PROCUREMENT
-            </p>
+            <div className="flex items-center gap-2.5">
+              <span aria-hidden="true" className="h-[2px] w-7 bg-[#e8c265]" />
+              <p className="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1.4px] text-[#e8c265]">
+                CONSOLIDATED PROCUREMENT
+              </p>
+            </div>
             <h2
               id="project-supply-heading"
-              className="font-[var(--font-heading)] text-[30px] font-bold leading-[38px] tracking-[-0.36px] text-[var(--color-white)] sm:text-[36px] sm:leading-[44px]"
+              className="font-[var(--font-heading)] text-[28px] font-bold leading-[1.2] tracking-[-0.02em] text-white sm:text-[34px] lg:text-[38px]"
             >
               Supplying Your Project from One Quotation
             </h2>
@@ -116,13 +119,14 @@ export function ProjectSupplyBoqSection() {
           <ul className="flex flex-col gap-4">
             {BOQ_BENEFITS.map((benefit) => (
               <li key={benefit.id} className="flex items-start gap-3">
-                <span className="mt-1 flex size-5 shrink-0 items-center justify-center rounded-full bg-[var(--color-accent)]/20">
+                <span className="mt-1 flex size-5 shrink-0 items-center justify-center rounded-full bg-[#e8c265]/20">
                   <img
                     src={boqCheckIcon}
                     alt=""
                     width={12}
                     height={10}
                     aria-hidden="true"
+                    className="brightness-0 invert"
                   />
                 </span>
                 <p className="font-[var(--font-body)] text-[15px] leading-[24px] text-[var(--color-on-dark)]">
@@ -142,7 +146,7 @@ export function ProjectSupplyBoqSection() {
               width={20}
               height={20}
               aria-hidden="true"
-              className="shrink-0"
+              className="shrink-0 brightness-0 invert"
             />
             <span className="font-[var(--font-body)] text-[14px] leading-[20px] text-[var(--color-on-dark)]">
               Accepted BOQ formats: Excel (.xlsx, .xls), PDF, or CSV schedules
@@ -352,6 +356,7 @@ export function ProjectSupplyBoqSection() {
               <Button
                 type="submit"
                 variant="primary"
+                shape="pill"
                 disabled={isSubmitting}
                 className="mt-2 w-full gap-2.5"
               >
@@ -361,6 +366,7 @@ export function ProjectSupplyBoqSection() {
                   width={16}
                   height={14}
                   aria-hidden="true"
+                  className="brightness-0 invert"
                 />
                 <span>{isSubmitting ? 'Submitting...' : 'Submit Consolidated BOQ Request'}</span>
               </Button>

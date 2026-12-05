@@ -8,17 +8,18 @@ export function AboutFaqSection() {
       id="faq"
       headingId="about-faq-heading"
       eyebrow="FREQUENTLY ASKED QUESTIONS"
-      eyebrowClassName="font-[var(--font-body)] text-[12px] font-semibold uppercase leading-[16px] tracking-[0.6px] text-[var(--color-eyebrow)]"
+      eyebrowClassName="font-[var(--font-body)] text-[11.5px] font-bold uppercase leading-[16px] tracking-[1.4px] text-[#112587]"
       title="About Aspirel Operations"
       description="Clear answers regarding our legal registration, licensing credentials, and institutional engagement standards."
-      descriptionClassName="pt-1 font-[var(--font-body)] text-[16px] leading-[26px] text-[var(--color-body)]"
-      sectionClassName="bg-[var(--color-surface-alt)] py-16 lg:py-24"
+      descriptionClassName="pt-1 font-[var(--font-body)] text-[16px] leading-[26px] text-[#4b5563]"
+      sectionClassName="border-b border-[#e5e7eb] bg-white/85 py-20 lg:py-24"
       items={ABOUT_FAQ_ITEMS}
       chevronIcon={faqChevronIcon}
       idPrefix="about-faq-"
-      buttonClassName="flex w-full items-center justify-between gap-4 px-6 py-4 text-left transition-colors hover:bg-[var(--color-surface-alt)]/50 cursor-pointer"
-      questionClassName="font-[var(--font-heading)] text-[17px] font-semibold leading-[26px] text-[var(--color-ink-dark)] sm:text-[18px]"
-      answerClassName="px-6 pb-4 font-[var(--font-body)] text-[15px] leading-[24px] text-[var(--color-muted)]"
+      itemClassName="overflow-hidden rounded-[12px] border border-[#e5e7eb] bg-white transition-colors hover:border-[#112587]/35"
+      buttonClassName="flex w-full items-center justify-between gap-4 px-6 py-4 text-left transition-colors hover:bg-[#f8f9fb] cursor-pointer"
+      questionClassName="font-[var(--font-heading)] text-[17px] font-semibold leading-[26px] text-[#161b2a] sm:text-[18px]"
+      answerClassName="border-t border-[#e5e7eb] px-6 pb-5 pt-4 font-[var(--font-body)] text-[15px] leading-[24px] text-[#4b5563]"
     />
   );
 }

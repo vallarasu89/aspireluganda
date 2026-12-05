@@ -8,15 +8,15 @@ export function OfficeFaqSection() {
       id="faq"
       headingId="office-faq-heading"
       eyebrow="KNOWLEDGE BASE"
-      eyebrowClassName="font-[var(--font-body)] text-[12px] font-bold uppercase leading-[16px] tracking-[1.2px] text-[var(--color-primary)]"
+      eyebrowClassName="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1.4px] text-[#112587]"
       title="Frequently asked questions"
-      titleClassName="font-[var(--font-heading)] text-[28px] font-bold leading-[36px] tracking-[-0.36px] text-[var(--color-primary)] sm:text-[34px] sm:leading-[42px] lg:text-[36px] lg:leading-[44px]"
-      sectionClassName="scroll-mt-36 bg-[var(--color-background)] py-16 lg:py-24"
+      titleClassName="font-[var(--font-heading)] text-[28px] font-bold leading-[1.2] tracking-[-0.02em] text-[#0f172a] sm:text-[34px] lg:text-[38px]"
+      sectionClassName="scroll-mt-24 bg-white/90 py-20 lg:py-24"
       items={OFFICE_FAQ_ITEMS}
       chevronIcon={faqChevronIcon}
-      itemClassName="overflow-hidden rounded-[8px] bg-[var(--color-surface)] p-4 shadow-[var(--shadow-xs)]"
-      buttonClassName="flex w-full items-center justify-between gap-4 py-2 text-left cursor-pointer"
-      answerClassName="border-t border-[var(--color-surface-alt)] pt-3 pb-1 font-[var(--font-body)] text-[15px] leading-[24px] text-[var(--color-muted)]"
+      itemClassName="overflow-hidden rounded-[16px] border border-[#e2e8f0] bg-[#f8fafc] transition-colors hover:border-[#cbd5e1]"
+      questionClassName="font-[var(--font-heading)] text-[17px] font-semibold leading-[26px] text-[#0f172a] sm:text-[18px]"
+      answerClassName="border-t border-[#e2e8f0] bg-white px-6 pb-6 pt-4 font-[var(--font-body)] text-[15px] leading-[24px] text-[#475569]"
     />
   );
 }

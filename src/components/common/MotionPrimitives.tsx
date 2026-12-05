@@ -5,6 +5,17 @@ interface RevealProps {
   children: ReactNode;
   className?: string;
   delay?: number;
+  x?: number;
+  y?: number;
+  scale?: number;
+  duration?: number;
+}
+
+interface MotionCardProps {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+  hoverY?: number;
 }
 
 /**
@@ -33,9 +44,17 @@ export function ScrollProgressBar() {
 }
 
 /**
- * Subtle scroll-triggered section/item reveal that respects prefers-reduced-motion.
+ * Scroll-triggered section/text reveal that respects prefers-reduced-motion.
  */
-export function FadeInView({ children, className = '', delay = 0 }: RevealProps) {
+export function FadeInView({
+  children,
+  className = '',
+  delay = 0,
+  x = 0,
+  y = 24,
+  scale = 1,
+  duration = 0.55,
+}: RevealProps) {
   const prefersReducedMotion = useReducedMotion();
 
   if (prefersReducedMotion) {
@@ -44,10 +63,44 @@ export function FadeInView({ children, className = '', delay = 0 }: RevealProps)
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, x, y, scale }}
+      whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration, delay, ease: [0.22, 1, 0.36, 1] }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/**
+ * Expressive scroll-reveal + tactile hover lift for cards.
+ */
+export function MotionCard({
+  children,
+  className = '',
+  delay = 0,
+  hoverY = -7,
+}: MotionCardProps) {
+  const prefersReducedMotion = useReducedMotion();
+
+  if (prefersReducedMotion) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 38, scale: 0.96 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      whileHover={{ y: hoverY, scale: 1.015 }}
+      whileTap={{ scale: 0.99 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{
+        duration: 0.65,
+        delay,
+        ease: [0.16, 1, 0.3, 1],
+      }}
       className={className}
     >
       {children}

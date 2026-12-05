@@ -1,7 +1,7 @@
 import guardrailArrowIcon from '../../assets/icons/construction/guardrail-arrow.svg';
 import guardrailCertifiedIcon from '../../assets/icons/construction/guardrail-certified.svg';
-import guardrailsHighwayImg from '../../assets/images/construction/guardrails-highway.png';
-import { FadeInView } from '../../components/common/MotionPrimitives';
+import guardrailsHighwayImg from '../../assets/images/construction/guardrails-highway.jpg';
+import { FadeInView, MotionCard } from '../../components/common/MotionPrimitives';
 import {
   GUARDRAIL_FEATURES,
   GUARDRAIL_SPEC_ROWS,
@@ -12,81 +12,87 @@ export function GuardrailsSection() {
     <section
       id="guardrails"
       aria-labelledby="guardrails-heading"
-      className="scroll-mt-36 bg-[var(--color-surface-alt)] py-16 lg:py-24"
+      className="scroll-mt-24 border-b border-[#e5e7eb] bg-[#f1f5f9]/85 py-20 lg:py-28"
     >
-      <div className="mx-auto grid max-w-[var(--container-width)] grid-cols-1 items-center gap-12 px-4 sm:px-8 lg:grid-cols-12">
+      <div className="mx-auto grid max-w-[var(--container-width)] grid-cols-1 items-start gap-12 px-4 sm:px-8 lg:grid-cols-12">
         {/* Left Content Column */}
-        <FadeInView className="flex flex-col gap-6 lg:col-span-6">
-          <div className="flex flex-col gap-2">
-            <p className="font-[var(--font-body)] text-[16px] font-semibold uppercase leading-[24px] tracking-[0.8px] text-[var(--color-primary)]">
+        <div className="flex flex-col gap-7 lg:col-span-6">
+          <FadeInView y={28} duration={0.68} className="flex flex-col gap-3">
+            <p className="font-[var(--font-body)] text-[12px] font-bold uppercase tracking-[1.6px] text-[#112587]">
               HIGHWAY SAFETY INFRASTRUCTURE
             </p>
             <h2
               id="guardrails-heading"
-              className="font-[var(--font-heading)] text-[28px] font-bold leading-[36px] tracking-[-0.36px] text-[var(--color-ink-dark)] sm:text-[34px] sm:leading-[42px] lg:text-[36px] lg:leading-[44px]"
+              className="font-[var(--font-heading)] text-[30px] font-bold leading-[1.15] tracking-[-0.025em] text-[#0f172a] sm:text-[36px] lg:text-[40px]"
             >
               Road Guardrails &amp; Crash Barriers
             </h2>
-            <p className="font-[var(--font-body)] text-[16px] leading-[26px] text-[var(--color-muted)]">
+            <p className="font-[var(--font-body)] text-[16px] leading-[26px] text-[#475569]">
               Engineered W-beam highway crash barrier systems manufactured in compliance with
               AASHTO M180 and EN 1317 standards to deflect vehicles safely back onto the
               carriageway.
             </p>
-          </div>
+          </FadeInView>
 
-          {/* Spec Table Card */}
-          <div className="overflow-hidden rounded-[12px] border border-[var(--color-surface-tint)] bg-[var(--color-surface)] shadow-[var(--shadow-xs)]">
+          {/* Clean Modern Spec Table */}
+          <FadeInView
+            y={24}
+            delay={0.08}
+            duration={0.65}
+            className="overflow-hidden rounded-[16px] border border-[#e2e8f0] bg-white shadow-2xs"
+          >
             {GUARDRAIL_SPEC_ROWS.map((row, idx) => (
               <div
                 key={row.label}
-                className={`flex flex-col justify-between gap-1 px-4 py-3.5 sm:flex-row sm:items-center sm:gap-4 ${
-                  idx < GUARDRAIL_SPEC_ROWS.length - 1
-                    ? 'border-b border-[var(--color-surface-alt)]'
-                    : ''
+                className={`flex flex-col justify-between gap-1 px-5 py-3.5 transition-colors hover:bg-[#f8fafc] sm:flex-row sm:items-center sm:gap-4 ${
+                  idx < GUARDRAIL_SPEC_ROWS.length - 1 ? 'border-b border-[#f1f5f9]' : ''
                 }`}
               >
-                <span className="font-[var(--font-body)] text-[14px] font-semibold leading-[22px] text-[var(--color-ink-dark)]">
+                <span className="font-[var(--font-body)] text-[14px] font-semibold text-[#0f172a]">
                   {row.label}
                 </span>
-                <span className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-muted)] sm:text-right">
+                <span className="font-[var(--font-body)] text-[14px] text-[#475569] sm:text-right">
                   {row.value}
                 </span>
               </div>
             ))}
-          </div>
+          </FadeInView>
 
-          {/* Feature Mini Cards */}
+          {/* Feature Cards */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {GUARDRAIL_FEATURES.map((feature) => (
-              <div
+            {GUARDRAIL_FEATURES.map((feature, idx) => (
+              <MotionCard
                 key={feature.id}
-                className="flex flex-col gap-2 rounded-[12px] border border-[var(--color-surface-tint)] bg-[var(--color-surface)] p-4 shadow-[var(--shadow-xs)]"
+                delay={0.1 + idx * 0.08}
+                hoverY={-5}
+                className="group flex flex-col gap-2.5 rounded-[16px] border border-[#e2e8f0] bg-white p-5 transition-all duration-300 hover:border-[#112587] hover:shadow-[0_14px_28px_-14px_rgba(17,37,135,0.16)]"
               >
-                <div className="flex items-center gap-2.5">
-                  <div className="flex size-8 shrink-0 items-center justify-center rounded-[8px] bg-[var(--color-surface-tint)]">
+                <div className="flex items-center gap-3">
+                  <div className="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-[#112587]/10 transition-colors duration-300 group-hover:bg-[#112587]">
                     <img
                       src={feature.icon}
                       alt=""
                       width={feature.iconWidth}
                       height={feature.iconHeight}
                       aria-hidden="true"
+                      className="transition-all duration-300 group-hover:brightness-0 group-hover:invert"
                     />
                   </div>
-                  <h3 className="font-[var(--font-heading)] text-[16px] font-semibold leading-[24px] text-[var(--color-ink-dark)]">
+                  <h3 className="font-[var(--font-heading)] text-[16px] font-bold text-[#0f172a]">
                     {feature.title}
                   </h3>
                 </div>
-                <p className="font-[var(--font-body)] text-[14px] leading-[20px] text-[var(--color-muted)]">
+                <p className="font-[var(--font-body)] text-[14px] leading-[21px] text-[#475569]">
                   {feature.description}
                 </p>
-              </div>
+              </MotionCard>
             ))}
           </div>
 
-          <div>
+          <FadeInView y={18} delay={0.18}>
             <a
               href="#project-supply"
-              className="inline-flex items-center gap-2 font-[var(--font-heading)] text-[16px] font-semibold leading-[24px] text-[var(--color-primary)] transition-opacity hover:opacity-80"
+              className="group inline-flex items-center gap-2 font-[var(--font-heading)] text-[15px] font-semibold text-[#112587] transition-opacity hover:opacity-80"
             >
               <span>Request Guardrail BOQ Quotation</span>
               <img
@@ -95,40 +101,43 @@ export function GuardrailsSection() {
                 width={14}
                 height={12}
                 aria-hidden="true"
+                className="transition-transform duration-200 group-hover:translate-x-1"
               />
             </a>
-          </div>
-        </FadeInView>
+          </FadeInView>
+        </div>
 
-        {/* Right Image Column */}
-        <FadeInView delay={0.1} className="lg:col-span-6">
-          <div className="relative overflow-hidden rounded-[24px] shadow-[var(--shadow-md)]">
-            <img
-              src={guardrailsHighwayImg}
-              alt="Hot-dip galvanized W-beam highway guardrails installed along an expressway"
-              className="aspect-[560/460] w-full object-cover"
-            />
-            <div className="absolute bottom-5 left-5 right-5 flex items-center gap-3 rounded-[14px] border border-[var(--color-white)]/25 bg-[var(--color-ink-dark)]/85 px-4 py-3 backdrop-blur-md sm:right-auto">
-              <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-accent)]/20">
-                <img
-                  src={guardrailCertifiedIcon}
-                  alt=""
-                  width={18}
-                  height={18}
-                  aria-hidden="true"
-                />
-              </div>
-              <div className="flex flex-col">
-                <span className="font-[var(--font-heading)] text-[14px] font-semibold leading-[20px] text-[var(--color-white)]">
-                  AASHTO M180 &amp; EN 1317 Certified
-                </span>
-                <span className="font-[var(--font-body)] text-[12px] leading-[18px] text-[var(--color-on-dark)]">
-                  Full assembly kits stocked in Kampala
-                </span>
+        {/* Right Image Column (sticky on desktop) */}
+        <div className="lg:sticky lg:top-28 lg:col-span-6">
+          <FadeInView x={24} y={20} duration={0.7}>
+            <div className="group relative overflow-hidden rounded-[20px] bg-[#0f172a] shadow-[0_24px_48px_-18px_rgba(15,23,42,0.24)]">
+              <img
+                src={guardrailsHighwayImg}
+                alt="Hot-dip galvanized W-beam highway guardrails installed along an expressway"
+                className="aspect-[560/460] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              />
+              <div className="absolute bottom-5 left-5 right-5 flex items-center gap-3.5 rounded-[14px] border border-white/15 bg-[#0f172a]/85 px-4 py-3.5 backdrop-blur-md sm:right-auto">
+                <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#e8c265]/20">
+                  <img
+                    src={guardrailCertifiedIcon}
+                    alt=""
+                    width={18}
+                    height={18}
+                    aria-hidden="true"
+                  />
+                </div>
+                <div className="flex flex-col">
+                  <span className="font-[var(--font-heading)] text-[14px] font-bold text-[#e8c265]">
+                    AASHTO M180 &amp; EN 1317 Certified
+                  </span>
+                  <span className="font-[var(--font-body)] text-[12.5px] text-[#cbd5e1]">
+                    Full assembly kits stocked in Kampala
+                  </span>
+                </div>
               </div>
             </div>
-          </div>
-        </FadeInView>
+          </FadeInView>
+        </div>
       </div>
     </section>
   );

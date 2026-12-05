@@ -49,8 +49,13 @@ export function Header() {
   const [searchQuery, setSearchQuery] = useState('');
   const [isScrolled, setIsScrolled] = useState(false);
 
-  const isHome = pathname === '/';
-  const isTransparent = isHome && !isScrolled && !searchOpen && !mobileMenuOpen;
+  const hasTransparentHero =
+    pathname === '/' ||
+    pathname === '/about' ||
+    pathname === '/construction-infrastructure' ||
+    pathname === '/industrial-supplies' ||
+    pathname === '/office-home-event';
+  const isTransparent = hasTransparentHero && !isScrolled && !searchOpen && !mobileMenuOpen;
 
   const activeMegaConfig = MEGA_MENUS.find((m) => m.key === openMegaMenu) ?? null;
 
@@ -128,7 +133,7 @@ export function Header() {
         }
       }}
       className={`${
-        isHome ? 'fixed left-0 right-0 top-0' : 'sticky top-0'
+        hasTransparentHero ? 'fixed left-0 right-0 top-0' : 'sticky top-0'
       } z-50 w-full transition-all duration-200 ${
         isTransparent ? 'bg-transparent' : 'shadow-[var(--shadow-header)]'
       }`}

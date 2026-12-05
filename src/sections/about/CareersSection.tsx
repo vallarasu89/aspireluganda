@@ -1,102 +1,106 @@
-import careersBadgeIcon from '../../assets/icons/about/careers-badge.svg';
-import careersSendCvIcon from '../../assets/icons/about/careers-send-cv.svg';
-import { FadeInView } from '../../components/common/MotionPrimitives';
-import { CONTACT_INFO } from '../../constants/navigation';
+import { Mail } from 'lucide-react';
+import trainingImg from '../../assets/images/all images/training-onboarding.webp';
+import { FadeInView, MotionCard } from '../../components/common/MotionPrimitives';
 import { CAREER_TRACKS } from '../../constants/aboutData';
+import { CONTACT_INFO } from '../../constants/navigation';
 
 export function CareersSection() {
   return (
     <section
       id="careers"
       aria-labelledby="careers-heading"
-      className="bg-[var(--color-background)] py-16 lg:py-24"
+      className="border-b border-[#e5e7eb] bg-white/85 py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[var(--container-width)] px-4 sm:px-8">
-        <FadeInView className="rounded-[8px] bg-[var(--color-on-dark)] p-6 shadow-[var(--shadow-xs)] sm:p-8">
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-6">
-            {/* Left Copy & Tracks */}
-            <div className="flex flex-col gap-4 lg:col-span-8">
-              <div className="flex items-center gap-1.5">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left Team & Training Photo */}
+          <FadeInView x={-28} y={24} duration={0.7} className="lg:col-span-5">
+            <div className="group relative overflow-hidden rounded-[12px] border border-[#e5e7eb] bg-[#0f172a] shadow-xs">
+              <div className="aspect-[4/3] w-full overflow-hidden">
                 <img
-                  src={careersBadgeIcon}
-                  alt=""
-                  width={16.67}
-                  height={16.67}
-                  aria-hidden="true"
-                  className="shrink-0"
+                  src={trainingImg}
+                  alt="Aspirel Uganda engineers and specialists in technical onboarding session"
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                 />
-                <span className="font-[var(--font-body)] text-[12px] font-semibold uppercase leading-[16px] tracking-[0.6px] text-[var(--color-eyebrow)]">
-                  JOIN THE FIRM
-                </span>
               </div>
-
-              <h2
-                id="careers-heading"
-                className="font-[var(--font-heading)] text-[28px] font-bold leading-[36px] tracking-[-0.36px] text-[var(--color-ink-dark)] sm:text-[34px] sm:leading-[42px] lg:text-[36px] lg:leading-[44px]"
-              >
-                Careers at Aspirel Uganda
-              </h2>
-
-              <p className="font-[var(--font-body)] text-[16px] leading-[26px] text-[var(--color-body)]">
-                We are constantly seeking motivated engineering graduates, certified software
-                specialists, commercial sales professionals, and supply-chain logistics specialists
-                to fuel our East African expansion.
-              </p>
-
-              <div className="grid grid-cols-2 gap-2 pt-1 sm:grid-cols-4">
-                {CAREER_TRACKS.map((track) => (
-                  <div
-                    key={track.id}
-                    className="flex items-center gap-1.5 rounded-[4px] bg-[var(--color-surface)] p-2 shadow-[var(--shadow-xs)]"
-                  >
-                    <img
-                      src={track.icon}
-                      alt=""
-                      width={track.iconWidth}
-                      height={track.iconHeight}
-                      aria-hidden="true"
-                      className="shrink-0"
-                    />
-                    <span className="font-[var(--font-body)] text-[14px] font-medium leading-[20px] tracking-[0.28px] text-[var(--color-ink-dark)]">
-                      {track.label}
-                    </span>
-                  </div>
-                ))}
+              <div className="absolute inset-0 flex items-end bg-gradient-to-t from-[#0f172a]/85 via-[#0f172a]/20 to-transparent p-6">
+                <div>
+                  <p className="font-[var(--font-body)] text-[11px] font-bold uppercase tracking-[1px] text-[#e8c265]">
+                    KAMPALA TALENT HUB
+                  </p>
+                  <p className="mt-1 font-[var(--font-heading)] text-[16px] font-bold text-white">
+                    Engineering, Software &amp; Commercial Specialists
+                  </p>
+                </div>
               </div>
             </div>
+          </FadeInView>
 
-            {/* Right Open Application Card */}
-            <div className="lg:col-span-4">
-              <div className="flex flex-col gap-2 rounded-[8px] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-xs)]">
-                <h3 className="font-[var(--font-heading)] text-[18px] font-bold leading-[26px] text-[var(--color-ink-dark)]">
-                  Open Application
-                </h3>
-                <p className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-muted)]">
-                  Submit your resume and credentials directly to our HR team:
-                </p>
+          {/* Right Copy, Tracks & Application Box */}
+          <FadeInView y={34} delay={0.1} duration={0.68} className="flex flex-col gap-5 lg:col-span-7">
+            <div className="flex items-center gap-2.5">
+              <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
+              <p className="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1.4px] text-[#112587]">
+                JOIN THE FIRM
+              </p>
+            </div>
 
-                <a
-                  href={`${CONTACT_INFO.emailHref}?subject=Career%20Application%20-%20Aspirel%20Uganda`}
-                  className="mt-1 inline-flex h-[48px] w-full items-center justify-center gap-1.5 rounded-[8px] bg-[var(--color-primary)] px-4 font-[var(--font-body)] text-[16px] font-semibold leading-[24px] tracking-[0.16px] text-[var(--color-white)] shadow-[var(--shadow-xs)] transition-colors hover:bg-[var(--color-primary-hover)]"
+            <h2
+              id="careers-heading"
+              className="font-[var(--font-heading)] text-[28px] font-bold leading-[1.2] tracking-[-0.02em] text-[#161b2a] sm:text-[34px] lg:text-[38px]"
+            >
+              Careers at Aspirel Uganda
+            </h2>
+
+            <p className="font-[var(--font-body)] text-[16px] leading-[26px] text-[#4b5563]">
+              We are constantly seeking motivated engineering graduates, certified software
+              specialists, commercial sales professionals, and supply-chain logistics specialists to
+              fuel our East African expansion.
+            </p>
+
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {CAREER_TRACKS.map((track, idx) => (
+                <MotionCard
+                  key={track.id}
+                  delay={0.08 + idx * 0.06}
+                  hoverY={-5}
+                  className="flex items-center gap-2.5 rounded-[8px] border border-[#e5e7eb] bg-[#f8f9fb] px-3 py-3 transition-colors hover:border-[#112587]/40 hover:bg-white hover:shadow-xs"
                 >
                   <img
-                    src={careersSendCvIcon}
+                    src={track.icon}
                     alt=""
-                    width={15.83}
-                    height={13.33}
+                    width={track.iconWidth}
+                    height={track.iconHeight}
                     aria-hidden="true"
                     className="shrink-0"
                   />
-                  <span>Send your CV</span>
-                </a>
+                  <span className="font-[var(--font-heading)] text-[13px] font-semibold leading-[19px] text-[#161b2a]">
+                    {track.label}
+                  </span>
+                </MotionCard>
+              ))}
+            </div>
 
-                <p className="pt-1 text-center font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-muted)]">
-                  {CONTACT_INFO.email}
+            <div className="mt-1 flex flex-col items-start justify-between gap-4 rounded-[12px] border border-[#e5e7eb] bg-[#f8f9fb] p-5 sm:flex-row sm:items-center">
+              <div>
+                <h3 className="font-[var(--font-heading)] text-[17px] font-bold text-[#161b2a]">
+                  Open Application
+                </h3>
+                <p className="mt-0.5 font-[var(--font-body)] text-[13.5px] text-[#4b5563]">
+                  Submit your resume and credentials directly to our HR team ({CONTACT_INFO.email})
                 </p>
               </div>
+              <a
+                href={`${CONTACT_INFO.emailHref}?subject=Career%20Application%20-%20Aspirel%20Uganda`}
+                className="inline-flex h-[44px] shrink-0 items-center justify-center gap-2 rounded-[6px] bg-[#112587] px-5 font-[var(--font-heading)] text-[14px] font-semibold text-white transition-colors hover:bg-[#0d1d6b]"
+              >
+                <Mail size={15} aria-hidden="true" />
+                <span>Send your CV</span>
+              </a>
             </div>
-          </div>
-        </FadeInView>
+          </FadeInView>
+        </div>
       </div>
     </section>
   );

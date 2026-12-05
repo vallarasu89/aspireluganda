@@ -1,6 +1,6 @@
 import fitArrowIcon from '../../assets/icons/office/fit-arrow.svg';
 import fitBadgeIcon from '../../assets/icons/office/fit-badge.svg';
-import { FadeInView } from '../../components/common/MotionPrimitives';
+import { FadeInView, MotionCard } from '../../components/common/MotionPrimitives';
 import { FITNESS_CARDS } from '../../constants/officeEventData';
 
 export function FitnessEquipmentSection() {
@@ -8,78 +8,81 @@ export function FitnessEquipmentSection() {
     <section
       id="fitness"
       aria-labelledby="fitness-heading"
-      className="scroll-mt-36 bg-[var(--color-surface-alt)] py-16 lg:py-24"
+      className="scroll-mt-24 border-b border-[#e2e8f0] bg-[#f8fafc] py-20 lg:py-28"
     >
-      <div className="mx-auto flex max-w-[var(--container-width)] flex-col gap-14 px-4 sm:px-8">
-        <FadeInView className="flex max-w-[768px] flex-col items-start gap-2">
-          <div className="inline-flex items-center gap-2 rounded-[12px] bg-[var(--color-surface-tint)] px-3 py-1">
+      <div className="mx-auto flex max-w-[var(--container-width)] flex-col gap-12 px-4 sm:px-8">
+        <FadeInView y={28} duration={0.68} className="flex max-w-[740px] flex-col items-start gap-3">
+          <div className="inline-flex items-center gap-2 rounded-full bg-[#112587]/10 px-3.5 py-1">
             <img
               src={fitBadgeIcon}
               alt=""
-              width={13.32}
-              height={13.33}
+              width={13}
+              height={13}
               aria-hidden="true"
               className="shrink-0"
             />
-            <span className="font-[var(--font-body)] text-[12px] font-semibold leading-[16px] tracking-[0.48px] text-[var(--color-primary)]">
+            <span className="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1px] text-[#112587]">
               Wellness &amp; Health Facilities
             </span>
           </div>
 
           <h2
             id="fitness-heading"
-            className="font-[var(--font-heading)] text-[28px] font-bold leading-[36px] tracking-[-0.36px] text-[var(--color-primary)] sm:text-[34px] sm:leading-[42px] lg:text-[36px] lg:leading-[44px]"
+            className="font-[var(--font-heading)] text-[30px] font-bold leading-[1.15] tracking-[-0.025em] text-[#0f172a] sm:text-[36px] lg:text-[40px]"
           >
             Gym and fitness equipment
           </h2>
 
-          <p className="font-[var(--font-body)] text-[16px] leading-[26px] text-[var(--color-body)] sm:text-[17px] sm:leading-[28px]">
-            Set up staff gyms, school, hotel or home fitness rooms with weights, strength equipment
-            and cardio machines. Full technical advisory and warranty backing included.
+          <p className="font-[var(--font-body)] text-[16px] leading-[26px] text-[#475569]">
+            Set up staff gyms, school, hotel or home fitness rooms with weights, strength
+            equipment and cardio machines. Full technical advisory and warranty backing included.
           </p>
         </FadeInView>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {FITNESS_CARDS.map((card, idx) => (
-            <FadeInView
+            <MotionCard
               key={card.id}
-              delay={idx * 0.06}
-              className="flex flex-col justify-between gap-6 rounded-[8px] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-xs)]"
+              delay={idx * 0.1}
+              hoverY={-6}
+              className="group flex flex-col justify-between gap-6 rounded-[20px] border border-[#e2e8f0] bg-white p-6 transition-all duration-300 hover:border-[#112587] hover:shadow-[0_20px_40px_-18px_rgba(17,37,135,0.16)] sm:p-7"
             >
-              <div className="flex flex-col gap-4">
-                <div className="overflow-hidden rounded-[4px] bg-[var(--color-surface-tint)]">
+              <div className="flex flex-col gap-5">
+                <div className="overflow-hidden rounded-[14px] bg-[#0f172a]">
                   <img
                     src={card.image}
                     alt={card.imageAlt}
-                    className="aspect-[548/411] w-full object-cover"
+                    className="aspect-[548/360] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                   />
                 </div>
 
-                <div className="flex items-center gap-2.5 pt-1">
-                  <img
-                    src={card.icon}
-                    alt=""
-                    width={card.iconWidth}
-                    height={card.iconHeight}
-                    aria-hidden="true"
-                    className="shrink-0"
-                  />
-                  <h3 className="font-[var(--font-heading)] text-[22px] font-semibold leading-[30px] text-[var(--color-primary)]">
+                <div className="flex items-center gap-3">
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-[#112587]/10 transition-colors duration-300 group-hover:bg-[#112587]">
+                    <img
+                      src={card.icon}
+                      alt=""
+                      width={card.iconWidth}
+                      height={card.iconHeight}
+                      aria-hidden="true"
+                      className="shrink-0 transition-all duration-300 group-hover:brightness-0 group-hover:invert"
+                    />
+                  </div>
+                  <h3 className="font-[var(--font-heading)] text-[21px] font-bold text-[#0f172a]">
                     {card.title}
                   </h3>
                 </div>
 
-                <p className="font-[var(--font-body)] text-[16px] leading-[26px] text-[var(--color-body)]">
+                <p className="font-[var(--font-body)] text-[15px] leading-[24px] text-[#475569]">
                   {card.description}
                 </p>
 
-                <div className="flex flex-col gap-2 rounded-[4px] bg-[var(--color-surface-tint-soft)] p-4">
-                  <span className="font-[var(--font-body)] text-[12px] font-bold uppercase leading-[16px] tracking-[0.6px] text-[var(--color-primary)]">
-                    EQUIPMENT RANGE:
+                <div className="flex flex-col gap-2.5 rounded-[14px] border border-[#e2e8f0] bg-[#f8fafc] p-4">
+                  <span className="font-[var(--font-body)] text-[11px] font-bold uppercase tracking-[1px] text-[#112587]">
+                    EQUIPMENT RANGE
                   </span>
-                  <ul className="flex flex-col gap-1.5">
+                  <ul className="flex flex-col gap-2">
                     {card.equipmentRange.map((item) => (
-                      <li key={item} className="flex items-center gap-2">
+                      <li key={item} className="flex items-center gap-2.5">
                         <img
                           src={card.bulletIcon}
                           alt=""
@@ -88,7 +91,7 @@ export function FitnessEquipmentSection() {
                           aria-hidden="true"
                           className="shrink-0"
                         />
-                        <span className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-ink-dark)]">
+                        <span className="font-[var(--font-body)] text-[14px] leading-[21px] text-[#0f172a]">
                           {item}
                         </span>
                       </li>
@@ -99,7 +102,7 @@ export function FitnessEquipmentSection() {
 
               <a
                 href="#corporate-orders"
-                className="inline-flex items-center gap-1.5 font-[var(--font-body)] text-[14px] font-semibold leading-[20px] tracking-[0.28px] text-[var(--color-primary)] transition-opacity hover:opacity-80"
+                className="inline-flex items-center gap-2 font-[var(--font-heading)] text-[14.5px] font-semibold text-[#112587] transition-opacity hover:opacity-80"
               >
                 <span>{card.linkLabel}</span>
                 <img
@@ -110,7 +113,7 @@ export function FitnessEquipmentSection() {
                   aria-hidden="true"
                 />
               </a>
-            </FadeInView>
+            </MotionCard>
           ))}
         </div>
       </div>
