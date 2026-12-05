@@ -7,7 +7,7 @@ import whatsappIcon from '../../assets/icons/security/cta-whatsapp.svg';
 
 export function SecurityClosingCtaSection() {
   return (
-    <section className="relative overflow-hidden bg-[#b8963e] py-16 sm:py-20 text-white">
+    <section className="relative overflow-hidden bg-[#b8963e] py-10 sm:py-12 text-white">
       <div
         className="pointer-events-none absolute inset-0 opacity-20"
         style={{

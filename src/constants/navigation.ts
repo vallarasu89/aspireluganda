@@ -17,7 +17,7 @@ export const HEADER_NAV_LINKS: NavLinkItem[] = [
   { label: 'Services', href: '#services' },
   { label: 'Industries', href: '#industries' },
   { label: 'About', href: '/about' },
-  { label: 'Contact', href: '#get-a-quote' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 export const FOOTER_SOLUTIONS: string[] = [

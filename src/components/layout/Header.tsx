@@ -36,7 +36,11 @@ const SERVICE_ROUTES = [
   '/logistics-services',
 ];
 
-export function Header() {
+export interface HeaderProps {
+  overlayHero?: boolean;
+}
+
+export function Header({ overlayHero = false }: HeaderProps = {}) {
   const { pathname, hash } = useLocation();
   const prefersReducedMotion = useReducedMotion();
   const headerRef = useRef<HTMLElement>(null);
@@ -49,8 +53,10 @@ export function Header() {
   const [searchQuery, setSearchQuery] = useState('');
   const [isScrolled, setIsScrolled] = useState(false);
 
+  const isHome = pathname === '/';
   const hasTransparentHero =
-    pathname === '/' ||
+    isHome ||
+    overlayHero ||
     pathname === '/about' ||
     pathname === '/construction-infrastructure' ||
     pathname === '/industrial-supplies' ||
@@ -659,7 +665,6 @@ export function Header() {
                     </li>
                   );
                 })}
-
                 <li>
                   <Link
                     to="/about"

@@ -23,6 +23,7 @@ const META_ICON_MAP: Record<ContactStepItem['metaIconKey'], string> = {
 export function WhatHappensNextSection() {
   return (
     <section
+      id="what-happens-next"
       aria-labelledby="what-happens-next-heading"
       className="bg-[#f2f3ff] py-16 lg:py-24"
     >

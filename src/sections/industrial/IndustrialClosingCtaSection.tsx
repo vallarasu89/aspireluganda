@@ -1,10 +1,12 @@
-import { useRef, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useState } from 'react';
+import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import ctaBadgeIcon from '../../assets/icons/industrial/cta-badge.svg';
 import ctaSubmitArrowIcon from '../../assets/icons/industrial/cta-submit-arrow.svg';
-import ctaUploadIcon from '../../assets/icons/industrial/cta-upload.svg';
+import { FileUploadDropzone } from '../../components/common/FileUploadDropzone';
+import { FormInput, FormTextarea } from '../../components/common/FormField';
 import { FadeInView } from '../../components/common/MotionPrimitives';
+import { SearchableDropdown } from '../../components/common/SearchableDropdown';
 import { Button } from '../../components/ui/Button';
 import { INDUSTRIAL_QUOTE_CATEGORIES } from '../../constants/industrialData';
 import {
@@ -14,14 +16,13 @@ import {
 import { submitInquiryForm } from '../../services/formSubmission';
 
 export function IndustrialClosingCtaSection() {
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [selectedFileName, setSelectedFileName] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   const {
     register,
+    control,
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
@@ -35,14 +36,6 @@ export function IndustrialClosingCtaSection() {
       details: '',
     },
   });
-
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      setSelectedFile(file);
-      setSelectedFileName(file.name);
-    }
-  };
 
   const onSubmit = async (data: IndustrialQuoteFormValues) => {
     setSubmitError(null);
@@ -64,7 +57,6 @@ export function IndustrialClosingCtaSection() {
     setSubmitted(true);
     reset();
     setSelectedFile(null);
-    setSelectedFileName('');
   };
 
   return (
@@ -171,142 +163,77 @@ export function IndustrialClosingCtaSection() {
             )}
 
             <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-4">
-              <div className="flex flex-col gap-1">
-                <label
-                  htmlFor="ind-org"
-                  className="font-[var(--font-body)] text-[14px] font-medium leading-[20px] tracking-[0.28px] text-[var(--color-muted)]"
-                >
-                  Organization / Company Name
-                </label>
-                <input
-                  id="ind-org"
-                  type="text"
-                  placeholder="e.g. Uganda Electricity Board / Construction Ltd"
-                  {...register('organization')}
-                  className="h-12 rounded-[8px] bg-[var(--color-surface-alt)] px-4 font-[var(--font-body)] text-[15px] text-[var(--color-ink-dark)] placeholder:text-[var(--color-placeholder)] outline-none ring-1 ring-transparent transition-shadow focus:ring-[var(--color-primary)]"
-                />
-                {errors.organization && (
-                  <span className="text-[12px] text-red-600">{errors.organization.message}</span>
-                )}
-              </div>
+              <FormInput
+                id="ind-org"
+                type="text"
+                variant="tinted"
+                fieldSize="md"
+                label="Organization / Company Name"
+                placeholder="e.g. Uganda Electricity Board / Construction Ltd"
+                error={errors.organization?.message}
+                {...register('organization')}
+              />
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div className="flex flex-col gap-1">
-                  <label
-                    htmlFor="ind-email"
-                    className="font-[var(--font-body)] text-[14px] font-medium leading-[20px] tracking-[0.28px] text-[var(--color-muted)]"
-                  >
-                    Work Email
-                  </label>
-                  <input
-                    id="ind-email"
-                    type="email"
-                    placeholder="procurement@org.com"
-                    {...register('email')}
-                    className="h-12 rounded-[8px] bg-[var(--color-surface-alt)] px-4 font-[var(--font-body)] text-[15px] text-[var(--color-ink-dark)] placeholder:text-[var(--color-placeholder)] outline-none ring-1 ring-transparent transition-shadow focus:ring-[var(--color-primary)]"
-                  />
-                  {errors.email && (
-                    <span className="text-[12px] text-red-600">{errors.email.message}</span>
-                  )}
-                </div>
-
-                <div className="flex flex-col gap-1">
-                  <label
-                    htmlFor="ind-phone"
-                    className="font-[var(--font-body)] text-[14px] font-medium leading-[20px] tracking-[0.28px] text-[var(--color-muted)]"
-                  >
-                    Phone Number
-                  </label>
-                  <input
-                    id="ind-phone"
-                    type="tel"
-                    placeholder="+256 700 000 000"
-                    {...register('phone')}
-                    className="h-12 rounded-[8px] bg-[var(--color-surface-alt)] px-4 font-[var(--font-body)] text-[15px] text-[var(--color-ink-dark)] placeholder:text-[var(--color-placeholder)] outline-none ring-1 ring-transparent transition-shadow focus:ring-[var(--color-primary)]"
-                  />
-                  {errors.phone && (
-                    <span className="text-[12px] text-red-600">{errors.phone.message}</span>
-                  )}
-                </div>
-              </div>
-
-              <div className="flex flex-col gap-1">
-                <label
-                  htmlFor="ind-category"
-                  className="font-[var(--font-body)] text-[14px] font-medium leading-[20px] tracking-[0.28px] text-[var(--color-muted)]"
-                >
-                  Category of Requirement
-                </label>
-                <select
-                  id="ind-category"
-                  {...register('category')}
-                  className="h-12 rounded-[8px] bg-[var(--color-surface-alt)] px-4 font-[var(--font-body)] text-[15px] text-[var(--color-ink-dark)] outline-none ring-1 ring-transparent transition-shadow focus:ring-[var(--color-primary)]"
-                >
-                  {INDUSTRIAL_QUOTE_CATEGORIES.map((cat) => (
-                    <option key={cat} value={cat}>
-                      {cat}
-                    </option>
-                  ))}
-                </select>
-                {errors.category && (
-                  <span className="text-[12px] text-red-600">{errors.category.message}</span>
-                )}
-              </div>
-
-              <div className="flex flex-col gap-1">
-                <label
-                  htmlFor="ind-details"
-                  className="font-[var(--font-body)] text-[14px] font-medium leading-[20px] tracking-[0.28px] text-[var(--color-muted)]"
-                >
-                  Item Description / Part Numbers / Quantity
-                </label>
-                <textarea
-                  id="ind-details"
-                  rows={3}
-                  placeholder="Describe specifications, models, or list items needed..."
-                  {...register('details')}
-                  className="rounded-[8px] bg-[var(--color-surface-alt)] p-4 font-[var(--font-body)] text-[15px] text-[var(--color-ink-dark)] placeholder:text-[var(--color-placeholder)] outline-none ring-1 ring-transparent transition-shadow focus:ring-[var(--color-primary)]"
+                <FormInput
+                  id="ind-email"
+                  type="email"
+                  variant="tinted"
+                  fieldSize="md"
+                  label="Work Email"
+                  placeholder="procurement@org.com"
+                  error={errors.email?.message}
+                  {...register('email')}
                 />
-                {errors.details && (
-                  <span className="text-[12px] text-red-600">{errors.details.message}</span>
-                )}
+
+                <FormInput
+                  id="ind-phone"
+                  type="tel"
+                  variant="tinted"
+                  fieldSize="md"
+                  label="Phone Number"
+                  placeholder="+256 700 000 000"
+                  error={errors.phone?.message}
+                  {...register('phone')}
+                />
               </div>
 
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept=".pdf,.xlsx,.xls,.doc,.docx,.csv"
-                onChange={handleFileChange}
-                className="sr-only"
-                aria-label="Upload BOQ or RFQ sheet"
-              />
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                className="flex items-center justify-between gap-3 rounded-[8px] border-2 border-dashed border-[#c6c5d4] bg-[var(--color-surface-alt)] p-3 text-left transition-colors hover:border-[var(--color-primary)] cursor-pointer"
-              >
-                <div className="flex items-center gap-2.5">
-                  <img
-                    src={ctaUploadIcon}
-                    alt=""
-                    width={12.5}
-                    height={20}
-                    aria-hidden="true"
-                    className="shrink-0"
+              <Controller
+                name="category"
+                control={control}
+                render={({ field }) => (
+                  <SearchableDropdown
+                    id="ind-category"
+                    variant="tinted"
+                    fieldSize="md"
+                    label="Category of Requirement"
+                    options={INDUSTRIAL_QUOTE_CATEGORIES}
+                    value={field.value}
+                    onChange={field.onChange}
+                    error={errors.category?.message}
                   />
-                  <div className="flex flex-col">
-                    <span className="font-[var(--font-body)] text-[12px] font-semibold leading-[16px] tracking-[0.48px] text-[var(--color-ink-dark)]">
-                      {selectedFileName ? `Selected: ${selectedFileName}` : 'Upload BOQ / RFQ Sheet'}
-                    </span>
-                    <span className="font-[var(--font-body)] text-[12px] leading-[18px] text-[var(--color-muted)]">
-                      PDF, Excel, Word (Max 25MB)
-                    </span>
-                  </div>
-                </div>
-                <span className="rounded-[2px] bg-[var(--color-surface)] px-2 py-1 font-[var(--font-body)] text-[12px] font-semibold leading-[16px] tracking-[0.48px] text-[var(--color-primary)] shadow-[var(--shadow-xs)]">
-                  Browse
-                </span>
-              </button>
+                )}
+              />
+
+              <FormTextarea
+                id="ind-details"
+                variant="tinted"
+                rows={3}
+                label="Item Description / Part Numbers / Quantity"
+                placeholder="Describe specifications, models, or list items needed..."
+                error={errors.details?.message}
+                {...register('details')}
+              />
+
+              <FileUploadDropzone
+                label="Upload BOQ / RFQ Sheet (Optional)"
+                labelClassName="block font-[var(--font-body)] text-[14px] font-medium leading-[20px] tracking-[0.28px] text-[var(--color-muted)]"
+                file={selectedFile}
+                onFileChange={setSelectedFile}
+                accept=".pdf,.xlsx,.xls,.doc,.docx,.csv,.zip"
+                maxSizeMB={25}
+                subtitle="PDF, Excel, Word, or CSV up to 25MB"
+              />
 
               {submitError && (
                 <p

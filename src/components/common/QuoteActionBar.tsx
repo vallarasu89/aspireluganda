@@ -8,6 +8,7 @@ export interface QuoteActionBarProps {
   actions: ReactNode;
   sectionClassName?: string;
   containerClassName?: string;
+  actionsClassName?: string;
 }
 
 export function QuoteActionBar({
@@ -18,6 +19,7 @@ export function QuoteActionBar({
   actions,
   sectionClassName = 'bg-[var(--color-cream)] px-4 py-3.5 shadow-[var(--shadow-xs)] sm:px-8',
   containerClassName = 'mx-auto flex max-w-[var(--container-width)] flex-col items-start justify-between gap-3 lg:flex-row lg:items-center',
+  actionsClassName = 'flex flex-wrap items-center gap-2',
 }: QuoteActionBarProps) {
   return (
     <section id={id} aria-label={ariaLabel} className={sectionClassName}>
@@ -26,7 +28,7 @@ export function QuoteActionBar({
           {icon}
           {message}
         </div>
-        <div className="flex flex-wrap items-center gap-2">{actions}</div>
+        <div className={actionsClassName}>{actions}</div>
       </div>
     </section>
   );

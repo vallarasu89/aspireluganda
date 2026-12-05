@@ -6,6 +6,7 @@ import trnCertifiedIcon from '../../assets/icons/software-licensing/trn-certifie
 import trnCtaIcon from '../../assets/icons/software-licensing/trn-cta.svg';
 import trnWorkflowIcon from '../../assets/icons/software-licensing/trn-workflow.svg';
 import trainingOnboardingImg from '../../assets/images/software-licensing/training-onboarding.png';
+import { FormInput } from '../../components/common/FormField';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { Button } from '../../components/ui/Button';
 import {
@@ -187,71 +188,57 @@ export function LicensingTrainingSection() {
               noValidate
               className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end"
             >
-              <div className="flex flex-col gap-1 lg:col-span-4">
-                <label
-                  htmlFor="trn-org"
-                  className="font-[var(--font-body)] text-[12px] font-semibold leading-[16px] tracking-[0.48px] text-[var(--color-muted)]"
-                >
-                  Company / Institution Name
-                </label>
-                <input
-                  id="trn-org"
-                  type="text"
-                  placeholder="e.g. Roko Construction / UNRA"
-                  {...register('organization')}
-                  className="h-[48px] w-full rounded-[8px] bg-[var(--color-surface-alt)] px-4 font-[var(--font-body)] text-[14px] text-[var(--color-ink-dark)] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/20"
-                />
-                {errors.organization && (
-                  <p className="text-[12px] text-red-600">{errors.organization.message}</p>
-                )}
-              </div>
+              <FormInput
+                id="trn-org"
+                type="text"
+                variant="tinted"
+                fieldSize="md"
+                containerClassName="lg:col-span-4"
+                label="Company / Institution Name"
+                placeholder="e.g. Roko Construction / UNRA"
+                error={errors.organization?.message}
+                {...register('organization')}
+              />
 
-              <div className="flex flex-col gap-1 lg:col-span-4">
-                <label
-                  htmlFor="trn-module"
-                  className="font-[var(--font-body)] text-[12px] font-semibold leading-[16px] tracking-[0.48px] text-[var(--color-muted)]"
-                >
-                  Software Title &amp; Module
-                </label>
-                <input
-                  id="trn-module"
-                  type="text"
-                  placeholder="e.g. Autodesk Revit, Civil 3D"
-                  {...register('softwareModule')}
-                  className="h-[48px] w-full rounded-[8px] bg-[var(--color-surface-alt)] px-4 font-[var(--font-body)] text-[14px] text-[var(--color-ink-dark)] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/20"
-                />
-                {errors.softwareModule && (
-                  <p className="text-[12px] text-red-600">{errors.softwareModule.message}</p>
-                )}
-              </div>
+              <FormInput
+                id="trn-module"
+                type="text"
+                variant="tinted"
+                fieldSize="md"
+                containerClassName="lg:col-span-4"
+                label="Software Title & Module"
+                placeholder="e.g. Autodesk Revit, Civil 3D"
+                error={errors.softwareModule?.message}
+                {...register('softwareModule')}
+              />
 
               <div className="flex flex-col gap-1 lg:col-span-4">
                 <label
                   htmlFor="trn-users"
-                  className="font-[var(--font-body)] text-[12px] font-semibold leading-[16px] tracking-[0.48px] text-[var(--color-muted)]"
+                  className="block font-[var(--font-body)] text-[12px] font-semibold text-[#1e293b] sm:text-[12.5px]"
                 >
                   Expected Users to Train
                 </label>
                 <div className="flex gap-2">
-                  <input
+                  <FormInput
                     id="trn-users"
                     type="text"
+                    variant="tinted"
+                    fieldSize="md"
+                    containerClassName="min-w-0 flex-1"
                     placeholder="e.g. 5"
+                    error={errors.expectedUsers?.message}
                     {...register('expectedUsers')}
-                    className="h-[48px] min-w-0 flex-1 rounded-[8px] bg-[var(--color-surface-alt)] px-4 font-[var(--font-body)] text-[14px] text-[var(--color-ink-dark)] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/20"
                   />
                   <Button
                     type="submit"
                     variant="primary"
                     disabled={isSubmitting}
-                    className="shrink-0 !px-6 !text-[14px]"
+                    className="shrink-0 !h-[46px] !px-6 !text-[14px]"
                   >
                     Send Request
                   </Button>
                 </div>
-                {errors.expectedUsers && (
-                  <p className="text-[12px] text-red-600">{errors.expectedUsers.message}</p>
-                )}
               </div>
               {submitError && (
                 <p

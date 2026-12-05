@@ -7,6 +7,7 @@ import { FadeInView } from '../../components/common/MotionPrimitives';
 export function ContactHeroSection() {
   return (
     <section
+      id="contact-hero"
       aria-labelledby="contact-hero-heading"
       className="relative overflow-hidden bg-[#112587] py-16 text-white md:py-20"
     >
@@ -50,8 +51,8 @@ export function ContactHeroSection() {
             </h1>
 
             <p className="mt-4 max-w-[672px] text-base leading-[27px] text-[#e3e7fc] sm:text-[17px]">
-              Tell us what you need. Send a list, BOQ or tender document through the form below,
-              or call, WhatsApp or visit our office.
+              Tell us what you need. Send a list, BOQ or tender document through the form below, or
+              call, WhatsApp or visit our office.
             </p>
           </div>
         </FadeInView>

@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import sliderNextIcon from '../../assets/icons/procurement/slider-next.svg';
 import sliderPrevIcon from '../../assets/icons/procurement/slider-prev.svg';
+import { ClientPartnerCard } from '../../components/common/ClientPartnerCard';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { PROCUREMENT_CLIENTS } from '../../constants/procurementData';
 
@@ -71,17 +72,14 @@ export function TrustedClientsSliderSection() {
           className="flex gap-4 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {PROCUREMENT_CLIENTS.map((client) => (
-            <div
+            <ClientPartnerCard
               key={client.id}
-              className="flex h-[96px] w-[208px] shrink-0 flex-col items-center justify-center rounded-[8px] bg-[var(--color-surface)] p-2 text-center shadow-[var(--shadow-xs)]"
-            >
-              <span className="font-[var(--font-heading)] text-[18px] font-bold leading-[26px] tracking-[0.9px] text-[var(--color-primary)]">
-                {client.name}
-              </span>
-              <span className="pt-1 font-[var(--font-body)] text-[12px] font-semibold leading-[16px] tracking-[0.48px] text-[var(--color-muted)]">
-                {client.subtitle}
-              </span>
-            </div>
+              name={client.name}
+              subtitle={client.subtitle}
+              size="sm"
+              disableAnimation
+              className="w-[208px] shrink-0"
+            />
           ))}
         </div>
       </div>

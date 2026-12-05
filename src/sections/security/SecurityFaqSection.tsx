@@ -18,7 +18,7 @@ export function SecurityFaqSection() {
       }
       title="Frequently asked questions"
       titleClassName="mt-1 font-[var(--font-heading)] text-[28px] sm:text-[34px] font-bold tracking-[-0.5px] text-slate-900"
-      sectionClassName="bg-white py-16 sm:py-20"
+      sectionClassName="bg-white py-10 sm:py-12"
       containerClassName="mx-auto flex max-w-[900px] flex-col gap-10 px-4 sm:px-6 lg:px-8"
       items={SECURITY_FAQS}
       chevronIcon={chevronIcon}
