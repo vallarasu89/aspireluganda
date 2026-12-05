@@ -15,6 +15,18 @@ import teamExecBadgeIcon from '../assets/icons/about/team-exec-badge.svg';
 import teamSalesBadgeIcon from '../assets/icons/about/team-sales-badge.svg';
 import teamTechBadgeIcon from '../assets/icons/about/team-tech-badge.svg';
 
+import balitemaPaulImg from '../assets/images/team/balitema-paul.jpg';
+import katereggaDavidImg from '../assets/images/team/kateregga-david.jpg';
+import kimaniDavidImg from '../assets/images/team/kimani-david.jpg';
+import kisituGhulamuImg from '../assets/images/team/kisitu-ghulamu.jpg';
+import nabumbaMaxensiaImg from '../assets/images/team/nabumba-maxensia.jpg';
+import ndawulaJosephImg from '../assets/images/team/ndawula-joseph.jpg';
+import ndawulaSheilaImg from '../assets/images/team/ndawula-sheila.jpg';
+import tomMwanjeImg from '../assets/images/team/tom-mwanje.jpg';
+import wassajjaBrianImg from '../assets/images/team/wassajja-brian.jpg';
+import teamCyrilImg from '../assets/images/software-licensing/team-cyril.png';
+import teamOscarImg from '../assets/images/software-licensing/team-oscar.png';
+
 import careersSupportIcon from '../assets/icons/about/careers-support.svg';
 import careersSalesIcon from '../assets/icons/about/careers-sales.svg';
 import careersProcurementIcon from '../assets/icons/about/careers-procurement.svg';
@@ -214,12 +226,14 @@ export const TEAM_DEPARTMENTS: TeamDepartmentItem[] = [
         name: 'Ndawula Joseph',
         role: 'Managing Director',
         bio: 'Steers strategic partnerships and institutional government relations.',
+        photo: ndawulaJosephImg,
       },
       {
         id: 'ndawula-sheila',
         name: 'Ndawula Sheila',
         role: 'General Manager',
         bio: 'Oversees daily operational compliance, HR, and corporate governance.',
+        photo: ndawulaSheilaImg,
       },
     ],
   },
@@ -235,24 +249,28 @@ export const TEAM_DEPARTMENTS: TeamDepartmentItem[] = [
         name: 'Kimani David',
         role: 'Sales & Marketing',
         bio: 'Enterprise account strategy and key institutional client relations.',
+        photo: kimaniDavidImg,
       },
       {
         id: 'kisitu-ghulamu',
         name: 'Kisitu Ghulamu',
         role: 'Business Developer',
         bio: 'Infrastructure sector expansion and NGO tender procurement.',
+        photo: kisituGhulamuImg,
       },
       {
         id: 'nabumba-maxensia',
         name: 'Nabumba Maxensia',
         role: 'Sales Officer',
         bio: 'Corporate supplies fulfillment and quote specifications.',
+        photo: nabumbaMaxensiaImg,
       },
       {
         id: 'cyril-ateesa',
         name: 'Cyril Ateesa',
         role: 'Customer Success Officer',
         bio: 'Post-delivery SLA compliance and client satisfaction audit.',
+        photo: teamCyrilImg,
       },
     ],
   },
@@ -268,30 +286,35 @@ export const TEAM_DEPARTMENTS: TeamDepartmentItem[] = [
         name: 'Balitema Paul',
         role: 'Purchase Executive',
         bio: 'Supplier vetting and global freight rate management.',
+        photo: balitemaPaulImg,
       },
       {
         id: 'oscar-bwire',
         name: 'Oscar Bwire',
         role: 'Technical Manager',
         bio: 'Hardware diagnostic, warranty testing, and assembly.',
+        photo: teamOscarImg,
       },
       {
         id: 'wassajja-brian',
         name: 'Wassajja Brian',
         role: 'Field Officer',
         bio: 'On-site logistics dispatch, commissioning and validation.',
+        photo: wassajjaBrianImg,
       },
       {
         id: 'tom-mwanje',
         name: 'Eng. Tom Mwanje',
         role: 'Autodesk Certified Trainer',
         bio: 'Specialized Civil 3D & Revit instructional workshops.',
+        photo: tomMwanjeImg,
       },
       {
         id: 'kateregga-david',
         name: 'Eng. Kateregga David',
         role: 'Autodesk Trainer',
         bio: 'BIM architecture implementations and licensing setup.',
+        photo: katereggaDavidImg,
       },
     ],
   },

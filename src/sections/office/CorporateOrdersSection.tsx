@@ -78,38 +78,38 @@ export function CorporateOrdersSection() {
     <section
       id="corporate-orders"
       aria-labelledby="corporate-orders-heading"
-      className="scroll-mt-36 bg-[var(--color-surface-tint-soft)] py-16 lg:py-24"
+      className="scroll-mt-24 border-b border-[#1e293b] bg-gradient-to-br from-[#0f172a] via-[#111c3d] to-[#0b1644] py-20 text-white lg:py-28"
     >
-      <div className="mx-auto grid max-w-[var(--container-width)] grid-cols-1 items-start gap-8 px-4 sm:px-8 lg:grid-cols-12">
+      <div className="mx-auto grid max-w-[var(--container-width)] grid-cols-1 items-start gap-12 px-4 sm:px-8 lg:grid-cols-12">
         {/* Left Explanatory Column */}
-        <FadeInView className="flex flex-col items-start gap-4 lg:col-span-5">
-          <div className="inline-flex items-center gap-2 rounded-[12px] bg-[var(--color-surface-tint)] px-3 py-1">
+        <FadeInView x={-24} y={20} duration={0.68} className="flex flex-col items-start gap-5 lg:col-span-5">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#e8c265]/35 bg-[#e8c265]/15 px-3.5 py-1">
             <img
               src={corpBadgeIcon}
               alt=""
               width={13.33}
               height={12}
               aria-hidden="true"
-              className="shrink-0"
+              className="shrink-0 brightness-0 invert"
             />
-            <span className="font-[var(--font-body)] text-[12px] font-semibold leading-[16px] tracking-[0.48px] text-[var(--color-primary)]">
+            <span className="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1px] text-[#e8c265]">
               Multi-Department Consolidations
             </span>
           </div>
 
           <h2
             id="corporate-orders-heading"
-            className="font-[var(--font-heading)] text-[28px] font-bold leading-[36px] tracking-[-0.36px] text-[var(--color-primary)] sm:text-[34px] sm:leading-[42px] lg:text-[36px] lg:leading-[44px]"
+            className="font-[var(--font-heading)] text-[30px] font-bold leading-[1.15] tracking-[-0.025em] text-white sm:text-[36px] lg:text-[40px]"
           >
             Bulk and corporate orders
           </h2>
 
-          <p className="font-[var(--font-body)] text-[16px] leading-[26px] text-[var(--color-body)] sm:text-[17px] sm:leading-[27.63px]">
+          <p className="font-[var(--font-body)] text-[16px] leading-[26px] text-[#cbd5e1]">
             Furnishing a new office or supplying several branches? Send one list and we will combine
             furniture, stationery, IT and power backup into a single quotation.
           </p>
 
-          <div className="w-full overflow-hidden rounded-[8px] bg-[var(--color-surface-tint)] shadow-[var(--shadow-md)]">
+          <div className="w-full overflow-hidden rounded-[16px] border border-white/15 bg-[#0b1644]">
             <img
               src={corporateOrdersImg}
               alt="Institutional bulk supply delivery warehouse"
@@ -117,7 +117,7 @@ export function CorporateOrdersSection() {
             />
           </div>
 
-          <ul className="flex flex-col gap-3 pt-2">
+          <ul className="flex flex-col gap-3.5 pt-2">
             {CORPORATE_ORDER_BENEFITS.map((benefit) => (
               <li key={benefit.id} className="flex items-start gap-3">
                 <img
@@ -126,13 +126,13 @@ export function CorporateOrdersSection() {
                   width={18.33}
                   height={18.33}
                   aria-hidden="true"
-                  className="mt-0.5 shrink-0"
+                  className="mt-0.5 shrink-0 brightness-0 invert"
                 />
                 <div className="flex flex-col">
-                  <span className="font-[var(--font-body)] text-[14px] font-medium leading-[20px] tracking-[0.28px] text-[var(--color-ink-dark)]">
+                  <span className="font-[var(--font-heading)] text-[14.5px] font-bold text-white">
                     {benefit.title}
                   </span>
-                  <span className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-muted)]">
+                  <span className="font-[var(--font-body)] text-[13.5px] leading-[21px] text-[#94a3b8]">
                     {benefit.description}
                   </span>
                 </div>
@@ -143,7 +143,7 @@ export function CorporateOrdersSection() {
 
         {/* Right Quick RFQ Form Card */}
         <FadeInView delay={0.1} className="lg:col-span-7">
-          <div className="rounded-[8px] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-lg)] sm:p-8">
+          <div className="rounded-[20px] bg-[var(--color-surface)] p-6 text-[#0f172a] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.45)] sm:p-8">
             <div className="mb-5 flex items-start justify-between gap-4">
               <div className="flex flex-col gap-0.5">
                 <h3 className="font-[var(--font-heading)] text-[22px] font-bold leading-[30px] text-[var(--color-primary)]">
@@ -274,13 +274,14 @@ export function CorporateOrdersSection() {
                   Turnaround: Under 4 business hours
                 </span>
 
-                <Button type="submit" variant="primary" disabled={isSubmitting}>
+                <Button type="submit" variant="primary" shape="pill" disabled={isSubmitting}>
                   <img
                     src={corpSendIcon}
                     alt=""
                     width={15.83}
                     height={13.33}
                     aria-hidden="true"
+                    className="brightness-0 invert"
                   />
                   <span>Send your list</span>
                 </Button>

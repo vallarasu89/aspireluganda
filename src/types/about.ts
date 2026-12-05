@@ -58,6 +58,7 @@ export interface TeamMemberItem {
   name: string;
   role: string;
   bio: string;
+  photo: string;
 }
 
 export interface TeamDepartmentItem {

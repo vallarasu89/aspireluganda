@@ -1,7 +1,7 @@
 import statBadgeIcon from '../../assets/icons/office/stat-badge.svg';
 import statBtnIcon from '../../assets/icons/office/stat-btn-icon.svg';
 import stationeryImg from '../../assets/images/office/stationery.png';
-import { FadeInView } from '../../components/common/MotionPrimitives';
+import { FadeInView, MotionCard } from '../../components/common/MotionPrimitives';
 import { Button } from '../../components/ui/Button';
 import { STATIONERY_HIGHLIGHTS } from '../../constants/officeEventData';
 
@@ -10,90 +10,97 @@ export function OfficeStationerySection() {
     <section
       id="stationery"
       aria-labelledby="stationery-heading"
-      className="scroll-mt-36 bg-[var(--color-surface)] py-16 lg:py-24"
+      className="scroll-mt-24 border-b border-[#e2e8f0] bg-white/90 py-20 lg:py-28"
     >
-      <div className="mx-auto grid max-w-[var(--container-width)] grid-cols-1 items-center gap-8 px-4 sm:px-8 lg:grid-cols-12">
+      <div className="mx-auto grid max-w-[var(--container-width)] grid-cols-1 items-center gap-12 px-4 sm:px-8 lg:grid-cols-12">
         {/* Text Column */}
-        <FadeInView className="flex flex-col items-start gap-4 lg:col-span-6">
-          <div className="inline-flex items-center gap-2 rounded-[12px] bg-[var(--color-surface-tint)] px-3 py-1">
-            <img
-              src={statBadgeIcon}
-              alt=""
-              width={13.03}
-              height={13.33}
-              aria-hidden="true"
-              className="shrink-0"
-            />
-            <span className="font-[var(--font-body)] text-[12px] font-semibold leading-[16px] tracking-[0.48px] text-[var(--color-primary)]">
-              Procurement Tier 01
-            </span>
-          </div>
+        <div className="flex flex-col items-start gap-6 lg:col-span-6">
+          <FadeInView y={28} duration={0.68} className="flex flex-col items-start gap-3">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#112587]/10 px-3.5 py-1">
+              <img
+                src={statBadgeIcon}
+                alt=""
+                width={13}
+                height={13}
+                aria-hidden="true"
+                className="shrink-0"
+              />
+              <span className="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1px] text-[#112587]">
+                Procurement Tier 01
+              </span>
+            </div>
 
-          <h2
-            id="stationery-heading"
-            className="font-[var(--font-heading)] text-[28px] font-bold leading-[36px] tracking-[-0.36px] text-[var(--color-primary)] sm:text-[34px] sm:leading-[42px] lg:text-[36px] lg:leading-[44px]"
-          >
-            Office stationery
-          </h2>
+            <h2
+              id="stationery-heading"
+              className="font-[var(--font-heading)] text-[30px] font-bold leading-[1.15] tracking-[-0.025em] text-[#0f172a] sm:text-[36px] lg:text-[40px]"
+            >
+              Office stationery
+            </h2>
 
-          <p className="font-[var(--font-body)] text-[16px] leading-[26px] text-[var(--color-body)] sm:text-[17px] sm:leading-[27.63px]">
-            Keep every desk stocked. We supply office stationery and consumables, from paper, files
-            and pens to toner and printing supplies, for single orders or regular replenishment.
-          </p>
+            <p className="font-[var(--font-body)] text-[16px] leading-[26px] text-[#475569]">
+              Keep every desk stocked. We supply office stationery and consumables, from paper,
+              files and pens to toner and printing supplies, for single orders or regular
+              replenishment.
+            </p>
+          </FadeInView>
 
-          <div className="grid w-full grid-cols-1 gap-2 pt-2 sm:grid-cols-2">
-            {STATIONERY_HIGHLIGHTS.map((item) => (
-              <div
+          <div className="grid w-full grid-cols-1 gap-3.5 sm:grid-cols-2">
+            {STATIONERY_HIGHLIGHTS.map((item, idx) => (
+              <MotionCard
                 key={item.id}
-                className="flex items-center gap-3 rounded-[8px] bg-[var(--color-surface-tint-soft)] p-3 shadow-[var(--shadow-xs)]"
+                delay={idx * 0.07}
+                hoverY={-4}
+                className="group flex items-center gap-3.5 rounded-[14px] border border-[#e2e8f0] bg-[#f8fafc] p-4 transition-all duration-300 hover:border-[#112587] hover:bg-white hover:shadow-[0_14px_28px_-14px_rgba(17,37,135,0.16)]"
               >
-                <img
-                  src={item.icon}
-                  alt=""
-                  width={item.iconWidth}
-                  height={item.iconHeight}
-                  aria-hidden="true"
-                  className="shrink-0"
-                />
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-white shadow-2xs ring-1 ring-[#e2e8f0] transition-colors duration-300 group-hover:bg-[#112587] group-hover:ring-[#112587]">
+                  <img
+                    src={item.icon}
+                    alt=""
+                    width={item.iconWidth}
+                    height={item.iconHeight}
+                    aria-hidden="true"
+                    className="shrink-0 transition-all duration-300 group-hover:brightness-0 group-hover:invert"
+                  />
+                </div>
                 <div className="flex flex-col">
-                  <span className="font-[var(--font-body)] text-[14px] font-bold leading-[20px] tracking-[0.28px] text-[var(--color-ink-dark)]">
+                  <span className="font-[var(--font-heading)] text-[14.5px] font-bold text-[#0f172a]">
                     {item.title}
                   </span>
-                  <span className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-muted)]">
+                  <span className="font-[var(--font-body)] text-[13px] leading-[19px] text-[#64748b]">
                     {item.subtitle}
                   </span>
                 </div>
-              </div>
+              </MotionCard>
             ))}
           </div>
 
-          <div className="pt-2">
-            <Button href="#corporate-orders" variant="primary" className="!px-6 shadow-[var(--shadow-xs)]">
+          <FadeInView y={18} delay={0.18}>
+            <Button href="#corporate-orders" variant="primary" shape="pill">
               <img
                 src={statBtnIcon}
                 alt=""
                 width={15}
                 height={15}
                 aria-hidden="true"
-                className="shrink-0"
+                className="shrink-0 brightness-0 invert"
               />
               <span>Request stationery quote</span>
             </Button>
-          </div>
-        </FadeInView>
+          </FadeInView>
+        </div>
 
         {/* 16:9 Image Column */}
-        <FadeInView delay={0.1} className="lg:col-span-6">
-          <div className="relative overflow-hidden rounded-[8px] bg-[var(--color-surface-tint)] shadow-[var(--shadow-xl)]">
+        <FadeInView x={24} y={20} duration={0.7} className="lg:col-span-6">
+          <div className="group relative overflow-hidden rounded-[20px] bg-[#0f172a] shadow-[0_24px_48px_-18px_rgba(15,23,42,0.22)]">
             <img
               src={stationeryImg}
               alt="Office stationery and consumables stocked for corporate supply"
-              className="aspect-[16/9] w-full object-cover"
+              className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
             />
-            <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-[4px] bg-[var(--color-surface)]/95 px-4 py-2 shadow-[var(--shadow-md)] backdrop-blur-md">
-              <span className="size-2.5 rounded-full bg-[var(--color-status-green)]" aria-hidden="true" />
-              <span className="font-[var(--font-body)] text-[12px] font-semibold leading-[16px] tracking-[0.48px] text-[var(--color-ink-dark)]">
-                Bulk Consumables In Stock • Jinja Rd Depot
+            <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full border border-white/15 bg-[#0f172a]/85 px-4 py-2 backdrop-blur-md">
+              <span className="size-2.5 rounded-full bg-emerald-400" aria-hidden="true" />
+              <span className="font-[var(--font-heading)] text-[12px] font-semibold text-white">
+                Bulk Consumables In Stock · Jinja Rd Depot
               </span>
             </div>
           </div>

@@ -1,6 +1,7 @@
 import cardChevronIcon from '../../assets/icons/industrial/card-chevron.svg';
 import cleanCheckIcon from '../../assets/icons/industrial/clean-check.svg';
 import { FadeInView } from '../../components/common/MotionPrimitives';
+import { Button } from '../../components/ui/Button';
 import { CLEANING_CARDS } from '../../constants/industrialData';
 
 export function CleaningSuppliesSection() {
@@ -8,44 +9,57 @@ export function CleaningSuppliesSection() {
     <section
       id="cleaning"
       aria-labelledby="cleaning-heading"
-      className="scroll-mt-36 bg-[var(--color-surface-alt)] py-16 lg:py-24"
+      className="scroll-mt-24 border-b border-[#e2e8f0] bg-white"
     >
-      <div className="mx-auto flex max-w-[var(--container-width)] flex-col gap-8 px-4 sm:px-8">
-        <FadeInView className="flex max-w-[768px] flex-col gap-1">
-          <p className="font-[var(--font-body)] text-[12px] font-bold uppercase leading-[16px] tracking-[1.2px] text-[var(--color-primary)]">
+      {/* Centered Header */}
+      <div className="mx-auto max-w-[var(--container-width)] px-4 py-16 text-center sm:px-8 lg:py-20">
+        <FadeInView y={24} duration={0.65} className="mx-auto max-w-[700px]">
+          <p className="font-[var(--font-body)] text-[12px] font-bold uppercase tracking-[1.6px] text-[#112587]">
             CATEGORY 04
           </p>
           <h2
             id="cleaning-heading"
-            className="font-[var(--font-heading)] text-[28px] font-semibold leading-[36px] tracking-[-0.36px] text-[var(--color-primary)] sm:text-[34px] sm:leading-[42px] lg:text-[36px] lg:leading-[44px]"
+            className="mt-2 font-[var(--font-heading)] text-[30px] font-bold leading-[1.15] tracking-[-0.025em] text-[#0f172a] sm:text-[36px] lg:text-[40px]"
           >
             Cleaning Equipment &amp; Industrial Chemicals
           </h2>
-          <p className="font-[var(--font-body)] text-[16px] leading-[26px] text-[var(--color-muted)]">
+          <p className="mt-3 font-[var(--font-body)] text-[16px] leading-[26px] text-[#475569]">
             High-performance facility sanitization machines, workshop degreasers, and environmental
             detergents meeting institutional safety standards with certified Safety Data Sheets
             (SDS).
           </p>
         </FadeInView>
+      </div>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {CLEANING_CARDS.map((card, idx) => (
-            <FadeInView
+      {/* Redington 50/50 Full-Bleed Split Photo Panels */}
+      <div className="grid grid-cols-1 lg:grid-cols-2">
+        {CLEANING_CARDS.map((card, idx) => {
+          const isSecond = idx === 1;
+          return (
+            <div
               key={card.id}
-              delay={idx * 0.06}
-              className="flex flex-col justify-between gap-6 rounded-[8px] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-xs)]"
+              className="group relative flex min-h-[460px] flex-col justify-between overflow-hidden bg-[#0f172a] p-8 text-white sm:p-12 lg:min-h-[520px] lg:p-14"
             >
-              <div className="flex flex-col gap-3">
-                <div className="overflow-hidden rounded-[4px] bg-[var(--color-surface-alt)]">
-                  <img
-                    src={card.image}
-                    alt={card.imageAlt}
-                    className="aspect-[548/308] w-full object-cover"
-                  />
-                </div>
+              <img
+                src={card.image}
+                alt={card.imageAlt}
+                width={720}
+                height={520}
+                loading="lazy"
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+              <div
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-0 ${
+                  isSecond
+                    ? 'bg-gradient-to-br from-[#0f172a]/90 via-[#0f172a]/78 to-[#0b1644]/85'
+                    : 'bg-gradient-to-br from-[#112587]/90 via-[#0f172a]/78 to-[#0f172a]/85'
+                }`}
+              />
 
-                <div className="flex items-center justify-between gap-2 pt-2">
-                  <span className="rounded-[2px] bg-[var(--color-surface-alt)] px-2 py-0.5 font-[var(--font-body)] text-[12px] font-semibold leading-[16px] tracking-[0.48px] text-[var(--color-body)]">
+              <div className="relative z-10 flex max-w-[520px] flex-col items-start gap-4">
+                <div className="flex items-center gap-3">
+                  <span className="rounded-full border border-white/25 bg-white/10 px-3.5 py-1 font-[var(--font-body)] text-[12px] font-semibold text-[#e8c265] backdrop-blur-sm">
                     {card.badge}
                   </span>
                   <img
@@ -54,30 +68,30 @@ export function CleaningSuppliesSection() {
                     width={card.iconWidth}
                     height={card.iconHeight}
                     aria-hidden="true"
-                    className="shrink-0"
+                    className="shrink-0 brightness-0 invert"
                   />
                 </div>
 
-                <h3 className="font-[var(--font-heading)] text-[22px] font-semibold leading-[30px] text-[var(--color-ink-dark)]">
+                <h3 className="font-[var(--font-heading)] text-[26px] font-bold leading-[1.2] text-white sm:text-[30px]">
                   {card.title}
                 </h3>
 
-                <p className="font-[var(--font-body)] text-[16px] leading-[26px] text-[var(--color-muted)]">
+                <p className="font-[var(--font-body)] text-[15px] leading-[24px] text-[#e2e8f0]">
                   {card.description}
                 </p>
 
-                <ul className="grid grid-cols-1 gap-2 pt-2 sm:grid-cols-2">
+                <ul className="mt-1 grid w-full grid-cols-1 gap-2 sm:grid-cols-2">
                   {card.bullets.map((bullet) => (
                     <li key={bullet} className="flex items-center gap-2">
                       <img
                         src={cleanCheckIcon}
                         alt=""
-                        width={12.23}
-                        height={9.02}
+                        width={12}
+                        height={9}
                         aria-hidden="true"
-                        className="shrink-0"
+                        className="shrink-0 brightness-0 invert"
                       />
-                      <span className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-ink-dark)]">
+                      <span className="font-[var(--font-body)] text-[13.5px] leading-[21px] text-white/90">
                         {bullet}
                       </span>
                     </li>
@@ -85,27 +99,25 @@ export function CleaningSuppliesSection() {
                 </ul>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-surface-alt)] pt-4">
-                <span className="font-[var(--font-body)] text-[14px] font-semibold leading-[22px] text-[var(--color-muted)]">
+              <div className="relative z-10 mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-5">
+                <span className="font-[var(--font-body)] text-[13px] text-[#cbd5e1]">
                   {card.footerNote}
                 </span>
-                <a
-                  href="#get-a-quote"
-                  className="inline-flex items-center gap-1.5 font-[var(--font-body)] text-[14px] font-medium leading-[20px] tracking-[0.28px] text-[var(--color-primary)] transition-opacity hover:opacity-80"
-                >
+                <Button href="#get-a-quote" variant="glass" size="md" shape="pill">
                   <span>{card.linkLabel}</span>
                   <img
                     src={cardChevronIcon}
                     alt=""
-                    width={4.93}
+                    width={5}
                     height={8}
                     aria-hidden="true"
+                    className="brightness-0 invert"
                   />
-                </a>
+                </Button>
               </div>
-            </FadeInView>
-          ))}
-        </div>
+            </div>
+          );
+        })}
       </div>
     </section>
   );

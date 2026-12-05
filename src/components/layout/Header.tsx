@@ -54,8 +54,14 @@ export function Header({ overlayHero = false }: HeaderProps = {}) {
   const [isScrolled, setIsScrolled] = useState(false);
 
   const isHome = pathname === '/';
-  const hasOverlayHero = isHome || overlayHero;
-  const isTransparent = hasOverlayHero && !isScrolled && !searchOpen && !mobileMenuOpen;
+  const hasTransparentHero =
+    isHome ||
+    overlayHero ||
+    pathname === '/about' ||
+    pathname === '/construction-infrastructure' ||
+    pathname === '/industrial-supplies' ||
+    pathname === '/office-home-event';
+  const isTransparent = hasTransparentHero && !isScrolled && !searchOpen && !mobileMenuOpen;
 
   const activeMegaConfig = MEGA_MENUS.find((m) => m.key === openMegaMenu) ?? null;
 
@@ -133,7 +139,7 @@ export function Header({ overlayHero = false }: HeaderProps = {}) {
         }
       }}
       className={`${
-        hasOverlayHero ? 'fixed left-0 right-0 top-0' : 'sticky top-0'
+        hasTransparentHero ? 'fixed left-0 right-0 top-0' : 'sticky top-0'
       } z-50 w-full transition-all duration-200 ${
         isTransparent ? 'bg-transparent' : 'shadow-[var(--shadow-header)]'
       }`}

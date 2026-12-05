@@ -1,0 +1,5 @@
+Options -Indexes
+
+<FilesMatch "\.(json|local|env|md|log)$">
+    Require all denied
+</FilesMatch>

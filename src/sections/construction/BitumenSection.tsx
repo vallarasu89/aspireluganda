@@ -1,5 +1,6 @@
-import bitumenDrumsImg from '../../assets/images/construction/bitumen-drums.png';
-import { FadeInView } from '../../components/common/MotionPrimitives';
+import bitumenDrumsImg from '../../assets/images/construction/bitumen-drums.jpg';
+import { FadeInView, MotionCard } from '../../components/common/MotionPrimitives';
+import { Button } from '../../components/ui/Button';
 import { BITUMEN_GRADES } from '../../constants/constructionData';
 
 export function BitumenSection() {
@@ -7,119 +8,120 @@ export function BitumenSection() {
     <section
       id="bitumen"
       aria-labelledby="bitumen-heading"
-      className="scroll-mt-36 bg-[var(--color-surface-alt)] py-16 lg:py-24"
+      className="scroll-mt-24 border-b border-[#d5dee7] bg-[#E6ECF1] py-20 lg:py-28"
     >
-      <div className="mx-auto flex max-w-[var(--container-width)] flex-col gap-8 px-4 sm:px-8">
-        <FadeInView className="flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-end">
-          <div className="flex max-w-[672px] flex-col gap-1">
-            <p className="font-[var(--font-body)] text-[16px] font-semibold uppercase leading-[24px] tracking-[0.8px] text-[var(--color-primary)]">
-              PAVEMENT &amp; ASPHALT MATERIALS
-            </p>
-            <h2
-              id="bitumen-heading"
-              className="font-[var(--font-heading)] text-[28px] font-bold leading-[36px] tracking-[-0.36px] text-[var(--color-ink-dark)] sm:text-[34px] sm:leading-[42px] lg:text-[36px] lg:leading-[44px]"
-            >
-              Bitumen for Road Works
-            </h2>
-            <p className="font-[var(--font-body)] text-[16px] leading-[26px] text-[var(--color-muted)]">
-              Certified refinery grades guaranteed for penetration index, softening point, and
-              ductility under tropical heat and heavy axial traffic loads.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-[12px] bg-[var(--color-on-dark)] px-3 py-1 font-[var(--font-body)] text-[14px] font-semibold leading-[22px] text-[var(--color-primary)] sm:text-[16px] sm:leading-[24px]">
-              Bulk Bowsers
-            </span>
-            <span className="rounded-[12px] bg-[var(--color-on-dark)] px-3 py-1 font-[var(--font-body)] text-[14px] font-semibold leading-[22px] text-[var(--color-primary)] sm:text-[16px] sm:leading-[24px]">
-              200L Steel Drums
-            </span>
-          </div>
+      <div className="mx-auto flex max-w-[var(--container-width)] flex-col gap-14 px-4 sm:px-8">
+        {/* Centered Redington-Style Header */}
+        <FadeInView y={24} duration={0.65} className="mx-auto max-w-[680px] text-center">
+          <p className="font-[var(--font-body)] text-[12px] font-bold uppercase tracking-[1.6px] text-[#112587]">
+            PAVEMENT &amp; ASPHALT MATERIALS
+          </p>
+          <h2
+            id="bitumen-heading"
+            className="mt-2 font-[var(--font-heading)] text-[30px] font-bold leading-[1.15] tracking-[-0.025em] text-[#0f172a] sm:text-[36px] lg:text-[40px]"
+          >
+            Bitumen for Road Works
+          </h2>
+          <p className="mt-3 font-[var(--font-body)] text-[16px] leading-[26px] text-[#475569]">
+            Certified refinery grades guaranteed for penetration index, softening point, and
+            ductility under tropical heat and heavy axial traffic loads.
+          </p>
         </FadeInView>
 
-        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
-          {/* Left Bitumen Grades List */}
-          <FadeInView className="flex flex-col gap-4 rounded-[16px] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-xs)] lg:col-span-7">
-            {BITUMEN_GRADES.map((grade) => (
-              <div key={grade.id} className="flex items-start gap-4">
-                <div className="flex size-[48px] shrink-0 items-center justify-center rounded-[8px] bg-[var(--color-surface-tint)]">
-                  {grade.codeText ? (
-                    <span className="font-[var(--font-heading)] text-[14px] font-bold leading-[20px] text-[var(--color-primary)]">
-                      {grade.codeText}
-                    </span>
-                  ) : grade.icon ? (
-                    <img
-                      src={grade.icon}
-                      alt=""
-                      width={grade.iconWidth}
-                      height={grade.iconHeight}
-                      aria-hidden="true"
-                      className="shrink-0"
-                    />
-                  ) : null}
-                </div>
+        {/* Redington "Our Journey" Connected Horizontal Grade Track */}
+        <div className="relative">
+          {/* Connecting Horizontal Line (Desktop) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-10 right-10 top-10 hidden h-[3px] rounded-full bg-gradient-to-r from-[#112587] via-[#e8c265] to-[#112587] lg:block"
+          />
 
-                <div className="flex flex-col gap-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="font-[var(--font-heading)] text-[18px] font-bold leading-[26px] text-[var(--color-ink-dark)]">
-                      {grade.title}
-                    </h3>
-                    <span
-                      className={`rounded-[2px] px-2 py-0.5 font-[var(--font-body)] text-[12px] font-semibold leading-[16px] tracking-[0.48px] ${grade.badgeClasses}`}
-                    >
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+            {BITUMEN_GRADES.map((grade, idx) => {
+              const isGold = idx % 2 === 1;
+              return (
+                <MotionCard
+                  key={grade.id}
+                  delay={idx * 0.08}
+                  hoverY={-5}
+                  className="relative flex flex-col items-center text-center"
+                >
+                  {/* Circular Node */}
+                  <div
+                    className={`relative z-10 flex size-20 items-center justify-center rounded-full border-4 border-white shadow-[0_12px_28px_-10px_rgba(15,23,42,0.3)] ${isGold ? 'bg-[#e8c265] text-[#0f172a]' : 'bg-[#112587] text-white'
+                      }`}
+                  >
+                    {grade.codeText ? (
+                      <span className="font-[var(--font-heading)] text-[16px] font-bold">
+                        {grade.codeText}
+                      </span>
+                    ) : grade.icon ? (
+                      <img
+                        src={grade.icon}
+                        alt=""
+                        width={22}
+                        height={22}
+                        aria-hidden="true"
+                        className={`shrink-0 ${isGold ? 'brightness-0' : 'brightness-0 invert'}`}
+                      />
+                    ) : null}
+                  </div>
+
+                  {/* Clean Text Block */}
+                  <div className="mt-5 flex flex-col items-center">
+                    <span className="rounded-full border border-[#e2e8f0] bg-white px-3 py-0.5 font-[var(--font-body)] text-[11px] font-semibold text-[#112587]">
                       {grade.badge}
                     </span>
+                    <h3 className="mt-2.5 font-[var(--font-heading)] text-[17.5px] font-bold text-[#0f172a]">
+                      {grade.title}
+                    </h3>
+                    <p className="mt-2 font-[var(--font-body)] text-[14px] leading-[22px] text-[#475569]">
+                      {grade.description}
+                    </p>
                   </div>
-                  <p className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-muted)]">
-                    {grade.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </FadeInView>
+                </MotionCard>
+              );
+            })}
+          </div>
+        </div>
 
-          {/* Right Packaging & Refinery Card */}
-          <FadeInView delay={0.08} className="flex flex-col gap-4 lg:col-span-5">
-            <div className="h-[240px] overflow-hidden rounded-[16px] shadow-[var(--shadow-cta)]">
-              <img
-                src={bitumenDrumsImg}
-                alt="200L steel bitumen drums staged for highway construction delivery"
-                width={488}
-                height={240}
-                loading="lazy"
-                className="h-full w-full object-cover"
-              />
+        {/* Bottom Refinery Batch Certificates + Drums Strip */}
+        <div className="grid grid-cols-1 items-center gap-6 overflow-hidden rounded-[20px] bg-[#0f172a] text-white shadow-[0_24px_50px_-20px_rgba(15,23,42,0.4)] lg:grid-cols-12">
+          <div className="flex flex-col items-start gap-4 p-8 sm:p-10 lg:col-span-7">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-full bg-white/10 px-3.5 py-1 font-[var(--font-body)] text-[12px] font-semibold text-[#e8c265]">
+                Bulk Bowsers
+              </span>
+              <span className="rounded-full bg-white/10 px-3.5 py-1 font-[var(--font-body)] text-[12px] font-semibold text-[#e8c265]">
+                200L Steel Drums (180 – 200 kg net)
+              </span>
             </div>
 
-            <div className="flex flex-col gap-4 rounded-[16px] bg-[var(--color-primary)] p-6 text-[var(--color-white)]">
-              <h3 className="font-[var(--font-heading)] text-[18px] font-bold leading-[26px] text-[var(--color-accent-light)]">
-                Refinery Batch Test Certificates
-              </h3>
-              <p className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-on-dark)]">
-                Every shipment includes certified batch lab tests detailing penetration, softening
-                point (Ring &amp; Ball), solubility in trichloroethylene, and flash point testing
-                matching BS EN 12591 standards.
-              </p>
+            <h3 className="font-[var(--font-heading)] text-[22px] font-bold text-white sm:text-[24px]">
+              Refinery Batch Test Certificates
+            </h3>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <div>
-                  <p className="font-[var(--font-body)] text-[14px] font-semibold leading-[22px] text-[var(--color-white)]">
-                    Standard Drum Weight
-                  </p>
-                  <p className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-on-dark)]">
-                    180 kg – 200 kg net
-                  </p>
-                </div>
+            <p className="font-[var(--font-body)] text-[15px] leading-[24px] text-[#cbd5e1]">
+              Every shipment includes certified batch lab tests detailing penetration, softening
+              point (Ring &amp; Ball), solubility in trichloroethylene, and flash point testing
+              matching BS EN 12591 standards.
+            </p>
 
-                <a
-                  href="#project-supply"
-                  className="inline-flex h-[40px] items-center justify-center rounded-[4px] bg-[var(--color-accent)] px-4 font-[var(--font-body)] text-[14px] font-semibold leading-[20px] tracking-[0.28px] text-[var(--color-accent-text)] transition-colors hover:bg-[var(--color-accent-hover)]"
-                >
-                  Inquire Rates
-                </a>
-              </div>
-            </div>
-          </FadeInView>
+            <Button href="#project-supply" variant="accent" size="md" shape="pill">
+              Inquire Rates
+            </Button>
+          </div>
+
+          <div className="h-[260px] w-full overflow-hidden lg:col-span-5 lg:h-full">
+            <img
+              src={bitumenDrumsImg}
+              alt="200L steel bitumen drums staged for highway construction delivery"
+              width={488}
+              height={320}
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+          </div>
         </div>
       </div>
     </section>

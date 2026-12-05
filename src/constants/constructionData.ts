@@ -6,8 +6,8 @@ import signFixingsIcon from '../assets/icons/construction/sign-fixings.svg';
 import bitumenCutbackIcon from '../assets/icons/construction/bitumen-cutback.svg';
 import bitumenEmulsionIcon from '../assets/icons/construction/bitumen-emulsion.svg';
 
-import gabionBoxesImg from '../assets/images/construction/gabion-boxes.png';
-import gabionMattressesImg from '../assets/images/construction/gabion-mattresses.png';
+import gabionBoxesImg from '../assets/images/construction/gabion-boxes.jpg';
+import gabionMattressesImg from '../assets/images/construction/gabion-mattresses.jpg';
 
 import guardrailCrashIcon from '../assets/icons/construction/guardrail-crash.svg';
 import guardrailDelineatorIcon from '../assets/icons/construction/guardrail-delineator.svg';

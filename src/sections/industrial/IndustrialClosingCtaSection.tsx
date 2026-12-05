@@ -63,76 +63,76 @@ export function IndustrialClosingCtaSection() {
     <section
       id="get-a-quote"
       aria-labelledby="industrial-cta-heading"
-      className="scroll-mt-36 bg-[var(--color-accent-light)] py-16 lg:py-24"
+      className="scroll-mt-24 border-b border-[#1e293b] bg-gradient-to-br from-[#0f172a] via-[#111c3d] to-[#0b1644] py-20 text-white lg:py-24"
     >
-      <div className="mx-auto grid max-w-[var(--container-width)] grid-cols-1 items-center gap-10 px-4 sm:px-8 lg:grid-cols-12">
+      <div className="mx-auto grid max-w-[var(--container-width)] grid-cols-1 items-center gap-12 px-4 sm:px-8 lg:grid-cols-12">
         {/* Left Content */}
-        <FadeInView className="flex flex-col items-start gap-4 lg:col-span-7">
-          <div className="inline-flex items-center gap-1.5 rounded-[12px] bg-[var(--color-accent-text)]/10 px-4 py-1">
+        <FadeInView x={-24} y={20} duration={0.68} className="flex flex-col items-start gap-5 lg:col-span-7">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#e8c265]/35 bg-[#e8c265]/15 px-4 py-1.5">
             <img
               src={ctaBadgeIcon}
               alt=""
               width={12}
               height={15}
               aria-hidden="true"
-              className="shrink-0"
+              className="shrink-0 brightness-0 invert"
             />
-            <span className="font-[var(--font-body)] text-[12px] font-bold uppercase leading-[16px] tracking-[0.6px] text-[var(--color-accent-text)]">
+            <span className="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1.2px] text-[#e8c265]">
               FAST INSTITUTIONAL RESPONSE
             </span>
           </div>
 
           <h2
             id="industrial-cta-heading"
-            className="font-[var(--font-heading)] text-[32px] font-bold leading-[40px] tracking-[-0.96px] text-[var(--color-accent-text)] sm:text-[42px] sm:leading-[52px] lg:text-[48px] lg:leading-[60px]"
+            className="font-[var(--font-heading)] text-[32px] font-bold leading-[1.14] tracking-[-0.025em] text-white sm:text-[40px] lg:text-[44px]"
           >
             Send us your list of industrial supplies.
           </h2>
 
-          <p className="max-w-[576px] font-[var(--font-body)] text-[16px] leading-[26px] text-[var(--color-accent-text)]/90 sm:text-[17px] sm:leading-[28px]">
+          <p className="max-w-[576px] font-[var(--font-body)] text-[16px] leading-[26px] text-[#cbd5e1] sm:text-[17px] sm:leading-[28px]">
             Whether you need a full Bill of Quantities (BOQ) priced, emergency replacement pumps,
             or recurring safety consumables for your field teams, our technical procurement
             officers provide itemized quotes within 24 hours.
           </p>
 
-          <div className="grid w-full grid-cols-1 gap-4 pt-4 sm:grid-cols-3">
-            <div className="flex items-start gap-2.5">
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-[12px] bg-[var(--color-accent-text)] font-[var(--font-body)] text-[14px] font-bold text-[var(--color-accent-light)]">
+          <div className="grid w-full grid-cols-1 gap-4 pt-3 sm:grid-cols-3">
+            <div className="flex items-start gap-3 rounded-[14px] border border-white/10 bg-white/[0.04] p-4">
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#e8c265] font-[var(--font-heading)] text-[13px] font-bold text-[#0f172a]">
                 1
               </span>
               <div className="flex flex-col">
-                <span className="font-[var(--font-body)] text-[14px] font-bold leading-[20px] text-[var(--color-accent-text)]">
+                <span className="font-[var(--font-heading)] text-[14px] font-bold text-white">
                   Submit Specs
                 </span>
-                <span className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-accent-text)]/80">
+                <span className="mt-0.5 font-[var(--font-body)] text-[13px] leading-[19px] text-[#94a3b8]">
                   Upload BOQ or part numbers
                 </span>
               </div>
             </div>
 
-            <div className="flex items-start gap-2.5">
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-[12px] bg-[var(--color-accent-text)] font-[var(--font-body)] text-[14px] font-bold text-[var(--color-accent-light)]">
+            <div className="flex items-start gap-3 rounded-[14px] border border-white/10 bg-white/[0.04] p-4">
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#e8c265] font-[var(--font-heading)] text-[13px] font-bold text-[#0f172a]">
                 2
               </span>
               <div className="flex flex-col">
-                <span className="font-[var(--font-body)] text-[14px] font-bold leading-[20px] text-[var(--color-accent-text)]">
+                <span className="font-[var(--font-heading)] text-[14px] font-bold text-white">
                   Technical Review
                 </span>
-                <span className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-accent-text)]/80">
+                <span className="mt-0.5 font-[var(--font-body)] text-[13px] leading-[19px] text-[#94a3b8]">
                   OEM verification &amp; pricing
                 </span>
               </div>
             </div>
 
-            <div className="flex items-start gap-2.5">
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-[12px] bg-[var(--color-accent-text)] font-[var(--font-body)] text-[14px] font-bold text-[var(--color-accent-light)]">
+            <div className="flex items-start gap-3 rounded-[14px] border border-white/10 bg-white/[0.04] p-4">
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#e8c265] font-[var(--font-heading)] text-[13px] font-bold text-[#0f172a]">
                 3
               </span>
               <div className="flex flex-col">
-                <span className="font-[var(--font-body)] text-[14px] font-bold leading-[20px] text-[var(--color-accent-text)]">
+                <span className="font-[var(--font-heading)] text-[14px] font-bold text-white">
                   Direct Delivery
                 </span>
-                <span className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-accent-text)]/80">
+                <span className="mt-0.5 font-[var(--font-body)] text-[13px] leading-[19px] text-[#94a3b8]">
                   Delivered to site or warehouse
                 </span>
               </div>
@@ -142,7 +142,7 @@ export function IndustrialClosingCtaSection() {
 
         {/* Right Interactive Quote Form */}
         <FadeInView delay={0.1} className="lg:col-span-5">
-          <div className="rounded-[16px] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-xl)] sm:p-8">
+          <div className="rounded-[20px] bg-[var(--color-surface)] p-6 text-[#0f172a] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.45)] sm:p-8">
             <div className="mb-4 flex flex-col gap-0.5">
               <h3 className="font-[var(--font-heading)] text-[18px] font-bold leading-[26px] text-[var(--color-primary)]">
                 Industrial Quote Request
@@ -244,7 +244,13 @@ export function IndustrialClosingCtaSection() {
                 </p>
               )}
 
-              <Button type="submit" variant="primary" disabled={isSubmitting} className="mt-1 w-full">
+              <Button
+                type="submit"
+                variant="primary"
+                shape="pill"
+                disabled={isSubmitting}
+                className="mt-1 w-full"
+              >
                 <span>{isSubmitting ? 'Submitting...' : 'Submit Quotation Request'}</span>
                 <img
                   src={ctaSubmitArrowIcon}
