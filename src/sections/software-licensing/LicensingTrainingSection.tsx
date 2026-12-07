@@ -55,12 +55,12 @@ export function LicensingTrainingSection() {
     <section
       id="customer-training"
       aria-labelledby="licensing-training-heading"
-      className="scroll-mt-36 bg-[var(--color-background)] py-16 lg:py-24"
+      className="scroll-mt-36 bg-[var(--color-background)] py-10 lg:py-12"
     >
       <div className="mx-auto flex max-w-[var(--container-width)] flex-col gap-12 px-4 sm:px-8 lg:gap-14">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           {/* Left 7 Cols */}
-          <FadeInView className="flex flex-col items-start gap-4 lg:col-span-7">
+          <FadeInView className="flex flex-col items-center gap-4 text-center lg:col-span-7">
             <p className="font-[var(--font-body)] text-[12px] font-bold uppercase leading-[16px] tracking-[1.2px] text-[var(--color-primary)]">
               CLIENT ENABLEMENT PROGRAMME
             </p>

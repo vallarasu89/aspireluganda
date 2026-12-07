@@ -10,7 +10,7 @@ export function CustomSoftwareDevSection() {
     <section
       id="custom-systems"
       aria-labelledby="custom-systems-heading"
-      className="scroll-mt-36 bg-[var(--color-surface-alt)] py-16 lg:py-24"
+      className="scroll-mt-36 bg-[var(--color-surface-alt)] py-10 lg:py-12"
     >
       <div className="mx-auto flex max-w-[var(--container-width)] flex-col gap-12 px-4 sm:px-8 lg:gap-14">
         <FadeInView className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">

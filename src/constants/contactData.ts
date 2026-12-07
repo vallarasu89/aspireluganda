@@ -39,7 +39,7 @@ export const CONTACT_LOCATIONS: ContactLocationCard[] = [
   {
     id: 'hq',
     title: 'Physical Headquarters',
-    description: 'Plot 14/16 Jinja Road, Kampala, Uganda',
+    description: 'Plot 19, Kyambogo View Road, Ministers Village Ntinda, P.O Box 127297 Kampala, Uganda',
     meta: 'Adjacent to Kampala City Centre Hub',
     iconKey: 'hq',
   },
