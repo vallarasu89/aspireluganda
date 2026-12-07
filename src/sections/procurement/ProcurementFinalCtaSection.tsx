@@ -56,34 +56,34 @@ export function ProcurementFinalCtaSection() {
     <section
       id="get-a-quote"
       aria-labelledby="procurement-cta-heading"
-      className="scroll-mt-36 bg-[var(--color-accent)] py-16 lg:py-24"
+      className="scroll-mt-36 bg-[#f8f9fb] py-6 lg:py-8"
     >
       <div id="dispatch" className="mx-auto max-w-[var(--container-width)] px-4 sm:px-8">
-        <FadeInView className="flex flex-col items-start justify-between gap-10 rounded-[16px] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-xl)] sm:p-10 lg:flex-row lg:items-center lg:p-14">
-          {/* Left Content */}
-          <div className="flex max-w-[672px] flex-col items-start gap-3">
-            <div className="inline-flex items-center gap-1.5 rounded-[2px] bg-[var(--color-cream)] px-2 py-1">
+        <FadeInView className="flex flex-col items-center justify-center gap-6 rounded-3xl bg-slate-900 p-6 text-center text-white shadow-lg sm:p-10 lg:p-12">
+          {/* Top Content */}
+          <div className="flex max-w-[672px] flex-col items-center gap-3">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#e8c265]/40 bg-[#e8c265]/15 px-3 py-1">
               <img
                 src={ctaDeskBadgeIcon}
                 alt=""
                 width={10.67}
                 height={13.33}
                 aria-hidden="true"
-                className="shrink-0"
+                className="shrink-0 brightness-0 invert"
               />
-              <span className="font-[var(--font-body)] text-[12px] font-bold leading-[16px] tracking-[0.48px] text-[var(--color-badge-amber)]">
+              <span className="font-[var(--font-body)] text-[11px] font-bold uppercase leading-[16px] tracking-[0.8px] text-[#e8c265]">
                 Immediate Response Desk
               </span>
             </div>
 
             <h2
               id="procurement-cta-heading"
-              className="font-[var(--font-heading)] text-[28px] font-bold leading-[36px] tracking-[-0.9px] text-[var(--color-ink-dark)] sm:text-[34px] sm:leading-[42px] lg:text-[36px] lg:leading-[44px]"
+              className="font-[var(--font-heading)] text-[28px] font-bold leading-[36px] tracking-[-0.6px] text-white sm:text-[34px] sm:leading-[42px] lg:text-[36px] lg:leading-[44px]"
             >
               Send us your list, BOQ or tender specification
             </h2>
 
-            <p className="font-[var(--font-body)] text-[16px] leading-[26px] text-[var(--color-muted)] sm:text-[17px] sm:leading-[28px]">
+            <p className="font-[var(--font-body)] text-[16px] leading-[26px] text-slate-300 sm:text-[17px] sm:leading-[28px]">
               Upload your Excel schedule, scanned specification, or PDF tender file. Our
               procurement managers reply with itemized availability, CIF/DDP freight breakdowns,
               and pricing within 24 hours.

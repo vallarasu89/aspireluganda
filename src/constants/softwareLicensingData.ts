@@ -10,8 +10,7 @@ import devScopeIcon from '../assets/icons/software-licensing/dev-scope.svg';
 import devWireframesIcon from '../assets/icons/software-licensing/dev-wireframes.svg';
 import devUatIcon from '../assets/icons/software-licensing/dev-uat.svg';
 import devGoliveIcon from '../assets/icons/software-licensing/dev-golive.svg';
-import teamOscarImg from '../assets/images/software-licensing/team-oscar.png';
-import teamCyrilImg from '../assets/images/software-licensing/team-cyril.png';
+import teamAvatarImg from '../assets/images/software-licensing/team-avatar.png';
 
 import type {
   CustomDevPhase,
@@ -113,14 +112,14 @@ export const SUPPORT_TEAM_MEMBERS: SupportTeamMember[] = [
     name: 'Oscar Bwire',
     role: 'Technical Manager',
     focus: 'Licence deployments & CAD systems',
-    avatar: teamOscarImg,
+    avatar: teamAvatarImg,
   },
   {
     id: 'cyril-ateesa',
     name: 'Cyril Ateesa',
     role: 'Customer Success',
     focus: 'Order management & URA compliance',
-    avatar: teamCyrilImg,
+    avatar: teamAvatarImg,
   },
 ];
 

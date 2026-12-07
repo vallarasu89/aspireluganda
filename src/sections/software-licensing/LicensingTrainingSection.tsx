@@ -57,99 +57,103 @@ export function LicensingTrainingSection() {
       aria-labelledby="licensing-training-heading"
       className="scroll-mt-36 bg-[var(--color-background)] py-10 lg:py-12"
     >
-      <div className="mx-auto flex max-w-[var(--container-width)] flex-col gap-12 px-4 sm:px-8 lg:gap-14">
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-          {/* Left 7 Cols */}
-          <FadeInView className="flex flex-col items-center gap-4 text-center lg:col-span-7">
-            <p className="font-[var(--font-body)] text-[12px] font-bold uppercase leading-[16px] tracking-[1.2px] text-[var(--color-primary)]">
-              CLIENT ENABLEMENT PROGRAMME
-            </p>
-            <h2
-              id="licensing-training-heading"
-              className="font-[var(--font-heading)] text-[28px] font-bold leading-[36px] tracking-[-0.36px] text-[var(--color-ink-dark)] sm:text-[34px] sm:leading-[42px] lg:text-[36px] lg:leading-[45px]"
-            >
-              Training for our software customers
-            </h2>
-            <p className="font-[var(--font-body)] text-[16px] leading-[26px] text-[var(--color-muted)]">
-              When you buy your software through Aspirel, you can request training for your team, so
-              new users become productive faster. Training is offered on request to Aspirel software
-              customers and is not sold as a separate course. It is delivered by our certified
-              Autodesk trainers, Eng. Tom Mwanje and Eng. Kateregga David.
-            </p>
+      <div className="mx-auto flex max-w-[var(--container-width)] flex-col gap-10 px-4 sm:px-8">
+        <FadeInView className="overflow-hidden rounded-3xl border border-slate-200 bg-[#eef1fb] text-slate-900 shadow-sm">
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            {/* Left 7 Cols */}
+            <div className="flex flex-col justify-center gap-5 p-6 sm:p-8 lg:col-span-7 lg:p-10">
+              <div>
+                <span className="inline-block rounded-full border border-[#112587]/15 bg-white px-3 py-1 font-[var(--font-body)] text-[11px] font-bold uppercase leading-[16px] tracking-[1.2px] text-[#112587] shadow-xs">
+                  CLIENT ENABLEMENT PROGRAMME
+                </span>
+                <h2
+                  id="licensing-training-heading"
+                  className="mt-3 font-[var(--font-heading)] text-[28px] font-bold leading-[36px] tracking-[-0.36px] text-slate-900 sm:text-[34px] sm:leading-[42px] lg:text-[36px] lg:leading-[45px]"
+                >
+                  Training for our software customers
+                </h2>
+                <p className="mt-3 font-[var(--font-body)] text-[15.5px] leading-[25px] text-slate-600">
+                  When you buy your software through Aspirel, you can request training for your team, so
+                  new users become productive faster. Training is offered on request to Aspirel software
+                  customers and is not sold as a separate course. It is delivered by our certified
+                  Autodesk trainers, Eng. Tom Mwanje and Eng. Kateregga David.
+                </p>
+              </div>
 
-            <div className="grid w-full grid-cols-1 gap-4 py-1 sm:grid-cols-2">
-              <div className="flex items-start gap-2.5 rounded-[8px] bg-[var(--color-on-dark)] p-4">
-                <img
-                  src={trnCertifiedIcon}
-                  alt=""
-                  width={16}
-                  height={21}
-                  aria-hidden="true"
-                  className="mt-0.5 shrink-0"
-                />
-                <div>
-                  <h3 className="font-[var(--font-body)] text-[16px] font-bold leading-[24px] tracking-[0.16px] text-[var(--color-ink-dark)]">
-                    Autodesk Certified
-                  </h3>
-                  <p className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-muted)]">
-                    Delivered by Eng. Tom Mwanje &amp; Eng. Kateregga David.
-                  </p>
+              <div className="grid w-full grid-cols-1 gap-3.5 sm:grid-cols-2">
+                <div className="flex items-start gap-3 rounded-xl border border-slate-200/80 bg-white p-4 shadow-xs">
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#eef1fb]">
+                    <img
+                      src={trnCertifiedIcon}
+                      alt=""
+                      width={16}
+                      height={21}
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <div>
+                    <h3 className="font-[var(--font-body)] text-[15.5px] font-bold leading-[22px] text-slate-900">
+                      Autodesk Certified
+                    </h3>
+                    <p className="mt-0.5 font-[var(--font-body)] text-[13.5px] leading-[20px] text-slate-600">
+                      Delivered by Eng. Tom Mwanje &amp; Eng. Kateregga David.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 rounded-xl border border-slate-200/80 bg-white p-4 shadow-xs">
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#eef1fb]">
+                    <img
+                      src={trnWorkflowIcon}
+                      alt=""
+                      width={22}
+                      height={21}
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <div>
+                    <h3 className="font-[var(--font-body)] text-[15.5px] font-bold leading-[22px] text-slate-900">
+                      Tailored To Workflow
+                    </h3>
+                    <p className="mt-0.5 font-[var(--font-body)] text-[13.5px] leading-[20px] text-slate-600">
+                      Focused directly on active projects, standards and files.
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              <div className="flex items-start gap-2.5 rounded-[8px] bg-[var(--color-on-dark)] p-4">
-                <img
-                  src={trnWorkflowIcon}
-                  alt=""
-                  width={22}
-                  height={21}
-                  aria-hidden="true"
-                  className="mt-0.5 shrink-0"
-                />
-                <div>
-                  <h3 className="font-[var(--font-body)] text-[16px] font-bold leading-[24px] tracking-[0.16px] text-[var(--color-ink-dark)]">
-                    Tailored To Workflow
-                  </h3>
-                  <p className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-muted)]">
-                    Focused directly on active projects, standards and files.
-                  </p>
-                </div>
+              <div className="pt-1">
+                <Button href="#training-request-form" variant="accent" className="w-full sm:w-auto !rounded-full !px-8">
+                  <img src={trnCtaIcon} alt="" width={18} height={16} aria-hidden="true" />
+                  <span>Request customer training</span>
+                </Button>
               </div>
             </div>
 
-            <div className="pt-2">
-              <Button href="#training-request-form" variant="accent" className="!px-8">
-                <img src={trnCtaIcon} alt="" width={18} height={16} aria-hidden="true" />
-                <span>Request customer training</span>
-              </Button>
-            </div>
-          </FadeInView>
-
-          {/* Right 5 Cols 16:9 Image */}
-          <FadeInView delay={0.08} className="lg:col-span-5">
-            <div className="relative overflow-hidden rounded-[8px] shadow-[0_10px_15px_-3px_rgba(0,0,0,0.1),0_4px_6px_-4px_rgba(0,0,0,0.1)]">
+            {/* Right 5 Cols Full-Height Image */}
+            <div className="relative min-h-[260px] lg:col-span-5">
               <img
                 src={trainingOnboardingImg}
                 alt="Hands-on technical onboarding training session"
                 width={500}
                 height={277}
-                className="aspect-[16/10] w-full object-cover"
+                className="h-full w-full object-cover"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[rgba(17,37,135,0.9)] via-transparent to-transparent"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f172a]/90 via-[#0f172a]/20 to-transparent"
               />
-              <div className="absolute inset-x-0 bottom-0 p-4">
-                <p className="font-[var(--font-body)] text-[14px] font-semibold leading-[20px] tracking-[0.28px] text-white">
+              <div className="absolute inset-x-0 bottom-0 p-6">
+                <p className="font-[var(--font-body)] text-[15px] font-semibold leading-[22px] tracking-[0.28px] text-white">
                   Hands-on technical onboarding
                 </p>
-                <p className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-on-dark)]">
+                <p className="mt-0.5 font-[var(--font-body)] text-[13.5px] leading-[20px] text-slate-200">
                   Accelerate BIM adoption for your firm&apos;s engineers
                 </p>
               </div>
             </div>
-          </FadeInView>
-        </div>
+          </div>
+        </FadeInView>
 
         {/* Inline Customer Training Request Box */}
         <div id="training-request-form" className="scroll-mt-36">

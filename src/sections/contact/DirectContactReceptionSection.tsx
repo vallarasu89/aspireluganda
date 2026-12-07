@@ -34,7 +34,7 @@ export function DirectContactReceptionSection() {
     <section
       id="direct-contact-reception"
       aria-labelledby="reception-heading"
-      className="bg-[#ffffff] py-10 sm:py-16 lg:py-20"
+      className="bg-[#ffffff] py-6 lg:py-8"
     >
       <div className="mx-auto max-w-[1200px] px-3.5 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10">

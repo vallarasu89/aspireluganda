@@ -342,20 +342,6 @@ export function Header({ overlayHero = false }: HeaderProps = {}) {
               </Link>
             </div>
 
-            <Link
-              to="/about#company-details"
-              aria-label="Enterprise Compliance Overview"
-              className="hidden size-[32px] items-center justify-center rounded-[12px] bg-[var(--color-primary)] transition-colors hover:bg-[var(--color-primary-hover)] lg:inline-flex"
-            >
-              <img
-                src={headerBadgeIcon}
-                alt=""
-                width={12}
-                height={12}
-                aria-hidden="true"
-              />
-            </Link>
-
             <button
               type="button"
               onClick={() => {

@@ -37,22 +37,16 @@ export function RequestCallBackSection() {
     <section
       id="request-callback"
       aria-labelledby="callback-heading"
-      className="bg-[#f8f9fd] pt-3 pb-12 sm:pt-4 sm:pb-16 lg:pt-5 lg:pb-20"
+      className="bg-[#f8f9fb] py-6 lg:py-8"
     >
       <div className="mx-auto max-w-[1200px] px-3.5 sm:px-6 lg:px-8">
-        <FadeInView className="relative overflow-hidden rounded-[16px] bg-[#0c1e68] p-5 sm:p-9 lg:p-12 shadow-[0_8px_30px_rgba(12,30,104,0.25)]">
-          {/* Subtle Background Radial Glow */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-20 -top-20 size-[360px] rounded-full bg-[#1b3cb0]/40 blur-3xl"
-          />
-
-          <div className="relative z-10 grid grid-cols-1 items-center gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-12">
+        <FadeInView className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+          <div className="grid grid-cols-1 items-stretch lg:grid-cols-12">
             {/* Left Content (5 Cols) */}
-            <div className="flex flex-col items-start lg:col-span-5">
-              <p className="font-[var(--font-body)] text-[11px] font-bold uppercase tracking-[1.2px] text-[#e8c265]">
+            <div className="flex flex-col justify-center bg-[#112587] p-6 text-white sm:p-8 lg:col-span-5 lg:p-10">
+              <span className="inline-block w-fit rounded-full border border-[#e8c265]/40 bg-[#e8c265]/15 px-3 py-1 font-[var(--font-body)] text-[11px] font-bold uppercase tracking-[1.2px] text-[#e8c265]">
                 FAST TURNAROUND
-              </p>
+              </span>
 
               <h2
                 id="callback-heading"
@@ -80,7 +74,7 @@ export function RequestCallBackSection() {
             </div>
 
             {/* Right Form Card (7 Cols) */}
-            <div className="rounded-[12px] bg-white p-4.5 shadow-md sm:p-6 lg:p-7 lg:col-span-7">
+            <div className="bg-white p-6 sm:p-8 lg:col-span-7 lg:p-10">
               {submitted ? (
                 <div className="flex flex-col items-center py-6 text-center font-[var(--font-body)]">
                   <div className="flex size-12 items-center justify-center rounded-full bg-[#ecfdf5] text-[#059669]">

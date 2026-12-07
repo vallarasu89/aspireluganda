@@ -20,28 +20,27 @@ export function DirectContactMapSection() {
   return (
     <section
       aria-labelledby="direct-contact-heading"
-      className="bg-white py-16 lg:py-24"
+      className="bg-[#f8f9fb] py-6 lg:py-8"
     >
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-          <FadeInView className="flex flex-col gap-6 lg:col-span-5">
-            <div>
-              <p className="text-xs font-semibold tracking-[0.6px] text-[#555b6e] uppercase">
-                Presence &amp; Accessibility
-              </p>
-              <h2
-                id="direct-contact-heading"
-                className="mt-1.5 font-['Poppins'] text-3xl font-bold tracking-[-0.36px] text-[#112587] sm:text-[36px] sm:leading-[44px]"
-              >
-                Direct Contact &amp; Reception
-              </h2>
-              <p className="mt-3 text-base leading-[26px] text-[#555b6e]">
-                Visitors are welcome at our corporate center. For scheduled institutional meetings,
-                please check in at the executive reception desk on the 2nd Floor.
-              </p>
-            </div>
+      <div className="mx-auto flex max-w-[1280px] flex-col gap-8 px-4 sm:px-8">
+        <FadeInView className="mx-auto max-w-[672px] text-center">
+          <p className="text-xs font-semibold tracking-[0.6px] text-[#112587] uppercase">
+            Presence &amp; Accessibility
+          </p>
+          <h2
+            id="direct-contact-heading"
+            className="mt-1.5 font-['Poppins'] text-3xl font-bold tracking-[-0.36px] text-[#112587] sm:text-[36px] sm:leading-[44px]"
+          >
+            Direct Contact &amp; Reception
+          </h2>
+          <p className="mt-2.5 text-base leading-[26px] text-[#555b6e]">
+            Visitors are welcome at our corporate center. For scheduled institutional meetings,
+            please check in at the executive reception desk on the 2nd Floor.
+          </p>
+        </FadeInView>
 
-            <div className="space-y-4">
+        <div className="grid grid-cols-1 items-stretch overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm lg:grid-cols-12">
+          <FadeInView className="flex flex-col justify-center gap-3.5 p-6 sm:p-8 lg:col-span-5">
               {CONTACT_LOCATIONS.map((loc) => {
                 const cardContent = (
                   <>
@@ -90,13 +89,12 @@ export function DirectContactMapSection() {
                   </div>
                 );
               })}
-            </div>
 
             <a
               href={GOOGLE_MAPS_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-[8px] bg-[#eaedff] px-6 text-sm font-medium tracking-[0.28px] text-[#112587] shadow-xs transition-colors hover:bg-[#dce2ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112587]"
+              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#eaedff] px-6 text-sm font-semibold tracking-[0.28px] text-[#112587] shadow-xs transition-colors hover:bg-[#dce2ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112587]"
             >
               <img src={locMaps} alt="" aria-hidden="true" className="size-4" />
               <span>Open in Google Maps Navigation</span>

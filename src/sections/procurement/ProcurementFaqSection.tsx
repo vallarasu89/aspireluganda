@@ -12,7 +12,7 @@ export function ProcurementFaqSection() {
       title="Common Procurement Inquiries"
       titleClassName="font-[var(--font-heading)] text-[28px] font-semibold leading-[36px] tracking-[-0.36px] text-[var(--color-ink-dark)] sm:text-[34px] sm:leading-[42px] lg:text-[36px] lg:leading-[44px]"
       description="Essential insights into our contract terms, payment frameworks, customs logistics, and delivery guarantees."
-      sectionClassName="scroll-mt-36 bg-[var(--color-background)] py-16 lg:py-24"
+      sectionClassName="scroll-mt-36 bg-[var(--color-background)] py-6 lg:py-8"
       items={PROCUREMENT_FAQ_ITEMS}
       chevronIcon={faqChevronIcon}
     />
