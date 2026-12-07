@@ -1,4 +1,8 @@
 import { Factory, ShieldCheck } from 'lucide-react';
+import logoHimaCement from '../../assets/images/manufacturing/logo-hima-cement.png';
+import logoKakiraSugar from '../../assets/images/manufacturing/logo-kakira-sugar.png';
+import logoTororoCement from '../../assets/images/manufacturing/logo-tororo-cement.png';
+import logoUgandaBaati from '../../assets/images/manufacturing/logo-uganda-baati.png';
 import { FadeInView, MotionCard } from '../../components/common/MotionPrimitives';
 
 const INDUSTRIAL_CLIENTS = [
@@ -6,21 +10,25 @@ const INDUSTRIAL_CLIENTS = [
     id: 'uganda-baati',
     name: 'UGANDA BAATI',
     subtitle: 'Steel & Roofing Systems',
+    logo: logoUgandaBaati,
   },
   {
     id: 'tororo-cement',
     name: 'TORORO CEMENT',
     subtitle: 'Heavy Clinker & Building Materials',
+    logo: logoTororoCement,
   },
   {
     id: 'kakira-sugar',
     name: 'KAKIRA SUGAR',
     subtitle: 'Agro-Processing & Power Generation',
+    logo: logoKakiraSugar,
   },
   {
     id: 'hima-cement',
     name: 'HIMA CEMENT',
     subtitle: 'LafargeHolcim Group Partner',
+    logo: logoHimaCement,
   },
 ];
 
@@ -58,16 +66,24 @@ export function ManufacturingClientsSection() {
               key={client.id}
               delay={index * 0.06}
               hoverY={-4}
-              className="group relative flex h-[144px] flex-col items-center justify-center overflow-hidden rounded-[14px] border border-[#e5e7eb] bg-white p-6 text-center shadow-[0_8px_24px_-10px_rgba(15,23,42,0.08)] transition-colors duration-300 hover:border-[#112587]/40 hover:shadow-[0_22px_42px_-16px_rgba(17,37,135,0.18)]"
+              className="group relative flex min-h-[176px] flex-col items-center justify-center overflow-hidden rounded-[14px] border border-[#e5e7eb] bg-white p-6 text-center shadow-[0_8px_24px_-10px_rgba(15,23,42,0.08)] transition-colors duration-300 hover:border-[#112587]/40 hover:shadow-[0_22px_42px_-16px_rgba(17,37,135,0.18)]"
             >
               <span
                 aria-hidden="true"
                 className="absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#112587] to-[#e8c265] transition-transform duration-300 ease-out group-hover:scale-x-100"
               />
-              <p className="font-[var(--font-heading)] text-[18px] font-bold leading-[26px] text-[#161b2a] transition-colors group-hover:text-[#112587]">
+              <div className="flex h-[76px] w-full items-center justify-center">
+                <img
+                  src={client.logo}
+                  alt={client.name}
+                  loading="lazy"
+                  className="max-h-[68px] w-auto max-w-[180px] object-contain transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
+              <p className="mt-3 font-[var(--font-heading)] text-[14px] font-bold tracking-[0.02em] text-[#161b2a] transition-colors group-hover:text-[#112587]">
                 {client.name}
               </p>
-              <p className="mt-1 font-[var(--font-body)] text-[13.5px] leading-[21px] text-[#4b5563]">
+              <p className="mt-0.5 font-[var(--font-body)] text-[12.5px] leading-[19px] text-[#4b5563]">
                 {client.subtitle}
               </p>
             </MotionCard>

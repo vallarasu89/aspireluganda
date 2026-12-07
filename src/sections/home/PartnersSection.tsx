@@ -23,7 +23,7 @@ const PARTNER_LOGOS = Object.entries(partnerModules).map(([path, src]) => {
   };
 });
 
-export function PartnersSection() {
+export function PartnersSection({ showCta = true }: { showCta?: boolean }) {
   const prefersReducedMotion = useReducedMotion();
   const marqueePartners = [...PARTNER_LOGOS, ...PARTNER_LOGOS];
 
@@ -93,15 +93,17 @@ export function PartnersSection() {
         )}
       </div>
 
-      <div className="mt-10 flex justify-center px-4">
-        <Link
-          to="/partners"
-          className="inline-flex items-center gap-2 rounded-full border border-[#d1d5db] bg-white px-6 py-2.5 font-[var(--font-heading)] text-[14px] font-semibold text-[#112587] transition-colors hover:border-[#112587] hover:bg-[#112587] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112587]"
-        >
-          <span>View Full Partner Directory</span>
-          <ArrowRight size={15} aria-hidden="true" />
-        </Link>
-      </div>
+      {showCta && (
+        <div className="mt-10 flex justify-center px-4">
+          <Link
+            to="/partners"
+            className="inline-flex items-center gap-2 rounded-full border border-[#d1d5db] bg-white px-6 py-2.5 font-[var(--font-heading)] text-[14px] font-semibold text-[#112587] transition-colors hover:border-[#112587] hover:bg-[#112587] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112587]"
+          >
+            <span>View Full Partner Directory</span>
+            <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+        </div>
+      )}
     </section>
   );
 }

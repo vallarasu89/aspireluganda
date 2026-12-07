@@ -105,7 +105,6 @@ export function Header({ overlayHero = false }: HeaderProps = {}) {
     if (key === 'products') return PRODUCT_ROUTES.includes(pathname) || hash === '#products';
     if (key === 'services') return SERVICE_ROUTES.includes(pathname) || hash === '#services';
     if (key === 'industries') return hash === '#industries';
-    if (key === 'partners') return pathname === '/partners' || hash === '#partners';
     return false;
   };
 
@@ -295,6 +294,22 @@ export function Header({ overlayHero = false }: HeaderProps = {}) {
                 </div>
               );
             })}
+
+            <Link
+              to="/partners"
+              aria-current={pathname === '/partners' ? 'page' : undefined}
+              className={`relative py-2 font-[var(--font-body)] text-[13px] leading-[18px] tracking-[0.2px] transition-colors ${
+                isTransparent
+                  ? pathname === '/partners'
+                    ? 'font-semibold text-[#e8c265]'
+                    : 'font-medium text-white hover:text-[#e8c265]'
+                  : pathname === '/partners'
+                    ? 'font-semibold text-[#112587] after:absolute after:inset-x-0 after:-bottom-[1px] after:h-[2px] after:bg-[#112587]'
+                    : 'font-medium text-[#374151] hover:text-[#112587]'
+              }`}
+            >
+              Partners
+            </Link>
 
             <Link
               to="/about"
@@ -666,6 +681,16 @@ export function Header({ overlayHero = false }: HeaderProps = {}) {
                     </li>
                   );
                 })}
+                <li>
+                  <Link
+                    to="/partners"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block rounded-[8px] border border-[var(--color-border)] px-4 py-3 font-[var(--font-heading)] text-[15px] font-semibold text-[var(--color-ink-dark)] hover:text-[var(--color-primary)]"
+                  >
+                    Partners
+                  </Link>
+                </li>
+
                 <li>
                   <Link
                     to="/about"

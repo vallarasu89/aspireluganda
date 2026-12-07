@@ -1,81 +1,97 @@
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowRight, FileText, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import heroPattern from '../../assets/icons/partners/hero-pattern.svg';
-import heroBadgeShield from '../../assets/icons/partners/hero-badge-shield.svg';
-import heroArrow from '../../assets/icons/partners/hero-arrow.svg';
-import heroQuote from '../../assets/icons/partners/hero-quote.svg';
-import { FadeInView } from '../../components/common/MotionPrimitives';
+import partnersHeroBg from '../../assets/images/hero-autodesk-architect.jpg';
 
 export function PartnersHeroSection() {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <section
+      id="hero"
       aria-labelledby="partners-hero-heading"
-      className="relative overflow-hidden bg-[#112587] py-16 text-white md:py-24"
+      className="relative flex h-[100svh] min-h-[480px] w-full flex-col justify-end overflow-hidden bg-[#0f172a] text-white"
     >
-      <img
-        src={heroPattern}
+      {/* Full-Bleed Single Hero Image */}
+      <motion.img
+        src={partnersHeroBg}
         alt=""
+        width={1280}
+        height={720}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"
+        fetchPriority="high"
+        initial={prefersReducedMotion ? false : { scale: 1.06 }}
+        animate={{ scale: 1 }}
+        transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+      />
+
+      {/* Readability Scrims */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[#0f172a]/55"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#0b1963]/90 via-[#112587]/85 to-[#1b33a8]/90"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f172a]/90 via-[#0f172a]/25 to-[#0f172a]/55"
       />
 
-      <div className="relative mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <FadeInView>
-          <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-xs font-medium text-white/75">
-            <Link to="/" className="transition-colors hover:text-white">
-              Home
-            </Link>
-            <span aria-hidden="true">/</span>
-            <Link to="/about" className="transition-colors hover:text-white">
-              About
-            </Link>
-            <span aria-hidden="true">/</span>
-            <span className="text-[#e8c265]" aria-current="page">
-              Business Partners
+      {/* Hero Text Content */}
+      <div className="relative z-10 my-auto mx-auto w-full max-w-[var(--container-width)] px-4 pb-16 pt-24 sm:px-8 lg:pb-20 lg:pt-28">
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="mx-auto flex max-w-[740px] flex-col items-center text-center"
+        >
+          <div className="inline-flex items-center gap-2.5 rounded-[4px] border border-white/20 bg-[#0f172a]/55 px-3 py-1 backdrop-blur-sm">
+            <span aria-hidden="true" className="h-[2px] w-5 bg-[#e8c265]" />
+            <span className="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1.4px] text-[#e8c265]">
+              AUTHORIZED ALLIANCES • GLOBAL OEM NETWORK
             </span>
-          </nav>
-
-          <div className="max-w-3xl">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#2e3f9e]/80 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.12em] text-[#e8c265] uppercase">
-              <img src={heroBadgeShield} alt="" aria-hidden="true" className="h-3.5 w-3.5" />
-              <span>Authorized Alliances &amp; OEM Network</span>
-            </div>
-
-            <h1
-              id="partners-hero-heading"
-              className="font-['Poppins'] text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[48px] lg:leading-[1.15]"
-            >
-              Our Business Partners
-            </h1>
-
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-              Connecting Uganda and East Africa with leading global technology, industrial,
-              electrical, water treatment, and engineering brands — backed by genuine
-              manufacturer warranties and direct technical support.
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a
-                href="#partner-directory"
-                className="inline-flex items-center gap-2.5 rounded-lg bg-[#e8c265] px-6 py-3.5 text-sm font-semibold text-[#112587] shadow-sm transition-all hover:bg-[#dfb54d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8c265]"
-              >
-                <span>Explore Partner Brands</span>
-                <img src={heroArrow} alt="" aria-hidden="true" className="h-3.5 w-3.5" />
-              </a>
-
-              <Link
-                to="/request-quote"
-                className="inline-flex items-center gap-2.5 rounded-lg border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-all hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                <img src={heroQuote} alt="" aria-hidden="true" className="h-4 w-4" />
-                <span>Request a Partner Quote</span>
-              </Link>
-            </div>
           </div>
-        </FadeInView>
+
+          <h1
+            id="partners-hero-heading"
+            className="mt-3.5 font-[var(--font-heading)] text-[30px] font-bold leading-[1.14] tracking-[-0.025em] text-white drop-shadow-sm sm:text-[40px] lg:text-[46px]"
+          >
+            Our Business Partners
+          </h1>
+
+          <p className="mt-3 max-w-[620px] font-[var(--font-body)] text-[15.5px] leading-[24px] text-[#f1f5f9] drop-shadow-xs sm:text-[16.5px] sm:leading-[26px]">
+            Connecting Uganda and East Africa with leading global technology, industrial,
+            electrical, water treatment, and engineering brands — backed by genuine manufacturer
+            warranties and direct technical support.
+          </p>
+
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3.5">
+            <a
+              href="#partner-directory"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#e8c265] px-6 font-[var(--font-heading)] text-[15px] font-semibold text-[#161b2a] shadow-md transition-colors hover:bg-[#dfb54d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8c265]"
+            >
+              <span>Explore Partner Brands</span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </a>
+
+            <Link
+              to="/request-quote"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/40 bg-[#0f172a]/45 px-6 font-[var(--font-heading)] text-[15px] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <FileText size={16} aria-hidden="true" />
+              <span>Request a Partner Quote</span>
+            </Link>
+          </div>
+        </motion.div>
+      </div>
+
+      {/* Bottom Verification Bar */}
+      <div className="relative z-20 mx-auto w-full max-w-[var(--container-width)] px-4 pb-6 sm:px-8 lg:pb-8">
+        <div className="flex flex-col items-center justify-center gap-4 border-t border-white/20 pt-4 sm:flex-row">
+          <div className="flex items-center gap-2 text-[13px] font-medium text-[#e2e8f0]">
+            <ShieldCheck size={16} aria-hidden="true" className="shrink-0 text-[#e8c265]" />
+            <span>Authorized OEM Channels · Manufacturer Warranties · Direct Supply · Kampala HQ</span>
+          </div>
+        </div>
       </div>
     </section>
   );

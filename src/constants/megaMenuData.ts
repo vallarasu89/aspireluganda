@@ -1,4 +1,4 @@
-export type MegaMenuKey = 'products' | 'services' | 'industries' | 'partners';
+export type MegaMenuKey = 'products' | 'services' | 'industries';
 
 export interface MegaMenuLinkItem {
   label: string;
@@ -175,62 +175,6 @@ export const MEGA_MENUS: MegaMenuConfig[] = [
             label: 'Importers & Regional Traders',
             description: 'Wholesale software licensing & cross-border East African fulfillment.',
             href: '/corporate-procurement',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    key: 'partners',
-    label: 'Partners',
-    overviewHref: '/partners',
-    adviceTitle: 'Looking for genuine OEM-backed equipment?',
-    adviceDescription:
-      'Direct supply channels with manufacturer warranty support in Uganda.',
-    columns: [
-      {
-        heading: 'Software & Geospatial OEMs',
-        items: [
-          {
-            label: 'All Business Partners',
-            description: 'Explore our full directory of authorized global OEMs & suppliers.',
-            href: '/partners',
-            badge: 'A-03',
-          },
-          {
-            label: 'Autodesk',
-            description: 'AutoCAD, Revit, Civil 3D, AEC Collection, Inventor & Forma.',
-            href: '/autodesk-software',
-          },
-          {
-            label: 'Microsoft & Enterprise IT',
-            description: 'Microsoft 365, Windows Server, Dell, HP, Lenovo & Cisco.',
-            href: '/technology-solutions',
-          },
-          {
-            label: 'Topcon Positioning',
-            description: 'Optical total stations, GNSS rovers & construction surveying drones.',
-            href: '/technology-solutions#surveying-drones',
-          },
-        ],
-      },
-      {
-        heading: 'Industrial, Security & Comms',
-        items: [
-          {
-            label: 'Hikvision, Dahua & ZKTeco',
-            description: 'Commercial IP CCTV, biometric access control & screening gates.',
-            href: '/security-communications',
-          },
-          {
-            label: 'Iridium, Inmarsat & Thuraya',
-            description: 'Remote-site satellite phones, airtime & two-way VHF/UHF radios.',
-            href: '/security-communications#satellite-phones',
-          },
-          {
-            label: 'Schneider, 3M & Honeywell',
-            description: 'Switchgear, certified PPE, electrical & laboratory equipment.',
-            href: '/industrial-supplies',
           },
         ],
       },

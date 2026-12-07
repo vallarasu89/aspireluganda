@@ -34,21 +34,30 @@ export function WhyPartnershipsSection() {
         </FadeInView>
 
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {PARTNERSHIP_VALUE_PILLARS.map((pillar) => (
+          {PARTNERSHIP_VALUE_PILLARS.map((pillar, idx) => (
             <div
               key={pillar.id}
-              className="flex flex-col justify-between rounded-xl border border-[#e6e9f8] bg-white p-7 shadow-[0_1px_2px_rgba(17,37,135,0.04)]"
+              className="group relative flex flex-col justify-between overflow-hidden rounded-[20px] border border-[#dce3f5] bg-white p-7 shadow-[0_4px_18px_rgba(17,37,135,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#112587]/35 hover:shadow-[0_14px_32px_rgba(17,37,135,0.09)]"
             >
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#112587] to-[#e8c265] transition-transform duration-300 group-hover:scale-x-100"
+              />
               <div>
-                <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#eaedff]">
-                  <img
-                    src={PILLAR_ICON_MAP[pillar.iconKey]}
-                    alt=""
-                    aria-hidden="true"
-                    className="h-6 w-6 object-contain"
-                  />
+                <div className="flex items-center justify-between">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-[12px] bg-[#112587] shadow-xs">
+                    <img
+                      src={PILLAR_ICON_MAP[pillar.iconKey]}
+                      alt=""
+                      aria-hidden="true"
+                      className="h-5 w-5 object-contain brightness-0 invert"
+                    />
+                  </div>
+                  <span className="font-['Poppins'] text-xs font-bold tracking-[1.2px] text-[#8d96b2]">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
                 </div>
-                <h3 className="mt-5 font-['Poppins'] text-xl font-semibold text-[#161b2a]">
+                <h3 className="mt-5 font-['Poppins'] text-xl font-bold text-[#161b2a]">
                   {pillar.title}
                 </h3>
                 <p className="mt-2.5 text-sm leading-[22px] text-[#555b6e]">
@@ -56,7 +65,7 @@ export function WhyPartnershipsSection() {
                 </p>
               </div>
 
-              <ul className="mt-6 space-y-2.5 border-t border-[#f0f2fb] pt-5">
+              <ul className="mt-6 space-y-2.5 border-t border-[#eef1f8] pt-5">
                 {pillar.highlights.map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-xs font-medium text-[#161b2a]">
                     <img
