@@ -1,12 +1,9 @@
 import supCheckIcon from '../../assets/icons/software-licensing/sup-check.svg';
 import supClockIcon from '../../assets/icons/software-licensing/sup-clock.svg';
 import supEmailIcon from '../../assets/icons/software-licensing/sup-email.svg';
-import supHeadsetIcon from '../../assets/icons/software-licensing/sup-headset.svg';
 import supPhoneIcon from '../../assets/icons/software-licensing/sup-phone.svg';
-import supTeamIcon from '../../assets/icons/software-licensing/sup-team.svg';
-import { CheckCircle2, Clock, Headset, Mail, MessageCircle, Phone, Users, Wrench } from 'lucide-react';
+import { Headset, Users, Wrench } from 'lucide-react';
 import { motion } from 'framer-motion';
-import supToolsIcon from '../../assets/icons/software-licensing/sup-tools.svg';
 import supWhatsappBadgeIcon from '../../assets/icons/software-licensing/sup-whatsapp-badge.svg';
 import supWhatsappWhiteIcon from '../../assets/icons/software-licensing/sup-whatsapp-white.svg';
 import { FadeInView } from '../../components/common/MotionPrimitives';

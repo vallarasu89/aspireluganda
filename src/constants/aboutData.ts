@@ -24,7 +24,7 @@ import ndawulaJosephImg from '../assets/images/team/ndawula-joseph.jpg';
 import ndawulaSheilaImg from '../assets/images/team/ndawula-sheila.jpg';
 import tomMwanjeImg from '../assets/images/team/tom-mwanje.jpg';
 import wassajjaBrianImg from '../assets/images/team/wassajja-brian.jpg';
-import teamCyrilImg from '../assets/images/software-licensing/team-cyril.png';
+import teamCyrilImg from '../assets/images/software-licensing/team-avatar.png';
 import teamOscarImg from '../assets/images/software-licensing/team-oscar.png';
 
 import careersSupportIcon from '../assets/icons/about/careers-support.svg';

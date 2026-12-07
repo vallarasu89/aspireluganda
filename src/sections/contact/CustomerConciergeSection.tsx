@@ -1,17 +1,9 @@
 import { User } from 'lucide-react';
 import officerEmail from '../../assets/icons/contact/officer-email.svg';
 import officerPhone from '../../assets/icons/contact/officer-phone.svg';
-import officerCyril from '../../assets/images/contact/officer-cyril.png';
-import officerOscar from '../../assets/images/contact/officer-oscar.png';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { CONCIERGE_OFFICERS } from '../../constants/contactData';
 import { CONTACT_INFO } from '../../constants/navigation';
-import type { ConciergeOfficer } from '../../types/contact';
-
-const AVATAR_MAP: Record<ConciergeOfficer['avatarKey'], string> = {
-  cyril: officerCyril,
-  oscar: officerOscar,
-};
 
 export function CustomerConciergeSection() {
   return (

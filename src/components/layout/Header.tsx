@@ -11,7 +11,6 @@ import {
   X,
 } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
-import headerBadgeIcon from '../../assets/icons/header-badge.svg';
 import logoDark from '../../assets/images/logo-dark.png';
 import logoLight from '../../assets/images/logo-light.png';
 import { PRODUCT_LINES } from '../../constants/homeData';

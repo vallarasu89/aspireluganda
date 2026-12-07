@@ -1,14 +1,4 @@
 import hubContractInfoIcon from '../../assets/icons/procurement/hub-contract-info.svg';
-import mapDotChinaIcon from '../../assets/icons/procurement/map-dot-china.svg';
-import mapDotIndiaIcon from '../../assets/icons/procurement/map-dot-india.svg';
-import mapDotUkIcon from '../../assets/icons/procurement/map-dot-uk.svg';
-import mapDotUsaIcon from '../../assets/icons/procurement/map-dot-usa.svg';
-import mapHqInnerIcon from '../../assets/icons/procurement/map-hq-inner.svg';
-import mapHqOuterIcon from '../../assets/icons/procurement/map-hq-outer.svg';
-import mapRouteChinaIcon from '../../assets/icons/procurement/map-route-china.svg';
-import mapRouteIndiaIcon from '../../assets/icons/procurement/map-route-india.svg';
-import mapRouteUkIcon from '../../assets/icons/procurement/map-route-uk.svg';
-import mapRouteUsaIcon from '../../assets/icons/procurement/map-route-usa.svg';
 import { WORLD_COORDS, WORLD_LAND_PATH } from '../../constants/worldMapData';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { PROCUREMENT_SOURCING_HUBS } from '../../constants/procurementData';

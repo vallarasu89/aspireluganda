@@ -1,6 +1,3 @@
-import { useRef } from 'react';
-import sliderNextIcon from '../../assets/icons/procurement/slider-next.svg';
-import sliderPrevIcon from '../../assets/icons/procurement/slider-prev.svg';
 import makerereLogo from '../../assets/images/trusters/makerere.png';
 import nwscLogo from '../../assets/images/trusters/nwsc.png';
 import stanbicLogo from '../../assets/images/trusters/stanbic.png';
@@ -10,15 +7,6 @@ import { FadeInView } from '../../components/common/MotionPrimitives';
 import { PROCUREMENT_CLIENTS } from '../../constants/procurementData';
 
 export function TrustedClientsSliderSection() {
-  const trackRef = useRef<HTMLDivElement>(null);
-
-  const scrollByCard = (direction: 'prev' | 'next') => {
-    const el = trackRef.current;
-    if (!el) return;
-    const delta = direction === 'next' ? 240 : -240;
-    el.scrollBy({ left: delta, behavior: 'smooth' });
-  };
-
   return (
     <section
       id="clients"

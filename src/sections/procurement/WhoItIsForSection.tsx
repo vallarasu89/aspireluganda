@@ -87,7 +87,7 @@ export function WhoItIsForSection() {
               href="#get-a-quote"
               className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#e8c265] px-6 py-3 font-[var(--font-heading)] text-[14px] font-semibold text-[#161b2a] shadow-xs transition-colors hover:bg-[#dfb54d]"
             >
-              <span>{activeItem.ctaLabel}</span>
+              <span>Request a Quote</span>
               <ArrowRight size={15} aria-hidden="true" />
             </a>
           </FadeInView>
