@@ -1,3 +1,4 @@
+import { ScrollProgressBar } from '../../components/common/MotionPrimitives';
 import { Header } from '../../components/layout/Header';
 import { Footer } from '../../components/layout/Footer';
 import { ProcurementHeroSection } from '../../sections/procurement/ProcurementHeroSection';
@@ -13,7 +14,8 @@ import { ProcurementFaqSection } from '../../sections/procurement/ProcurementFaq
 export default function CorporateProcurement() {
   return (
     <div className="flex min-h-screen flex-col bg-[var(--color-background)]">
-      <Header />
+      <ScrollProgressBar />
+      <Header overlayHero />
       <main id="main-content" className="flex-1">
         <ProcurementHeroSection />
         <WhoItIsForSection />

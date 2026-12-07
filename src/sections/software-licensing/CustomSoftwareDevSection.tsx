@@ -1,9 +1,12 @@
 import devAccessIcon from '../../assets/icons/software-licensing/dev-access.svg';
 import devCloudIcon from '../../assets/icons/software-licensing/dev-cloud.svg';
 import customErpVisualImg from '../../assets/images/software-licensing/custom-erp-visual.png';
+import { Code2, Compass, PenTool, Rocket } from 'lucide-react';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { Button } from '../../components/ui/Button';
 import { CUSTOM_DEV_PHASES } from '../../constants/softwareLicensingData';
+
+const PHASE_ICONS = [Compass, PenTool, Code2, Rocket];
 
 export function CustomSoftwareDevSection() {
   return (
@@ -13,8 +16,8 @@ export function CustomSoftwareDevSection() {
       className="scroll-mt-36 bg-[var(--color-surface-alt)] py-10 lg:py-12"
     >
       <div className="mx-auto flex max-w-[var(--container-width)] flex-col gap-12 px-4 sm:px-8 lg:gap-14">
-        <FadeInView className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="flex max-w-[672px] flex-col gap-1.5">
+        <FadeInView className="mx-auto flex max-w-[672px] flex-col items-center gap-4 text-center">
+          <div className="flex flex-col items-center gap-1.5">
             <p className="font-[var(--font-body)] text-[12px] font-bold uppercase leading-[16px] tracking-[1.2px] text-[var(--color-primary)]">
               ENTERPRISE SOFTWARE SOLUTIONS
             </p>
@@ -30,49 +33,59 @@ export function CustomSoftwareDevSection() {
             </p>
           </div>
 
-          <Button href="#closing-cta" variant="primary" className="shrink-0 !px-6">
+          <Button href="#closing-cta" variant="primary" className="shrink-0 !rounded-full !px-6">
             Discuss a project
           </Button>
         </FadeInView>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {CUSTOM_DEV_PHASES.map((phase, index) => (
-            <FadeInView
-              key={phase.id}
-              delay={index * 0.06}
-              className="flex flex-col justify-between gap-6 rounded-[8px] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-xs)]"
-            >
-              <div className="flex flex-col gap-2">
-                <div className="mb-2 flex items-center justify-between">
-                  <span className="flex size-12 items-center justify-center rounded-[12px] bg-[var(--color-accent)] font-[var(--font-heading)] text-[16px] font-bold text-[var(--color-accent-text)] shadow-[var(--shadow-xs)]">
-                    {phase.step}
-                  </span>
-                  <span className="font-[var(--font-body)] text-[12px] font-semibold uppercase leading-[16px] tracking-[0.48px] text-[var(--color-muted)]">
-                    {phase.phaseLabel}
-                  </span>
-                </div>
+        <div className="relative mx-auto w-full max-w-[820px]">
+          <div
+            aria-hidden="true"
+            className="absolute bottom-6 left-5 top-6 w-[2px] bg-gradient-to-b from-[#112587] via-[#e8c265] to-[#112587]/30 sm:left-6"
+          />
 
-                <h3 className="font-[var(--font-heading)] text-[18px] font-semibold leading-[26px] text-[var(--color-ink-dark)]">
-                  {phase.title}
-                </h3>
+          <div className="flex flex-col gap-4">
+            {CUSTOM_DEV_PHASES.map((phase, index) => {
+              const Icon = PHASE_ICONS[index % PHASE_ICONS.length];
+              return (
+                <FadeInView
+                  key={phase.id}
+                  delay={index * 0.06}
+                  className="group relative flex items-start gap-4 pl-1 sm:gap-6"
+                >
+                  <div className="relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-[#112587] bg-white text-[#112587] shadow-xs transition-colors group-hover:bg-[#112587] group-hover:text-white sm:size-12">
+                    <Icon size={18} strokeWidth={1.9} aria-hidden="true" />
+                  </div>
 
-                <p className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-muted)]">
-                  {phase.description}
-                </p>
-              </div>
-
-              <div className="flex items-center gap-1.5 pt-2 font-[var(--font-body)] text-[12px] font-semibold leading-[16px] tracking-[0.48px] text-[var(--color-primary)]">
-                <img
-                  src={phase.icon}
-                  alt=""
-                  width={phase.iconWidth}
-                  height={phase.iconHeight}
-                  aria-hidden="true"
-                />
-                <span>{phase.footerLabel}</span>
-              </div>
-            </FadeInView>
-          ))}
+                  <div className="flex-1 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all duration-200 group-hover:border-[#112587]/35 group-hover:shadow-md">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <span className="rounded-full bg-[#eef1fb] px-2.5 py-0.5 font-[var(--font-body)] text-[11px] font-bold uppercase tracking-[0.6px] text-[#112587]">
+                          {phase.phaseLabel}
+                        </span>
+                        <h3 className="font-[var(--font-heading)] text-[18px] font-bold leading-[26px] text-[var(--color-ink-dark)] transition-colors group-hover:text-[#112587]">
+                          {phase.title}
+                        </h3>
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e8c265]/40 bg-[#e8c265]/15 px-3 py-0.5 font-[var(--font-body)] text-[11.5px] font-semibold text-[#7a5a0b]">
+                        <img
+                          src={phase.icon}
+                          alt=""
+                          width={phase.iconWidth}
+                          height={phase.iconHeight}
+                          aria-hidden="true"
+                        />
+                        <span>{phase.footerLabel}</span>
+                      </span>
+                    </div>
+                    <p className="mt-2 font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-muted)]">
+                      {phase.description}
+                    </p>
+                  </div>
+                </FadeInView>
+              );
+            })}
+          </div>
         </div>
 
         {/* Feature Visual Panel */}

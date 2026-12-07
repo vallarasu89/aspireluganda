@@ -226,7 +226,11 @@ export function HeroCarousel({
         </p>
 
         {(activePrimaryCta || activeSecondaryCta) && (
-          <div className="mt-5 flex w-full flex-wrap items-center gap-3 sm:mt-6 sm:w-auto sm:gap-3.5">
+          <div
+            className={`mt-5 flex w-full flex-wrap items-center gap-3 sm:mt-6 sm:w-auto sm:gap-3.5 ${
+              align === 'center' ? 'justify-center' : ''
+            }`}
+          >
             {activePrimaryCta && <HeroCtaLink cta={activePrimaryCta} variant="primary" />}
             {activeSecondaryCta && <HeroCtaLink cta={activeSecondaryCta} variant="secondary" />}
           </div>

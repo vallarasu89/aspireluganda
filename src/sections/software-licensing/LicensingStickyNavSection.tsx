@@ -32,8 +32,9 @@ export function LicensingStickyNavSection() {
       activeId={activeId}
       onSelect={setActiveId}
       invertActiveIcon
-      navClassName="sticky top-[100px] z-30 border-b border-[#e2e8f0] bg-white/95 py-3 shadow-[0_6px_24px_-16px_rgba(15,23,42,0.18)] backdrop-blur-md sm:top-[120px]"
-      containerClassName="mx-auto flex max-w-[var(--container-width)] items-center justify-between gap-4 overflow-x-auto px-4 sm:px-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      scrollableWithArrows
+      navClassName="border-b border-[#e2e8f0] bg-white/95 py-3 shadow-[0_6px_24px_-16px_rgba(15,23,42,0.18)] backdrop-blur-md"
+      containerClassName="mx-auto flex max-w-[var(--container-width)] items-center justify-between gap-2 px-4 sm:px-8"
       listClassName="inline-flex items-center gap-1 rounded-full border border-[#e2e8f0] bg-[#f8fafc] p-1"
       pillClassName="inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-1.5 font-[var(--font-heading)] text-[13px] font-semibold whitespace-nowrap transition-all duration-200"
       activePillClassName="bg-[#112587] text-white shadow-xs"

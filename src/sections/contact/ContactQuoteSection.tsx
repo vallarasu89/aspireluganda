@@ -104,9 +104,9 @@ export function ContactQuoteSection() {
           {/* Left 8/12: Quotation Form */}
           <FadeInView className="lg:col-span-8">
             <div className="rounded-[8px] border border-[#eaedff] bg-white p-6 shadow-[0_20px_25px_-5px_rgba(0,0,0,0.08),0_8px_10px_-6px_rgba(0,0,0,0.06)] sm:p-8">
-              <div className="flex flex-col gap-4 border-b border-[#eaedff] pb-6 sm:flex-row sm:items-start sm:justify-between">
+              <div className="flex flex-col items-center gap-3 border-b border-slate-100 pb-6 text-center">
                 <div>
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-semibold tracking-[0.6px] text-[#555b6e] uppercase">
+                  <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-semibold tracking-[0.6px] text-[#555b6e] uppercase">
                     <span>PROCUREMENT INQUIRIES</span>
                     <span className="text-[#cbd5e1]">•</span>
                     <span className="inline-flex items-center gap-1 font-medium normal-case tracking-[0.48px] text-[#1e8e5a]">

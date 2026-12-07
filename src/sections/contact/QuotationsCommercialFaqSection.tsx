@@ -46,7 +46,7 @@ export function QuotationsCommercialFaqSection() {
     <section
       id="quotations-faq"
       aria-labelledby="faq-terms-heading"
-      className="bg-[#f8f9fd] py-10 sm:py-16 lg:py-20"
+      className="bg-[#f8f9fd] py-6 lg:py-8"
     >
       <div className="mx-auto max-w-[1200px] px-3.5 sm:px-6 lg:px-8">
         {/* Top Legal Compliance Bar Card */}

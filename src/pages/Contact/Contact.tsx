@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { ScrollProgressBar } from '../../components/common/MotionPrimitives';
 import { Footer } from '../../components/layout/Footer';
 import { Header } from '../../components/layout/Header';
 import { ContactFaqSection } from '../../sections/contact/ContactFaqSection';
@@ -32,7 +33,8 @@ export function Contact() {
         Skip to main content
       </a>
 
-      <Header />
+      <ScrollProgressBar />
+      <Header overlayHero />
 
       <main id="main-content" className="flex-1">
         <ContactHeroSection />
