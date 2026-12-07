@@ -1,5 +1,5 @@
 import { ArrowRight, Phone } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import customErpVisualImg from '../../assets/images/software-licensing/custom-erp-visual-banner.jpg';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { Button } from '../../components/ui/Button';
 import { CONTACT_INFO } from '../../constants/navigation';
@@ -9,43 +9,53 @@ export function CustomSoftwareCtaSection() {
     <section
       id="project-enquiry"
       aria-labelledby="custom-software-cta-heading"
-      className="scroll-mt-32 bg-[var(--color-accent)] py-16 lg:py-24"
+      className="scroll-mt-24 border-b border-[#e2e8f0] bg-[#f8fafc] py-16 lg:py-20"
     >
       <div className="mx-auto max-w-[var(--container-width)] px-4 sm:px-8">
-        <FadeInView className="flex flex-col items-start justify-between gap-8 rounded-[8px] bg-white/25 p-6 shadow-[var(--shadow-sm)] backdrop-blur-[4px] sm:p-10 lg:flex-row lg:items-center lg:p-14">
-          <div className="flex max-w-[640px] flex-col gap-2">
-            <p className="font-[var(--font-body)] text-[12px] font-bold uppercase leading-[16px] tracking-[0.8px] text-[var(--color-accent-text)]">
+        <FadeInView
+          y={36}
+          scale={0.97}
+          duration={0.7}
+          className="relative overflow-hidden rounded-[20px] bg-[#0b1644] px-6 py-12 text-center text-white shadow-[0_20px_50px_-20px_rgba(11,22,68,0.5)] sm:px-12 lg:py-16"
+        >
+          <img
+            src={customErpVisualImg}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0f172a]/92 via-[#0b1644]/85 to-[#0f172a]/92"
+          />
+
+          <div className="relative z-10 mx-auto flex max-w-[660px] flex-col items-center">
+            <p className="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1.4px] text-[#e8c265]">
               PROJECT ENQUIRY DESK
             </p>
             <h2
               id="custom-software-cta-heading"
-              className="font-[var(--font-heading)] text-[28px] font-bold leading-[36px] tracking-[-0.36px] text-[var(--color-accent-text)] sm:text-[34px] sm:leading-[42px] lg:text-[36px] lg:leading-[44px]"
+              className="mt-2.5 font-[var(--font-heading)] text-[26px] font-bold leading-[1.2] tracking-[-0.02em] text-white sm:text-[34px]"
             >
               Let&apos;s Discuss Your Software Requirements
             </h2>
-            <p className="font-[var(--font-body)] text-[16px] leading-[26px] text-[var(--color-accent-text)]/90">
+            <p className="mt-3 font-[var(--font-body)] text-[15.5px] leading-[25px] text-[#e2e8f0]">
               Share your workflow, user roles, and reporting requirements with our Kampala team to
               scope a tailored database, HR, or sales management system.
             </p>
-          </div>
 
-          <div className="flex flex-wrap items-center gap-3.5 shrink-0">
-            <Link
-              to="/request-quote"
-              className="inline-flex h-[48px] items-center justify-center gap-2 rounded-[8px] bg-[var(--color-primary)] px-6 sm:px-8 font-[var(--font-heading)] text-[16px] font-normal leading-[24px] tracking-[0.16px] text-[var(--color-white)] shadow-[var(--shadow-md)] transition-all duration-200 hover:bg-[var(--color-primary-hover)] active:scale-[0.98]"
-            >
-              <span>Discuss Your Project</span>
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
+              <Button to="/request-quote" variant="accent" shape="pill">
+                <span>Discuss Your Project</span>
+                <ArrowRight size={16} aria-hidden="true" />
+              </Button>
 
-            <Button
-              href={CONTACT_INFO.phoneHref}
-              variant="glass"
-              className="!border-[var(--color-accent-text)]/20 !bg-white/40 !px-6 !text-[var(--color-accent-text)] hover:!bg-white/60"
-            >
-              <Phone size={15} aria-hidden="true" />
-              <span>{CONTACT_INFO.phone}</span>
-            </Button>
+              <Button href={CONTACT_INFO.phoneHref} variant="glass" shape="pill">
+                <Phone size={15} aria-hidden="true" />
+                <span>{CONTACT_INFO.phone}</span>
+              </Button>
+            </div>
           </div>
         </FadeInView>
       </div>

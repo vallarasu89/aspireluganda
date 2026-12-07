@@ -81,10 +81,10 @@ export function EngineeringBoqSection() {
     <section
       id="boq-fast-track"
       aria-labelledby="boq-fast-track-heading"
-      className="bg-[#f4f4fc] py-10 sm:py-14 lg:py-16"
+      className="scroll-mt-24 border-b border-[#e5e7eb] bg-[#f8f9fb]/90 py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-[1200px] px-3.5 sm:px-6 lg:px-8">
-        <FadeInView className="rounded-[16px] border border-[#e2e8f5] bg-white p-4 shadow-[0_8px_32px_rgba(17,37,135,0.06)] xs:p-5 sm:p-8 lg:p-11">
+      <div className="mx-auto max-w-[var(--container-width)] px-4 sm:px-8">
+        <FadeInView className="rounded-[18px] border border-[#e5e7eb] bg-white p-5 shadow-[0_14px_40px_-16px_rgba(15,23,42,0.1)] sm:p-8 lg:p-11">
           <div className="grid grid-cols-1 items-stretch gap-7 lg:grid-cols-12 lg:gap-10">
             {/* Left Info Column (5 cols) */}
             <div className="flex flex-col justify-between lg:col-span-5">

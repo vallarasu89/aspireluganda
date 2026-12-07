@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import portfolioAecFormaImg from '../../assets/images/construction/portfolio-aec-forma.jpg';
-import portfolioCadSoftwareImg from '../../assets/images/construction/portfolio-cad-software.jpg';
-import portfolioGeomaticsDronesImg from '../../assets/images/construction/portfolio-geomatics-drones.jpg';
-import portfolioPpeSafetyImg from '../../assets/images/construction/portfolio-ppe-safety.jpg';
-import portfolioCivilMaterialsImg from '../../assets/images/construction/portfolio-civil-materials.jpg';
+import portfolioAecFormaImg from '../../assets/images/engneering/portfolio-aec-forma.jpg';
+import portfolioCadSoftwareImg from '../../assets/images/engneering/portfolio-cad-software.jpg.jpg';
+import portfolioGeomaticsDronesImg from '../../assets/images/engneering/portfolio-geomatics-drones.jpg';
+import portfolioPpeSafetyImg from '../../assets/images/engneering/portfolio-ppe-safety.jpg';
+import portfolioCivilMaterialsImg from '../../assets/images/engneering/portfolio-civil-materials.jpg';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import {
   ProductPortfolioCard,
@@ -116,18 +116,21 @@ export function EngineeringPortfolioSection() {
     <section
       id="products-portfolio"
       aria-labelledby="portfolio-heading"
-      className="bg-[#ffffff] pt-10 pb-6 sm:pt-12 sm:pb-8 lg:pt-14 lg:pb-8"
+      className="border-b border-[#e5e7eb] bg-[#f8f9fb]/90 py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-[1200px] px-3.5 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[var(--container-width)] px-4 sm:px-8">
         {/* Section Header with Left Title and Right Filter Tabs */}
         <FadeInView className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="font-[var(--font-body)] text-[11px] font-bold uppercase tracking-[1.2px] text-[#2b4cc4] sm:text-[12px]">
-              SPECIALIZED PORTFOLIO
-            </p>
+            <div className="flex items-center gap-2.5">
+              <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
+              <span className="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1.4px] text-[#112587]">
+                SPECIALIZED PORTFOLIO
+              </span>
+            </div>
             <h2
               id="portfolio-heading"
-              className="mt-2 font-[var(--font-heading)] text-[26px] font-bold leading-tight text-[#0f2482] xs:text-[30px] sm:text-[34px] lg:text-[38px]"
+              className="mt-2.5 font-[var(--font-heading)] text-[30px] font-bold leading-[1.18] tracking-[-0.025em] text-[#161b2a] sm:text-[36px] lg:text-[40px]"
             >
               Products for engineering and
               <br className="hidden sm:inline" /> construction
@@ -135,7 +138,7 @@ export function EngineeringPortfolioSection() {
           </div>
 
           {/* Filter Tabs */}
-          <div className="grid w-full grid-cols-2 gap-1.5 rounded-[10px] bg-[#f2f4fc] p-1.5 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-2">
+          <div className="grid w-full grid-cols-2 gap-1.5 rounded-full border border-[#e5e7eb] bg-white p-1.5 shadow-xs sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-1.5">
             {TABS.map((tab) => {
               const isActive = activeTab === tab.id;
               return (
@@ -143,10 +146,10 @@ export function EngineeringPortfolioSection() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`rounded-[8px] px-3 py-2 text-center font-[var(--font-body)] text-[12px] font-semibold transition-all cursor-pointer sm:px-3.5 sm:text-[13px] ${
+                  className={`cursor-pointer rounded-full px-4 py-2 text-center font-[var(--font-body)] text-[12.5px] font-semibold transition-all sm:text-[13px] ${
                     isActive
-                      ? 'bg-[#0c1e68] text-white shadow-xs'
-                      : 'text-[#555b6e] hover:bg-white/80 hover:text-[#0f2482]'
+                      ? 'bg-[#112587] text-white shadow-xs'
+                      : 'text-[#4b5563] hover:bg-[#f3f5fc] hover:text-[#112587]'
                   }`}
                 >
                   {tab.label}

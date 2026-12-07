@@ -1,14 +1,15 @@
 import { BadgeCheck } from 'lucide-react';
-import polatYolLogo from '../../assets/images/construction/clients/client-polat-yol.png';
-import gulsanLogo from '../../assets/images/construction/clients/client-gulsan.png';
-import dottServicesLogo from '../../assets/images/construction/clients/client-dott-services.png';
-import nhccLogo from '../../assets/images/construction/clients/client-nhcc.png';
-import gauffLogo from '../../assets/images/construction/clients/client-gauff.png';
-import promeLogo from '../../assets/images/construction/clients/client-prome.png';
-import emiLogo from '../../assets/images/construction/clients/client-emi.png';
+import { useState } from 'react';
 import bujagaliLogo from '../../assets/images/construction/clients/client-bujagali.png';
+import dottServicesLogo from '../../assets/images/construction/clients/client-dott-services.png';
+import emiLogo from '../../assets/images/construction/clients/client-emi.png';
+import gauffLogo from '../../assets/images/construction/clients/client-gauff.png';
+import gulsanLogo from '../../assets/images/construction/clients/client-gulsan.png';
+import nhccLogo from '../../assets/images/construction/clients/client-nhcc.png';
+import polatYolLogo from '../../assets/images/construction/clients/client-polat-yol.png';
+import promeLogo from '../../assets/images/construction/clients/client-prome.png';
 import { FadeInView } from '../../components/common/MotionPrimitives';
-import { ClientPartnerCard } from '../../components/common/ClientPartnerCard';
+import OrbitImages from '../../components/common/OrbitImages';
 
 const CLIENTS = [
   {
@@ -62,68 +63,105 @@ const CLIENTS = [
 ];
 
 export function EngineeringClientsSection() {
+  const [selectedClientIdx, setSelectedClientIdx] = useState<number | null>(null);
+  const selectedClient = selectedClientIdx !== null ? CLIENTS[selectedClientIdx] : null;
+
+  const orbitItems = CLIENTS.map((client) => ({
+    src: client.logo,
+    alt: `${client.name} — ${client.subtitle}`,
+  }));
+
   return (
     <section
       id="clients"
       aria-labelledby="clients-heading"
-      className="bg-[#f4f5fc] pt-6 pb-12 sm:pt-8 sm:pb-14 lg:pt-8 lg:pb-16"
+      className="overflow-hidden border-b border-[#e5e7eb] bg-[#f8f9fb]/90 py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-[1200px] px-3.5 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <FadeInView className="mx-auto max-w-[740px] text-center">
-          <p className="font-[var(--font-body)] text-[11px] font-bold uppercase tracking-[1.2px] text-[#2b4cc4] sm:text-[12px]">
-            RECOGNIZED INDUSTRY TRACK RECORD
-          </p>
+      <div className="mx-auto flex max-w-[var(--container-width)] flex-col gap-10 px-4 sm:px-8">
+        <FadeInView className="mx-auto flex max-w-[700px] flex-col items-center text-center">
+          <div className="flex items-center justify-center gap-2.5">
+            <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
+            <p className="font-[var(--font-body)] text-[11.5px] font-bold uppercase leading-[16px] tracking-[1.4px] text-[#112587]">
+              RECOGNIZED INDUSTRY TRACK RECORD
+            </p>
+            <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
+          </div>
           <h2
             id="clients-heading"
-            className="mt-2.5 font-[var(--font-heading)] text-[26px] font-bold leading-tight text-[#0f2482] xs:text-[30px] sm:text-[34px] lg:text-[38px]"
+            className="mt-2.5 font-[var(--font-heading)] text-[30px] font-bold leading-[1.18] tracking-[-0.025em] text-[#161b2a] sm:text-[36px] lg:text-[40px]"
           >
             Trusted by contractors and engineering consultants
           </h2>
-          <p className="mt-3 font-[var(--font-body)] text-[14px] leading-[24px] text-[#555b6e] sm:text-[15px]">
-            Approved client partners rely on Aspirel for high-value tenders, turnkey civil ventures,
-            and mission-critical engineering operations across Uganda.
+          <p className="mt-3 font-[var(--font-body)] text-[15.5px] leading-[25px] text-[#4b5563]">
+            Approved client partners rely on Aspirel for high-value tenders, turnkey civil
+            ventures, and mission-critical engineering operations across Uganda.
           </p>
         </FadeInView>
 
-        {/* 8 Client Cards Grid (4 cols x 2 rows on desktop, 2 cols on mobile) */}
-        <div className="mt-8 grid grid-cols-2 gap-2.5 xs:gap-3.5 sm:mt-10 sm:gap-4 md:grid-cols-4 md:gap-5 lg:gap-6">
-          {CLIENTS.map((client, index) => (
-            <ClientPartnerCard
-              key={client.id}
-              logo={client.logo}
-              name={client.name}
-              subtitle={client.subtitle}
-              delay={index * 0.05}
-              className="!px-2.5 !py-4 xs:!px-3.5 sm:!px-4 sm:!py-6"
-            />
-          ))}
+        {/* Interactive 3D Orbit Client Logo Showcase */}
+        <div className="mx-auto w-full max-w-[1040px] py-2">
+          <OrbitImages
+            images={orbitItems}
+            shape="ellipse"
+            baseWidth={1200}
+            radiusX={480}
+            radiusY={155}
+            rotation={-6}
+            duration={32}
+            itemSize={128}
+            itemRadius={16}
+            depth={0.55}
+            shadow={0.28}
+            hoverScale={1.1}
+            hoverSpeed={0.2}
+            showPath
+            pathColor="rgba(17, 37, 135, 0.22)"
+            pathWidth={2}
+            pathDash={6}
+            className="clients-orbit"
+            onItemClick={(idx) => setSelectedClientIdx(idx)}
+            centerContent={
+              <div className="rounded-[16px] border border-[#112587]/15 bg-white/95 px-6 py-4 text-center shadow-[0_14px_34px_-14px_rgba(17,37,135,0.2)] backdrop-blur-sm">
+                <p className="font-[var(--font-body)] text-[10.5px] font-bold uppercase tracking-[1.3px] text-[#112587]">
+                  {selectedClient ? 'ACTIVE CLIENT PARTNER' : '8+ APPROVED PARTNERS'}
+                </p>
+                <p className="mt-1 font-[var(--font-heading)] text-[18px] font-bold text-[#161b2a] sm:text-[20px]">
+                  {selectedClient ? selectedClient.name : 'Uganda & East Africa'}
+                </p>
+                <p className="mt-0.5 font-[var(--font-body)] text-[12px] text-[#64748b]">
+                  {selectedClient
+                    ? selectedClient.subtitle
+                    : 'Drag or click any partner logo'}
+                </p>
+              </div>
+            }
+          />
         </div>
 
-        {/* Bottom Compliance & Supplier Registration Banner */}
-        <FadeInView delay={0.3} className="mt-8 sm:mt-10">
-          <div className="flex flex-col gap-4 rounded-[14px] border border-[#d6def7] bg-[#eaedff] p-4.5 shadow-xs sm:p-6 md:flex-row md:items-center md:justify-between">
-            {/* Left: Badge Icon & Registration Details */}
-            <div className="flex items-start gap-3 xs:items-center sm:gap-4">
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-[#112587] text-white shadow-xs sm:size-11">
-                <BadgeCheck className="size-5 sm:size-6" strokeWidth={2.2} />
+        {/* Compact Institutional Compliance Strip */}
+        <FadeInView delay={0.12}>
+          <div className="flex flex-col justify-between gap-4 rounded-[14px] border border-[#e5e7eb] bg-white px-5 py-4 shadow-[0_6px_20px_-10px_rgba(15,23,42,0.08)] sm:px-6 md:flex-row md:items-center">
+            <div className="flex items-center gap-3.5">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-[#112587]/8 text-[#112587]">
+                <BadgeCheck size={20} strokeWidth={2.2} aria-hidden="true" />
               </div>
-
               <div>
-                <h3 className="font-[var(--font-heading)] text-[14px] font-bold text-[#0f2482] sm:text-[15.5px]">
+                <h3 className="font-[var(--font-heading)] text-[14.5px] font-bold text-[#161b2a]">
                   Registered Public &amp; Private Sector Supplier
                 </h3>
-                <p className="mt-0.5 font-[var(--font-body)] text-[12px] leading-[18px] text-[#555b6e] sm:text-[12.5px]">
-                  Compliant with Uganda National Bureau of Standards (UNBS), PPDA registration, and
-                  formal URA e-Tax e-Receipt systems.
+                <p className="font-[var(--font-body)] text-[12.5px] text-[#4b5563]">
+                  UNBS compliant · PPDA registered · Formal URA e-Tax e-Receipt systems
                 </p>
               </div>
             </div>
 
-            {/* Right: Institutional Tax & Incorporation Numbers */}
-            <div className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-[#d0d9f5] pt-3 font-[var(--font-heading)] text-[12px] font-bold text-[#0f2482] md:border-t-0 md:pt-0 sm:text-[13px] lg:gap-6">
-              <span>TIN: 1002634611</span>
-              <span>Inc. No: 96353</span>
+            <div className="flex flex-wrap items-center gap-2.5 border-t border-[#e5e7eb] pt-3 md:border-t-0 md:pt-0">
+              <span className="rounded-full border border-[#112587]/15 bg-[#f8f9fb] px-3 py-1 font-[var(--font-heading)] text-[12px] font-bold text-[#112587]">
+                TIN: 1002634611
+              </span>
+              <span className="rounded-full border border-[#112587]/15 bg-[#f8f9fb] px-3 py-1 font-[var(--font-heading)] text-[12px] font-bold text-[#112587]">
+                Inc. No: 96353
+              </span>
             </div>
           </div>
         </FadeInView>

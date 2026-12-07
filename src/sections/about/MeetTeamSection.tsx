@@ -1,4 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { UserRound } from 'lucide-react';
 import { useState } from 'react';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { TEAM_DEPARTMENTS } from '../../constants/aboutData';
@@ -155,15 +156,16 @@ export function MeetTeamSection() {
                         }`}
                       >
                         <div className="flex items-start gap-4">
-                          <img
-                            src={member.photo}
-                            alt={`${member.name} — ${member.role}`}
-                            className={`size-20 shrink-0 rounded-[10px] object-cover object-top ${
+                          <div
+                            aria-hidden="true"
+                            className={`flex size-14 shrink-0 items-center justify-center rounded-[12px] ${
                               isDark
-                                ? 'ring-2 ring-[#e8c265]/40'
-                                : 'border border-[#e5e7eb] ring-2 ring-[#112587]/15'
+                                ? 'bg-[#e8c265]/15 text-[#e8c265] ring-1 ring-[#e8c265]/30'
+                                : 'bg-[#112587]/8 text-[#112587] ring-1 ring-[#112587]/15'
                             }`}
-                          />
+                          >
+                            <UserRound size={26} strokeWidth={1.8} />
+                          </div>
                           <div className="min-w-0">
                             <p
                               className={`font-[var(--font-body)] text-[11px] font-bold uppercase tracking-[1.3px] ${
@@ -250,11 +252,12 @@ export function MeetTeamSection() {
                           memberIdx % 2 === 0 ? 'sm:border-r sm:border-[#e5e7eb]' : ''
                         }`}
                       >
-                        <img
-                          src={member.photo}
-                          alt={`${member.name} — ${member.role}`}
-                          className="size-16 shrink-0 rounded-[10px] border border-[#e5e7eb] object-cover object-top"
-                        />
+                        <div
+                          aria-hidden="true"
+                          className="flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-[#112587]/8 text-[#112587] transition-colors duration-300 group-hover:bg-[#112587] group-hover:text-white"
+                        >
+                          <UserRound size={20} strokeWidth={1.9} />
+                        </div>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-baseline justify-between gap-2">
                             <h4 className="font-[var(--font-heading)] text-[16.5px] font-bold text-[#161b2a] transition-colors group-hover:text-[#112587]">

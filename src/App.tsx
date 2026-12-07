@@ -13,6 +13,9 @@ const About = lazy(() => import('./pages/About/About'));
 const ConstructionInfrastructure = lazy(
   () => import('./pages/ConstructionInfrastructure/ConstructionInfrastructure'),
 );
+const EngineeringConstruction = lazy(
+  () => import('./pages/EngineeringConstruction/EngineeringConstruction'),
+);
 const CorporateProcurement = lazy(
   () => import('./pages/CorporateProcurement/CorporateProcurement'),
 );
@@ -70,11 +73,11 @@ export default function App() {
             />
             <Route
               path="/engineering-construction"
-              element={<ConstructionInfrastructure />}
+              element={<EngineeringConstruction />}
             />
             <Route
               path="/industries/engineering-construction"
-              element={<ConstructionInfrastructure />}
+              element={<EngineeringConstruction />}
             />
             <Route
               path="/corporate-procurement"

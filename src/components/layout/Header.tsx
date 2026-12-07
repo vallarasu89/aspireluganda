@@ -59,6 +59,8 @@ export function Header({ overlayHero = false }: HeaderProps = {}) {
     overlayHero ||
     pathname === '/about' ||
     pathname === '/construction-infrastructure' ||
+    pathname === '/engineering-construction' ||
+    pathname === '/industries/engineering-construction' ||
     pathname === '/industrial-supplies' ||
     pathname === '/office-home-event';
   const isTransparent = hasTransparentHero && !isScrolled && !searchOpen && !mobileMenuOpen;

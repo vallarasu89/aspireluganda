@@ -6,7 +6,7 @@ import { FadeInView } from '../../components/common/MotionPrimitives';
 import { INDUSTRIES_LIST } from '../../constants/homeData';
 
 const INDUSTRY_ROUTE_MAP: Record<string, string> = {
-  'engineering-construction': '/construction-infrastructure',
+  'engineering-construction': '/engineering-construction',
   'government-public-sector': '/corporate-procurement',
   'manufacturing-assembly': '/industrial-supplies',
   'corporate-ngo': '/office-home-event',

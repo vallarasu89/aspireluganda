@@ -1,4 +1,5 @@
 import { FaqAccordion, type FaqItem } from '../../components/common/FaqAccordion';
+import { FadeInView } from '../../components/common/MotionPrimitives';
 
 const ENGINEERING_FAQ_ITEMS: FaqItem[] = [
   {
@@ -31,19 +32,33 @@ export function EngineeringFaqSection() {
   return (
     <section
       id="engineering-faq"
-      aria-label="Frequently asked questions"
-      className="bg-[#faf8ff] py-10 sm:py-14 lg:py-16"
+      aria-labelledby="engineering-faq-heading"
+      className="border-b border-[#e5e7eb] bg-white/90 py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-[1200px] px-3.5 sm:px-6 lg:px-8">
-        <FaqAccordion
-          items={ENGINEERING_FAQ_ITEMS}
-          eyebrow="CLEAR ANSWERS FOR ESTIMATORS & DIRECTORS"
-          title="Frequently asked questions"
-          subtitle="Key procurement, software deployment, and fulfillment insights for engineering teams in Uganda."
-          maxWidthClass="max-w-[820px]"
-          titleClassName="mt-2 font-[var(--font-heading)] text-[26px] font-bold leading-tight text-[#161b2a] xs:text-[28px] sm:text-[34px] lg:text-[36px]"
-          questionClassName="font-[var(--font-heading)] text-[14px] font-bold leading-[20px] text-[#161b2a] sm:text-[15px] sm:leading-[22px]"
-        />
+      <div className="mx-auto max-w-[896px] px-4 sm:px-8">
+        <FadeInView className="mx-auto flex max-w-[680px] flex-col items-center text-center">
+          <div className="flex items-center justify-center gap-2.5">
+            <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
+            <span className="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1.4px] text-[#112587]">
+              ENGINEERING PROCUREMENT FAQ
+            </span>
+            <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
+          </div>
+          <h2
+            id="engineering-faq-heading"
+            className="mt-2.5 font-[var(--font-heading)] text-[30px] font-bold leading-[1.18] tracking-[-0.025em] text-[#161b2a] sm:text-[36px] lg:text-[40px]"
+          >
+            Frequently asked questions
+          </h2>
+          <p className="mt-3 font-[var(--font-body)] text-[16px] leading-[27px] text-[#4b5563]">
+            Key details on software licensing, onboarding training, BOQ consolidation, and upcountry
+            site deliveries.
+          </p>
+        </FadeInView>
+
+        <div className="mt-10">
+          <FaqAccordion items={ENGINEERING_FAQ_ITEMS} />
+        </div>
       </div>
     </section>
   );
