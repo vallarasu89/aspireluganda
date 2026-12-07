@@ -23,6 +23,7 @@ const SOLUTION_ROUTES: Record<string, string> = {
 
 const INDUSTRY_ROUTES: Record<string, string> = {
   'Engineering & Construction': '/engineering-construction',
+  'Manufacturing & Assembly': '/manufacturing-assembly',
   'Software Licensing & Support': '/software-licensing',
 };
 
@@ -230,13 +231,13 @@ export function Footer() {
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-6">
             {FOOTER_LEGAL_LINKS.map((link) => (
-              <a
+              <Link
                 key={link.label}
-                href={link.href}
+                to={link.href}
                 className="font-[var(--font-body)] text-[12.5px] leading-[20px] text-[#94a3b8] transition-colors hover:text-white sm:text-[13.5px] sm:leading-[22px]"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </div>
         </div>

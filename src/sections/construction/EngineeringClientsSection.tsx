@@ -75,7 +75,7 @@ export function EngineeringClientsSection() {
     <section
       id="clients"
       aria-labelledby="clients-heading"
-      className="overflow-hidden border-b border-[#e5e7eb] bg-[#f8f9fb]/90 py-20 lg:py-24"
+      className="overflow-hidden border-b border-[#e5e7eb] bg-[#eef2f9]/85 py-20 lg:py-24"
     >
       <div className="mx-auto flex max-w-[var(--container-width)] flex-col gap-10 px-4 sm:px-8">
         <FadeInView className="mx-auto flex max-w-[700px] flex-col items-center text-center">
@@ -99,20 +99,20 @@ export function EngineeringClientsSection() {
         </FadeInView>
 
         {/* Interactive 3D Orbit Client Logo Showcase */}
-        <div className="mx-auto w-full max-w-[1040px] py-2">
+        <div className="mx-auto w-full max-w-[1160px] py-2">
           <OrbitImages
             images={orbitItems}
             shape="ellipse"
             baseWidth={1200}
-            radiusX={480}
-            radiusY={155}
+            radiusX={485}
+            radiusY={185}
             rotation={-6}
             duration={32}
-            itemSize={128}
-            itemRadius={16}
-            depth={0.55}
-            shadow={0.28}
-            hoverScale={1.1}
+            itemSize={118}
+            itemRadius={0}
+            depth={0.25}
+            shadow={0}
+            hoverScale={1.06}
             hoverSpeed={0.2}
             showPath
             pathColor="rgba(17, 37, 135, 0.22)"
@@ -121,17 +121,17 @@ export function EngineeringClientsSection() {
             className="clients-orbit"
             onItemClick={(idx) => setSelectedClientIdx(idx)}
             centerContent={
-              <div className="rounded-[16px] border border-[#112587]/15 bg-white/95 px-6 py-4 text-center shadow-[0_14px_34px_-14px_rgba(17,37,135,0.2)] backdrop-blur-sm">
-                <p className="font-[var(--font-body)] text-[10.5px] font-bold uppercase tracking-[1.3px] text-[#112587]">
+              <div className="px-4 py-2 text-center">
+                <p className="font-[var(--font-body)] text-[11px] font-bold uppercase tracking-[1.4px] text-[#112587]">
                   {selectedClient ? 'ACTIVE CLIENT PARTNER' : '8+ APPROVED PARTNERS'}
                 </p>
-                <p className="mt-1 font-[var(--font-heading)] text-[18px] font-bold text-[#161b2a] sm:text-[20px]">
+                <p className="mt-1 font-[var(--font-heading)] text-[20px] font-bold text-[#161b2a] sm:text-[24px]">
                   {selectedClient ? selectedClient.name : 'Uganda & East Africa'}
                 </p>
-                <p className="mt-0.5 font-[var(--font-body)] text-[12px] text-[#64748b]">
+                <p className="mt-0.5 font-[var(--font-body)] text-[12.5px] text-[#4b5563]">
                   {selectedClient
                     ? selectedClient.subtitle
-                    : 'Drag or click any partner logo'}
+                    : 'Click any logo to inspect'}
                 </p>
               </div>
             }

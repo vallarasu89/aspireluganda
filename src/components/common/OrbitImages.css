@@ -89,15 +89,20 @@
   pointer-events: auto;
 }
 
-/* Logo-card variant for partner/client logos */
+/* Logo-only variant for partner/client logos without card containers */
 .clients-orbit .orbit-item-inner {
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  padding: 12px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+  padding: 0;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .clients-orbit .orbit-image {
   object-fit: contain;
+  image-rendering: -webkit-optimize-contrast;
 }
 
 @media (prefers-reduced-motion: reduce) {

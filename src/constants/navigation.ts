@@ -39,7 +39,7 @@ export const FOOTER_INDUSTRIES: string[] = [
 ];
 
 export const FOOTER_LEGAL_LINKS: NavLinkItem[] = [
-  { label: 'Terms of Procurement', href: '#faq' },
-  { label: 'Compliance & Ethics', href: '#who-we-are' },
-  { label: 'Privacy Policy', href: '#faq' },
+  { label: 'Terms of Procurement', href: '/terms-of-use' },
+  { label: 'Compliance & Ethics', href: '/legal' },
+  { label: 'Privacy Policy', href: '/privacy-policy' },
 ];

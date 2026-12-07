@@ -7,10 +7,10 @@ import { INDUSTRIES_LIST } from '../../constants/homeData';
 
 const INDUSTRY_ROUTE_MAP: Record<string, string> = {
   'engineering-construction': '/engineering-construction',
-  'government-public-sector': '/corporate-procurement',
-  'manufacturing-assembly': '/industrial-supplies',
-  'corporate-ngo': '/office-home-event',
-  'oil-gas-energy': '/security-communications',
+  'government-public-sector': '/government-public-sector',
+  'manufacturing-assembly': '/manufacturing-assembly',
+  'corporate-ngo': '/corporate-ngo',
+  'oil-gas-energy': '/oil-gas-energy',
   'importers-traders': '/corporate-procurement',
 };
 

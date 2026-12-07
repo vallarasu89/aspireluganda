@@ -19,9 +19,21 @@ const EngineeringConstruction = lazy(
 const CorporateProcurement = lazy(
   () => import('./pages/CorporateProcurement/CorporateProcurement'),
 );
+const CorporateNgo = lazy(() => import('./pages/CorporateNgo/CorporateNgo'));
+const GovernmentPublicSector = lazy(
+  () => import('./pages/GovernmentPublicSector/GovernmentPublicSector'),
+);
+const OilGasEnergy = lazy(
+  () => import('./pages/OilGasEnergy/OilGasEnergy'),
+);
+const Clients = lazy(() => import('./pages/Clients/Clients'));
+const Legal = lazy(() => import('./pages/Legal/Legal'));
 const Contact = lazy(() => import('./pages/Contact/Contact'));
 const IndustrialSupplies = lazy(
   () => import('./pages/IndustrialSupplies/IndustrialSupplies'),
+);
+const ManufacturingAssembly = lazy(
+  () => import('./pages/ManufacturingAssembly/ManufacturingAssembly'),
 );
 const OfficeEventSupplies = lazy(
   () => import('./pages/OfficeEventSupplies/OfficeEventSupplies'),
@@ -83,9 +95,35 @@ export default function App() {
               path="/corporate-procurement"
               element={<CorporateProcurement />}
             />
+            <Route path="/corporate-ngo" element={<CorporateNgo />} />
+            <Route path="/industries/corporate-ngo" element={<CorporateNgo />} />
+            <Route
+              path="/government-public-sector"
+              element={<GovernmentPublicSector />}
+            />
+            <Route
+              path="/industries/government-public-sector"
+              element={<GovernmentPublicSector />}
+            />
+            <Route path="/oil-gas-energy" element={<OilGasEnergy />} />
+            <Route path="/industries/oil-gas-energy" element={<OilGasEnergy />} />
+            <Route path="/clients" element={<Clients />} />
+            <Route path="/about/clients" element={<Clients />} />
+            <Route path="/legal" element={<Legal />} />
+            <Route path="/privacy-policy" element={<Legal />} />
+            <Route path="/cookie-policy" element={<Legal />} />
+            <Route path="/terms-of-use" element={<Legal />} />
             <Route
               path="/industrial-supplies"
               element={<IndustrialSupplies />}
+            />
+            <Route
+              path="/manufacturing-assembly"
+              element={<ManufacturingAssembly />}
+            />
+            <Route
+              path="/industries/manufacturing-assembly"
+              element={<ManufacturingAssembly />}
             />
             <Route
               path="/office-home-event"

@@ -149,12 +149,12 @@ export const MEGA_MENUS: MegaMenuConfig[] = [
           {
             label: 'Government & Public Sector',
             description: 'PPDA-compliant tenders, URA e-invoicing & ministry IT deployments.',
-            href: '/corporate-procurement',
+            href: '/government-public-sector',
           },
           {
             label: 'Manufacturing & Assembly',
             description: 'Industrial tooling, electrical switchgear, PDMC & plant safety.',
-            href: '/industrial-supplies',
+            href: '/manufacturing-assembly',
           },
         ],
       },
@@ -164,12 +164,12 @@ export const MEGA_MENUS: MegaMenuConfig[] = [
           {
             label: 'Corporate & NGO Missions',
             description: 'Office fit-outs, satellite comms, laptops & humanitarian logistics.',
-            href: '/office-home-event',
+            href: '/corporate-ngo',
           },
           {
             label: 'Oil, Gas & Energy Operations',
             description: 'ATEX safety, flow instrumentation, heavy cabling & security telemetry.',
-            href: '/security-communications',
+            href: '/oil-gas-energy',
           },
           {
             label: 'Importers & Regional Traders',

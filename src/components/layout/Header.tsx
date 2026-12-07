@@ -61,7 +61,21 @@ export function Header({ overlayHero = false }: HeaderProps = {}) {
     pathname === '/construction-infrastructure' ||
     pathname === '/engineering-construction' ||
     pathname === '/industries/engineering-construction' ||
+    pathname === '/manufacturing-assembly' ||
+    pathname === '/industries/manufacturing-assembly' ||
     pathname === '/industrial-supplies' ||
+    pathname === '/corporate-ngo' ||
+    pathname === '/industries/corporate-ngo' ||
+    pathname === '/government-public-sector' ||
+    pathname === '/industries/government-public-sector' ||
+    pathname === '/oil-gas-energy' ||
+    pathname === '/industries/oil-gas-energy' ||
+    pathname === '/clients' ||
+    pathname === '/about/clients' ||
+    pathname === '/legal' ||
+    pathname === '/privacy-policy' ||
+    pathname === '/cookie-policy' ||
+    pathname === '/terms-of-use' ||
     pathname === '/office-home-event';
   const isTransparent = hasTransparentHero && !isScrolled && !searchOpen && !mobileMenuOpen;
 
