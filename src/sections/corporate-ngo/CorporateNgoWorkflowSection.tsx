@@ -55,29 +55,36 @@ export function CorporateNgoWorkflowSection() {
           </p>
         </FadeInView>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {WORKFLOW_STEPS.map((item, index) => (
-            <MotionCard
-              key={item.step}
-              delay={index * 0.07}
-              hoverY={-5}
-              className="group relative flex flex-col gap-3.5 overflow-hidden rounded-[14px] border border-white/10 bg-white/[0.04] p-6 backdrop-blur-xs transition-colors duration-300 hover:border-[#e8c265]/50 hover:bg-white/[0.08]"
-            >
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#e8c265] to-[#112587] transition-transform duration-300 ease-out group-hover:scale-x-100"
-              />
-              <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-[#e8c265]/15 font-[var(--font-heading)] text-[15px] font-bold text-[#e8c265] transition-colors duration-300 group-hover:bg-[#e8c265] group-hover:text-[#0f172a]">
-                {item.step}
-              </span>
-              <h3 className="font-[var(--font-heading)] text-[18px] font-bold leading-[26px] text-white">
-                {item.title}
-              </h3>
-              <p className="font-[var(--font-body)] text-[14px] leading-[22px] text-[#cbd5e1]">
-                {item.description}
-              </p>
-            </MotionCard>
-          ))}
+        <div className="relative mt-4">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-0 right-0 top-7 hidden border-t border-dashed border-[#e8c265]/35 lg:block"
+          />
+
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {WORKFLOW_STEPS.map((item, index) => (
+              <MotionCard
+                key={item.step}
+                delay={index * 0.07}
+                hoverY={-4}
+                className="group relative flex h-full flex-col items-start"
+              >
+                <span className="relative z-10 flex size-14 shrink-0 items-center justify-center rounded-full border-2 border-[#e8c265] bg-[#0f172a] font-[var(--font-heading)] text-[16px] font-bold text-[#e8c265] shadow-[0_0_20px_rgba(232,194,101,0.2)] transition-all duration-300 group-hover:bg-[#e8c265] group-hover:text-[#0f172a]">
+                  {item.step}
+                </span>
+
+                <div className="mt-5 flex w-full flex-1 flex-col rounded-[14px] border border-white/10 bg-white/[0.04] p-6 backdrop-blur-sm transition-all duration-300 group-hover:border-[#e8c265]/45 group-hover:bg-white/[0.08]">
+                  <span aria-hidden="true" className="mb-3 h-[2px] w-8 bg-[#e8c265]" />
+                  <h3 className="font-[var(--font-heading)] text-[18px] font-bold leading-[25px] text-white">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 font-[var(--font-body)] text-[14px] leading-[22px] text-[#cbd5e1]">
+                    {item.description}
+                  </p>
+                </div>
+              </MotionCard>
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -25,8 +25,8 @@ export function OilGasServicesSection() {
       className="border-b border-[#e5e7eb] bg-[#f4f5fc] py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[var(--container-width)] px-4 sm:px-8">
-        <FadeInView className="max-w-[672px]">
-          <div className="flex items-center gap-2.5">
+        <FadeInView className="mx-auto max-w-[672px] text-center">
+          <div className="flex items-center justify-center gap-2.5">
             <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
             <p className="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1.4px] text-[#112587]">
               INSTITUTIONAL RELIABILITY

@@ -10,7 +10,7 @@ export function OilGasHeroSection() {
     <section
       id="hero"
       aria-labelledby="oil-gas-hero-heading"
-      className="relative flex h-[100svh] min-h-[480px] w-full flex-col justify-end overflow-hidden bg-[#0f172a] text-white"
+      className="relative flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-[#0f172a] text-white"
     >
       {/* Full-Bleed Hero Image */}
       <motion.img
@@ -37,7 +37,7 @@ export function OilGasHeroSection() {
       />
 
       {/* Centered Hero Content */}
-      <div className="relative z-10 mx-auto my-auto w-full max-w-[var(--container-width)] px-4 pb-16 pt-24 sm:px-8 lg:pb-20 lg:pt-28">
+      <div className="relative z-10 mx-auto my-auto w-full max-w-[var(--container-width)] px-4 pb-12 pt-32 sm:px-8 sm:pt-36 lg:pb-16 lg:pt-40">
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}

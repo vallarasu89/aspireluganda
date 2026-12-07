@@ -86,9 +86,9 @@ export function OilGasProductsSection() {
       className="border-b border-[#e5e7eb] bg-white py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[var(--container-width)] px-4 sm:px-8">
-        <FadeInView className="flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-end">
-          <div className="max-w-[672px]">
-            <div className="flex items-center gap-2.5">
+        <FadeInView className="flex flex-col items-center gap-4 text-center">
+          <div className="mx-auto max-w-[672px]">
+            <div className="flex items-center justify-center gap-2.5">
               <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
               <p className="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1.4px] text-[#112587]">
                 CERTIFIED SPECIFICATIONS

@@ -112,21 +112,21 @@ export function OilGasRfqSection() {
     <section
       id="sector-rfq"
       aria-labelledby="oil-gas-rfq-heading"
-      className="relative overflow-hidden bg-white py-20 lg:py-24"
+      className="relative overflow-hidden border-b border-[#e5e7eb] bg-[#f8f9fb] py-16 lg:py-24"
     >
       <div className="mx-auto max-w-[var(--container-width)] px-4 sm:px-8">
-        <div className="grid grid-cols-1 gap-8 overflow-hidden rounded-[20px] border border-[#e5e7eb] bg-[#f8fafc] shadow-lg lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-stretch overflow-hidden rounded-[8px] border border-[#e5e7eb] bg-white lg:grid-cols-12">
           {/* Left Context Column with Hero Backdrop */}
-          <div className="relative flex flex-col justify-between overflow-hidden bg-[#112587] p-8 text-white sm:p-10 lg:col-span-5">
+          <div className="relative flex flex-col justify-between overflow-hidden bg-[#0f172a] p-8 text-white sm:p-10 lg:col-span-5 lg:p-12">
             <img
               src={heroOilGasImg}
               alt=""
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20 mix-blend-luminosity"
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#0f172a]/95 via-[#112587]/90 to-[#112587]/80"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0f172a]/92 via-[#0f172a]/80 to-[#0f172a]/65"
             />
 
             <div className="relative z-10">

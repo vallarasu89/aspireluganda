@@ -69,16 +69,16 @@ export function CorporateNgoServicesSection() {
                 key={service.id}
                 delay={index * 0.08}
                 hoverY={-5}
-                className="group relative flex flex-col justify-between gap-6 overflow-hidden rounded-[16px] border border-[#e5e7eb] bg-[#f8f9fb] p-7 shadow-[0_8px_24px_-10px_rgba(15,23,42,0.08)] transition-colors duration-300 hover:border-[#112587]/40 hover:bg-white hover:shadow-[0_22px_42px_-16px_rgba(17,37,135,0.2)] sm:p-8"
+                className="group flex flex-col justify-between rounded-[16px] border border-[#e5e7eb] border-t-4 border-t-[#e8c265] bg-[#f8f9fd] p-7 shadow-xs transition-all duration-300 hover:border-t-[#112587] hover:bg-white hover:shadow-md sm:p-8"
               >
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#112587] to-[#e8c265] transition-transform duration-300 ease-out group-hover:scale-x-100"
-                />
-
                 <div>
-                  <div className="flex size-12 shrink-0 items-center justify-center rounded-[12px] bg-[#112587] text-white">
-                    <Icon size={22} aria-hidden="true" />
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-[#112587] text-[#e8c265] shadow-xs">
+                      <Icon size={21} aria-hidden="true" />
+                    </div>
+                    <span className="rounded-full border border-[#112587]/20 bg-white px-3 py-1 font-[var(--font-body)] text-[11px] font-bold uppercase tracking-[0.8px] text-[#112587]">
+                      Service 0{index + 1}
+                    </span>
                   </div>
 
                   <h3 className="mt-5 font-[var(--font-heading)] text-[21px] font-bold leading-[29px] text-[#161b2a] transition-colors group-hover:text-[#112587]">
@@ -89,7 +89,7 @@ export function CorporateNgoServicesSection() {
                     {service.description}
                   </p>
 
-                  <ul className="mt-5 flex flex-col gap-2.5 border-t border-[#e5e7eb] pt-5">
+                  <ul className="mt-5 space-y-2.5 rounded-[12px] border border-[#e5e7eb] bg-white p-4">
                     {service.checklist.map((item) => (
                       <li
                         key={item}
@@ -106,7 +106,7 @@ export function CorporateNgoServicesSection() {
                   </ul>
                 </div>
 
-                <div>
+                <div className="mt-6">
                   <Button href={service.ctaHref} variant="primary" size="md" shape="pill">
                     <span>{service.ctaLabel}</span>
                     <ArrowRight size={15} aria-hidden="true" />

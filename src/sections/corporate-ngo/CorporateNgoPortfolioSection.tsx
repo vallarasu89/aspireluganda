@@ -72,23 +72,22 @@ export function CorporateNgoPortfolioSection() {
       className="border-b border-[#e5e7eb] bg-[#f8f9fb]/90 py-20 lg:py-24"
     >
       <div className="mx-auto flex max-w-[var(--container-width)] flex-col gap-12 px-4 sm:px-8">
-        <FadeInView className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-          <div className="max-w-[640px]">
-            <div className="flex items-center gap-2.5">
-              <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
-              <span className="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1.4px] text-[#112587]">
-                CONSOLIDATED SOURCING
-              </span>
-            </div>
-            <h2
-              id="corporate-ngo-portfolio-heading"
-              className="mt-2.5 font-[var(--font-heading)] text-[30px] font-bold leading-[1.18] tracking-[-0.025em] text-[#161b2a] sm:text-[36px] lg:text-[40px]"
-            >
-              Corporate Supply Portfolio
-            </h2>
+        <FadeInView className="mx-auto flex max-w-[680px] flex-col items-center gap-3 text-center">
+          <div className="flex items-center justify-center gap-2.5">
+            <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
+            <span className="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1.4px] text-[#112587]">
+              CONSOLIDATED SOURCING
+            </span>
+            <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
           </div>
+          <h2
+            id="corporate-ngo-portfolio-heading"
+            className="font-[var(--font-heading)] text-[30px] font-bold leading-[1.18] tracking-[-0.025em] text-[#161b2a] sm:text-[36px] lg:text-[40px]"
+          >
+            Corporate Supply Portfolio
+          </h2>
 
-          <p className="max-w-[448px] font-[var(--font-body)] text-[15.5px] leading-[25px] text-[#4b5563]">
+          <p className="max-w-[540px] font-[var(--font-body)] text-[15.5px] leading-[25px] text-[#4b5563]">
             Standardized enterprise-grade equipment and specialized products tested for long-term
             operational resilience.
           </p>
@@ -102,32 +101,27 @@ export function CorporateNgoPortfolioSection() {
                 key={item.id}
                 delay={index * 0.06}
                 hoverY={-5}
-                className="group relative flex flex-col overflow-hidden rounded-[14px] border border-[#e5e7eb] bg-white shadow-[0_8px_24px_-10px_rgba(15,23,42,0.08)] transition-colors duration-300 hover:border-[#112587]/40 hover:shadow-[0_22px_42px_-16px_rgba(17,37,135,0.2)]"
+                className="group relative flex flex-col overflow-hidden rounded-[14px] border border-[#e5e7eb] bg-white shadow-xs transition-all duration-300 hover:border-[#112587]/35 hover:shadow-md"
               >
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-0 z-20 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#112587] to-[#e8c265] transition-transform duration-300 ease-out group-hover:scale-x-100"
-                />
-
-                <div className="relative h-[196px] w-full overflow-hidden bg-[#0f172a]">
+                <div className="relative h-[204px] w-full overflow-hidden bg-[#eaedff]">
                   <img
                     src={item.image}
                     alt={item.imageAlt}
                     loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
+                  <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-[4px] bg-[#112587] px-2.5 py-1 font-[var(--font-body)] text-[11px] font-semibold tracking-[0.03em] text-white shadow-xs">
+                    <Icon size={12} aria-hidden="true" className="shrink-0" />
+                    <span>{item.eyebrow}</span>
+                  </span>
                 </div>
 
                 <div className="flex flex-1 flex-col justify-between gap-4 p-6">
                   <div>
-                    <div className="flex items-center gap-1.5 font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[0.8px] text-[#112587]">
-                      <Icon size={15} aria-hidden="true" className="shrink-0" />
-                      <span>{item.eyebrow}</span>
-                    </div>
-                    <h3 className="mt-2 font-[var(--font-heading)] text-[18.5px] font-bold leading-[26px] text-[#161b2a] transition-colors group-hover:text-[#112587]">
+                    <h3 className="font-[var(--font-heading)] text-[18px] font-bold leading-[26px] text-[#161b2a]">
                       {item.title}
                     </h3>
-                    <p className="mt-2 font-[var(--font-body)] text-[14px] leading-[22px] text-[#4b5563]">
+                    <p className="mt-2 font-[var(--font-body)] text-[14px] leading-[22px] text-[#555b6e]">
                       {item.description}
                     </p>
                   </div>
