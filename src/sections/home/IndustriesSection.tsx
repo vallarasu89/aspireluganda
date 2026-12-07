@@ -47,7 +47,7 @@ export function IndustriesSection() {
 
           <Link
             to="/contact"
-            className="inline-flex shrink-0 items-center gap-2 rounded-[6px] border border-[#d1d5db] bg-white px-5 py-2.5 font-[var(--font-heading)] text-[13.5px] font-semibold text-[#161b2a] transition-colors hover:border-[#112587] hover:text-[#112587]"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#d1d5db] bg-white px-5 py-2.5 font-[var(--font-heading)] text-[13.5px] font-semibold text-[#161b2a] transition-colors hover:border-[#112587] hover:text-[#112587]"
           >
             <span>Discuss Sector Requirements</span>
             <ArrowRight size={14} aria-hidden="true" />
@@ -143,7 +143,7 @@ export function IndustriesSection() {
                       <Link
                         to={href}
                         onClick={(e) => e.stopPropagation()}
-                        className="mt-5 inline-flex items-center gap-2 rounded-[6px] bg-[#e8c265] px-5 py-2.5 font-[var(--font-heading)] text-[13.5px] font-semibold text-[#161b2a] shadow-md transition-colors hover:bg-[#dfb54d]"
+                        className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#e8c265] px-6 py-2.5 font-[var(--font-heading)] text-[13.5px] font-semibold text-[#161b2a] shadow-md transition-colors hover:bg-[#dfb54d]"
                       >
                         <span>Explore Sector Solutions</span>
                         <ArrowRight size={14} aria-hidden="true" />

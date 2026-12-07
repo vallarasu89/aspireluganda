@@ -1,6 +1,6 @@
 import { motion, useReducedMotion, useScroll, useTransform, type MotionStyle } from 'framer-motion';
 import logoMarkOnly from '../../assets/images/logo-mark-only.svg';
-import heroOfficeEventImg from '../../assets/images/office/hero-office-event.png';
+import heroOfficeEventImg from '../../assets/images/office/hero-office-event.jpg';
 import { Footer } from '../../components/layout/Footer';
 import { Header } from '../../components/layout/Header';
 import { CorporateOrdersSection } from '../../sections/office/CorporateOrdersSection';

@@ -14,16 +14,20 @@ export function CleaningSuppliesSection() {
       {/* Centered Header */}
       <div className="mx-auto max-w-[var(--container-width)] px-4 py-16 text-center sm:px-8 lg:py-20">
         <FadeInView y={24} duration={0.65} className="mx-auto max-w-[700px]">
-          <p className="font-[var(--font-body)] text-[12px] font-bold uppercase tracking-[1.6px] text-[#112587]">
-            CATEGORY 04
-          </p>
+          <div className="flex items-center justify-center gap-2.5">
+            <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
+            <span className="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1.4px] text-[#112587]">
+              CATEGORY 04
+            </span>
+            <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
+          </div>
           <h2
             id="cleaning-heading"
-            className="mt-2 font-[var(--font-heading)] text-[30px] font-bold leading-[1.15] tracking-[-0.025em] text-[#0f172a] sm:text-[36px] lg:text-[40px]"
+            className="mt-2.5 font-[var(--font-heading)] text-[30px] font-bold leading-[1.18] tracking-[-0.025em] text-[#161b2a] sm:text-[36px] lg:text-[40px]"
           >
             Cleaning Equipment &amp; Industrial Chemicals
           </h2>
-          <p className="mt-3 font-[var(--font-body)] text-[16px] leading-[26px] text-[#475569]">
+          <p className="mt-3 font-[var(--font-body)] text-[16px] leading-[27px] text-[#4b5563]">
             High-performance facility sanitization machines, workshop degreasers, and environmental
             detergents meeting institutional safety standards with certified Safety Data Sheets
             (SDS).

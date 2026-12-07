@@ -32,8 +32,12 @@ export function CommunicationsSection() {
               <article
                 key={card.id}
                 id={card.id}
-                className="group flex flex-col sm:flex-row overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#1a2881]/30 hover:shadow-md scroll-mt-36"
+                className="group relative flex flex-col sm:flex-row overflow-hidden rounded-[14px] border border-[#e5e7eb] bg-white shadow-[0_8px_24px_-10px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-[#112587]/40 hover:shadow-[0_22px_42px_-16px_rgba(17,37,135,0.2)] scroll-mt-36"
               >
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#112587] to-[#e8c265] transition-transform duration-300 ease-out group-hover:scale-x-100"
+                />
                 <div className="relative h-56 sm:h-auto sm:w-[44%] shrink-0 overflow-hidden bg-slate-100">
                   <img
                     src={card.image}
@@ -44,8 +48,13 @@ export function CommunicationsSection() {
 
                 <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
                   <div>
-                    <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#eef1fb]">
-                      <img src={card.icon} alt="" className="h-5 w-5" aria-hidden="true" />
+                    <div className="mb-3 flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-[#112587]/8 transition-colors duration-300 group-hover:bg-[#112587]">
+                      <img
+                        src={card.icon}
+                        alt=""
+                        className="h-5 w-5 transition-all duration-300 group-hover:brightness-0 group-hover:invert"
+                        aria-hidden="true"
+                      />
                     </div>
 
                     <h3 className="font-[var(--font-heading)] text-[20px] font-bold text-slate-900">

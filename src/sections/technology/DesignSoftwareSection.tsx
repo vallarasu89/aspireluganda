@@ -53,7 +53,7 @@ export function DesignSoftwareSection() {
           {DESIGN_SOFTWARE_ITEMS.map((item, index) => (
             <ScrollStackItem
               key={item.id}
-              itemClassName="!p-0 !min-h-0 !rounded-[16px] border border-[#e5e7eb] !bg-white overflow-hidden"
+              itemClassName="!p-0 !min-h-0 !rounded-[14px] border border-[#e5e7eb] !bg-white overflow-hidden hover:border-[#112587]/40"
             >
               <div className="h-[3px] w-full bg-[#112587]" aria-hidden="true" />
 
@@ -63,7 +63,7 @@ export function DesignSoftwareSection() {
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
                       <span
-                        className={`flex size-11 shrink-0 items-center justify-center rounded-[10px] border p-2 ${item.iconBgClasses}`}
+                        className={`flex size-11 shrink-0 items-center justify-center rounded-[12px] border p-2 ${item.iconBgClasses}`}
                       >
                         <img
                           src={item.icon}

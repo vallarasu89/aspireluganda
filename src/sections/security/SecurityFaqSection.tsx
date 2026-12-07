@@ -23,7 +23,7 @@ export function SecurityFaqSection() {
       items={SECURITY_FAQS}
       chevronIcon={chevronIcon}
       defaultOpenId={SECURITY_FAQS[0].id}
-      itemClassName="overflow-hidden rounded-2xl border border-slate-200 bg-white transition-colors hover:border-slate-300"
+      itemClassName="overflow-hidden rounded-[14px] border border-[#e5e7eb] bg-white shadow-[0_8px_24px_-10px_rgba(15,23,42,0.06)] transition-colors hover:border-[#112587]/40"
       buttonClassName="flex w-full items-center justify-between gap-4 px-6 py-5 text-left cursor-pointer"
       questionClassName="font-[var(--font-heading)] text-[16px] sm:text-[17px] font-semibold text-slate-900"
       answerClassName="border-t border-slate-200/70 px-6 pb-5 pt-4 text-[14.5px] leading-[1.65] text-slate-600 sm:pl-[72px]"

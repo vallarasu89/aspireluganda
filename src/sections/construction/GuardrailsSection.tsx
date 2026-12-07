@@ -18,16 +18,19 @@ export function GuardrailsSection() {
         {/* Left Content Column */}
         <div className="flex flex-col gap-7 lg:col-span-6">
           <FadeInView y={28} duration={0.68} className="flex flex-col gap-3">
-            <p className="font-[var(--font-body)] text-[12px] font-bold uppercase tracking-[1.6px] text-[#112587]">
-              HIGHWAY SAFETY INFRASTRUCTURE
-            </p>
+            <div className="flex items-center gap-2.5">
+              <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
+              <span className="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1.4px] text-[#112587]">
+                HIGHWAY SAFETY INFRASTRUCTURE
+              </span>
+            </div>
             <h2
               id="guardrails-heading"
-              className="font-[var(--font-heading)] text-[30px] font-bold leading-[1.15] tracking-[-0.025em] text-[#0f172a] sm:text-[36px] lg:text-[40px]"
+              className="font-[var(--font-heading)] text-[30px] font-bold leading-[1.18] tracking-[-0.025em] text-[#161b2a] sm:text-[36px] lg:text-[40px]"
             >
               Road Guardrails &amp; Crash Barriers
             </h2>
-            <p className="font-[var(--font-body)] text-[16px] leading-[26px] text-[#475569]">
+            <p className="font-[var(--font-body)] text-[16px] leading-[27px] text-[#4b5563]">
               Engineered W-beam highway crash barrier systems manufactured in compliance with
               AASHTO M180 and EN 1317 standards to deflect vehicles safely back onto the
               carriageway.
@@ -39,7 +42,7 @@ export function GuardrailsSection() {
             y={24}
             delay={0.08}
             duration={0.65}
-            className="overflow-hidden rounded-[16px] border border-[#e2e8f0] bg-white shadow-2xs"
+            className="overflow-hidden rounded-[14px] border border-[#e5e7eb] bg-white shadow-[0_8px_24px_-10px_rgba(15,23,42,0.08)]"
           >
             {GUARDRAIL_SPEC_ROWS.map((row, idx) => (
               <div
@@ -65,10 +68,14 @@ export function GuardrailsSection() {
                 key={feature.id}
                 delay={0.1 + idx * 0.08}
                 hoverY={-5}
-                className="group flex flex-col gap-2.5 rounded-[16px] border border-[#e2e8f0] bg-white p-5 transition-all duration-300 hover:border-[#112587] hover:shadow-[0_14px_28px_-14px_rgba(17,37,135,0.16)]"
+                className="group relative flex flex-col gap-2.5 overflow-hidden rounded-[14px] border border-[#e5e7eb] bg-white p-5 shadow-[0_8px_24px_-10px_rgba(15,23,42,0.08)] transition-colors duration-300 hover:border-[#112587]/40 hover:shadow-[0_22px_42px_-16px_rgba(17,37,135,0.2)]"
               >
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#112587] to-[#e8c265] transition-transform duration-300 ease-out group-hover:scale-x-100"
+                />
                 <div className="flex items-center gap-3">
-                  <div className="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-[#112587]/10 transition-colors duration-300 group-hover:bg-[#112587]">
+                  <div className="flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-[#112587]/8 transition-colors duration-300 group-hover:bg-[#112587]">
                     <img
                       src={feature.icon}
                       alt=""

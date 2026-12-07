@@ -46,8 +46,12 @@ export function EnablementSection() {
                 <motion.article
                   whileHover={prefersReducedMotion ? undefined : { y: -8 }}
                   transition={{ type: 'spring', stiffness: 280, damping: 22 }}
-                  className="group relative flex w-full flex-col overflow-hidden rounded-[16px] border border-[#e5e7eb] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_28px_-14px_rgba(15,23,42,0.12)] transition-all duration-300 hover:border-[#112587]/40 hover:shadow-[0_22px_44px_-16px_rgba(17,37,135,0.18)]"
+                  className="group relative flex w-full flex-col overflow-hidden rounded-[14px] border border-[#e5e7eb] bg-white shadow-[0_8px_24px_-10px_rgba(15,23,42,0.08)] transition-colors duration-300 hover:border-[#112587]/40 hover:shadow-[0_22px_42px_-16px_rgba(17,37,135,0.2)]"
                 >
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#112587] to-[#e8c265] transition-transform duration-300 ease-out group-hover:scale-x-100"
+                  />
                   {/* Solid Matte Dark Navy Header Cap */}
                   <div className="relative overflow-hidden border-b-[2px] border-[#e8c265] bg-[#0f172a] px-5 py-5 text-white sm:px-7 sm:py-6">
                     <div

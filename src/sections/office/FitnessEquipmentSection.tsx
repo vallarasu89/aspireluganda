@@ -1,5 +1,4 @@
 import fitArrowIcon from '../../assets/icons/office/fit-arrow.svg';
-import fitBadgeIcon from '../../assets/icons/office/fit-badge.svg';
 import { FadeInView, MotionCard } from '../../components/common/MotionPrimitives';
 import { FITNESS_CARDS } from '../../constants/officeEventData';
 
@@ -12,28 +11,21 @@ export function FitnessEquipmentSection() {
     >
       <div className="mx-auto flex max-w-[var(--container-width)] flex-col gap-12 px-4 sm:px-8">
         <FadeInView y={28} duration={0.68} className="flex max-w-[740px] flex-col items-start gap-3">
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#112587]/10 px-3.5 py-1">
-            <img
-              src={fitBadgeIcon}
-              alt=""
-              width={13}
-              height={13}
-              aria-hidden="true"
-              className="shrink-0"
-            />
-            <span className="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1px] text-[#112587]">
+          <div className="flex items-center gap-2.5">
+            <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
+            <span className="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1.4px] text-[#112587]">
               Wellness &amp; Health Facilities
             </span>
           </div>
 
           <h2
             id="fitness-heading"
-            className="font-[var(--font-heading)] text-[30px] font-bold leading-[1.15] tracking-[-0.025em] text-[#0f172a] sm:text-[36px] lg:text-[40px]"
+            className="font-[var(--font-heading)] text-[30px] font-bold leading-[1.18] tracking-[-0.025em] text-[#161b2a] sm:text-[36px] lg:text-[40px]"
           >
             Gym and fitness equipment
           </h2>
 
-          <p className="font-[var(--font-body)] text-[16px] leading-[26px] text-[#475569]">
+          <p className="font-[var(--font-body)] text-[16px] leading-[27px] text-[#4b5563]">
             Set up staff gyms, school, hotel or home fitness rooms with weights, strength
             equipment and cardio machines. Full technical advisory and warranty backing included.
           </p>
@@ -45,8 +37,12 @@ export function FitnessEquipmentSection() {
               key={card.id}
               delay={idx * 0.1}
               hoverY={-6}
-              className="group flex flex-col justify-between gap-6 rounded-[20px] border border-[#e2e8f0] bg-white p-6 transition-all duration-300 hover:border-[#112587] hover:shadow-[0_20px_40px_-18px_rgba(17,37,135,0.16)] sm:p-7"
+              className="group relative flex flex-col justify-between gap-6 overflow-hidden rounded-[14px] border border-[#e5e7eb] bg-white p-6 shadow-[0_8px_24px_-10px_rgba(15,23,42,0.08)] transition-colors duration-300 hover:border-[#112587]/40 hover:shadow-[0_22px_42px_-16px_rgba(17,37,135,0.2)] sm:p-7"
             >
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#112587] to-[#e8c265] transition-transform duration-300 ease-out group-hover:scale-x-100"
+              />
               <div className="flex flex-col gap-5">
                 <div className="overflow-hidden rounded-[14px] bg-[#0f172a]">
                   <img
@@ -57,7 +53,7 @@ export function FitnessEquipmentSection() {
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-[#112587]/10 transition-colors duration-300 group-hover:bg-[#112587]">
+                  <div className="flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-[#112587]/8 transition-colors duration-300 group-hover:bg-[#112587]">
                     <img
                       src={card.icon}
                       alt=""

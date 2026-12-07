@@ -1,5 +1,4 @@
 import furnArrowIcon from '../../assets/icons/office/furn-arrow.svg';
-import furnBadgeIcon from '../../assets/icons/office/furn-badge.svg';
 import furnCheckIcon from '../../assets/icons/office/furn-check.svg';
 import { FadeInView, MotionCard } from '../../components/common/MotionPrimitives';
 import { FURNITURE_CARDS } from '../../constants/officeEventData';
@@ -13,28 +12,21 @@ export function OfficeFurnitureSection() {
     >
       <div className="mx-auto flex max-w-[var(--container-width)] flex-col gap-12 px-4 sm:px-8">
         <FadeInView y={28} duration={0.68} className="flex max-w-[740px] flex-col items-start gap-3">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#e8c265]/35 bg-[#e8c265]/15 px-3.5 py-1">
-            <img
-              src={furnBadgeIcon}
-              alt=""
-              width={13}
-              height={11}
-              aria-hidden="true"
-              className="shrink-0 brightness-0 invert"
-            />
-            <span className="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1px] text-[#e8c265]">
+          <div className="flex items-center gap-2.5">
+            <span aria-hidden="true" className="h-[2px] w-7 bg-[#e8c265]" />
+            <span className="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1.4px] text-[#e8c265]">
               Interior Infrastructure
             </span>
           </div>
 
           <h2
             id="furniture-heading"
-            className="font-[var(--font-heading)] text-[30px] font-bold leading-[1.15] tracking-[-0.025em] text-white sm:text-[36px] lg:text-[40px]"
+            className="font-[var(--font-heading)] text-[30px] font-bold leading-[1.18] tracking-[-0.025em] text-white sm:text-[36px] lg:text-[40px]"
           >
             Office and home furniture
           </h2>
 
-          <p className="font-[var(--font-body)] text-[16px] leading-[26px] text-[#cbd5e1]">
+          <p className="font-[var(--font-body)] text-[16px] leading-[27px] text-[#cbd5e1]">
             Create comfortable, productive spaces. We supply office desks, ergonomic chairs,
             meeting tables, storage and reception furniture, as well as home furniture, for single
             rooms or complete fit-outs.
@@ -47,8 +39,12 @@ export function OfficeFurnitureSection() {
               key={card.id}
               delay={idx * 0.1}
               hoverY={-6}
-              className="group flex flex-col justify-between gap-6 rounded-[20px] border border-white/10 bg-white/[0.04] p-6 backdrop-blur-xs transition-all duration-300 hover:border-[#e8c265] hover:bg-white/[0.08] sm:p-7"
+              className="group relative flex flex-col justify-between gap-6 overflow-hidden rounded-[14px] border border-white/10 bg-white/[0.04] p-6 backdrop-blur-xs transition-colors duration-300 hover:border-[#e8c265]/50 hover:bg-white/[0.08] sm:p-7"
             >
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#e8c265] to-[#112587] transition-transform duration-300 ease-out group-hover:scale-x-100"
+              />
               <div className="flex flex-col gap-5">
                 <div className="overflow-hidden rounded-[14px] bg-[#0b1644]">
                   <img
@@ -59,7 +55,7 @@ export function OfficeFurnitureSection() {
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-[#e8c265]/15 ring-1 ring-[#e8c265]/30 transition-colors duration-300 group-hover:bg-[#e8c265] group-hover:ring-[#e8c265]">
+                  <div className="flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-[#e8c265]/15 transition-colors duration-300 group-hover:bg-[#e8c265]">
                     <img
                       src={card.icon}
                       alt=""

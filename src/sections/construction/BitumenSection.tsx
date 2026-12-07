@@ -11,18 +11,22 @@ export function BitumenSection() {
       className="scroll-mt-24 border-b border-[#d5dee7] bg-[#E6ECF1] py-20 lg:py-28"
     >
       <div className="mx-auto flex max-w-[var(--container-width)] flex-col gap-14 px-4 sm:px-8">
-        {/* Centered Redington-Style Header */}
+        {/* Centered Home-Style Header */}
         <FadeInView y={24} duration={0.65} className="mx-auto max-w-[680px] text-center">
-          <p className="font-[var(--font-body)] text-[12px] font-bold uppercase tracking-[1.6px] text-[#112587]">
-            PAVEMENT &amp; ASPHALT MATERIALS
-          </p>
+          <div className="flex items-center justify-center gap-2.5">
+            <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
+            <span className="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1.4px] text-[#112587]">
+              PAVEMENT &amp; ASPHALT MATERIALS
+            </span>
+            <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
+          </div>
           <h2
             id="bitumen-heading"
-            className="mt-2 font-[var(--font-heading)] text-[30px] font-bold leading-[1.15] tracking-[-0.025em] text-[#0f172a] sm:text-[36px] lg:text-[40px]"
+            className="mt-2.5 font-[var(--font-heading)] text-[30px] font-bold leading-[1.18] tracking-[-0.025em] text-[#161b2a] sm:text-[36px] lg:text-[40px]"
           >
             Bitumen for Road Works
           </h2>
-          <p className="mt-3 font-[var(--font-body)] text-[16px] leading-[26px] text-[#475569]">
+          <p className="mt-3 font-[var(--font-body)] text-[16px] leading-[27px] text-[#4b5563]">
             Certified refinery grades guaranteed for penetration index, softening point, and
             ductility under tropical heat and heavy axial traffic loads.
           </p>

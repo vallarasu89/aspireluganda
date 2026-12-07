@@ -115,7 +115,7 @@ export function TechQuoteSection() {
             <div className="relative z-10 mt-6 flex flex-col gap-3 border-t border-white/15 pt-5 sm:flex-row sm:flex-wrap sm:items-center">
               <a
                 href={`${CONTACT_INFO.emailHref}?subject=Technology%20RFP%20-%20Aspirel%20Uganda`}
-                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-[6px] bg-[#e8c265] px-5 font-[var(--font-heading)] text-[14px] font-semibold text-[#161b2a] shadow-sm transition-colors hover:bg-[#dfb54d] sm:w-auto"
+                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#e8c265] px-6 font-[var(--font-heading)] text-[14px] font-semibold text-[#161b2a] shadow-sm transition-colors hover:bg-[#dfb54d] sm:w-auto"
               >
                 <img
                   src={ctaMailIcon}
@@ -132,7 +132,7 @@ export function TechQuoteSection() {
                 href={CONTACT_INFO.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-[6px] bg-[var(--color-whatsapp)] px-5 font-[var(--font-heading)] text-[14px] font-semibold text-white shadow-sm transition-colors hover:bg-[var(--color-whatsapp-hover)] sm:w-auto"
+                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[var(--color-whatsapp)] px-6 font-[var(--font-heading)] text-[14px] font-semibold text-white shadow-sm transition-colors hover:bg-[var(--color-whatsapp-hover)] sm:w-auto"
               >
                 <img
                   src={ctaWhatsappIcon}

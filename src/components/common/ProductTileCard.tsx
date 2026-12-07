@@ -38,7 +38,7 @@ export function ProductTileCard({
   className = '',
 }: ProductTileCardProps) {
   const prefersReducedMotion = useReducedMotion();
-  const iconBoxClasses = iconBoxSize === 'md' ? 'size-[48px]' : 'size-[40px]';
+  const iconBoxClasses = iconBoxSize === 'md' ? 'size-12' : 'size-11';
   const isDark = variant === 'dark';
 
   const cardContent = (
@@ -46,15 +46,19 @@ export function ProductTileCard({
       {/* Top Animated Accent Bar */}
       <span
         aria-hidden="true"
-        className={`absolute inset-x-0 top-0 origin-left scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100 ${
-          isDark ? 'h-[2px] bg-[#e8c265]' : 'h-[3px] bg-[#112587]'
+        className={`absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100 ${
+          isDark
+            ? 'bg-gradient-to-r from-[#e8c265] to-[#112587]'
+            : 'bg-gradient-to-r from-[#112587] to-[#e8c265]'
         }`}
       />
 
       <div className="flex flex-col items-start gap-1.5">
         <div
-          className={`flex items-center justify-center rounded-[8px] transition-transform duration-300 group-hover:scale-105 ${iconBoxClasses} ${
-            isDark ? 'bg-white/95 shadow-xs' : 'bg-white shadow-xs ring-1 ring-[#e5e7eb]'
+          className={`flex shrink-0 items-center justify-center rounded-[12px] transition-colors duration-300 ${iconBoxClasses} ${
+            isDark
+              ? 'bg-[#e8c265]/15 group-hover:bg-[#e8c265]'
+              : 'bg-[#112587]/8 group-hover:bg-[#112587]'
           }`}
         >
           <img
@@ -63,6 +67,11 @@ export function ProductTileCard({
             width={item.iconWidth}
             height={item.iconHeight}
             aria-hidden="true"
+            className={`transition-all duration-300 ${
+              isDark
+                ? 'brightness-0 invert group-hover:invert-0'
+                : 'group-hover:brightness-0 group-hover:invert'
+            }`}
           />
         </div>
 
@@ -122,10 +131,10 @@ export function ProductTileCard({
     </>
   );
 
-  const articleClassName = `group relative flex h-full flex-col justify-between overflow-hidden rounded-[12px] border transition-colors duration-300 ${paddingClass} ${
+  const articleClassName = `group relative flex h-full flex-col justify-between overflow-hidden rounded-[14px] border transition-colors duration-300 ${paddingClass} ${
     isDark
-      ? 'border-white/15 bg-white/[0.06] backdrop-blur-md hover:border-[#e8c265]/55 hover:bg-white/[0.11]'
-      : 'border-[#e5e7eb] bg-[#f8f9fb] shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:border-[#112587]/40 hover:bg-white hover:shadow-[0_18px_36px_-14px_rgba(17,37,135,0.14)]'
+      ? 'border-white/15 bg-white/[0.06] backdrop-blur-md hover:border-[#e8c265]/50 hover:bg-white/[0.11]'
+      : 'border-[#e5e7eb] bg-white shadow-[0_8px_24px_-10px_rgba(15,23,42,0.08)] hover:border-[#112587]/40 hover:shadow-[0_22px_42px_-16px_rgba(17,37,135,0.2)]'
   } ${className}`.trim();
 
   if (to) {

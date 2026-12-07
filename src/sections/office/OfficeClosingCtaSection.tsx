@@ -1,6 +1,6 @@
 import ctaQuoteIcon from '../../assets/icons/office/cta-quote.svg';
 import ctaWhatsappIcon from '../../assets/icons/office/cta-whatsapp.svg';
-import heroOfficeEventImg from '../../assets/images/office/hero-office-event.png';
+import heroOfficeEventImg from '../../assets/images/office/hero-office-event.jpg';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { Button } from '../../components/ui/Button';
 import { CONTACT_INFO } from '../../constants/navigation';

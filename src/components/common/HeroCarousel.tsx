@@ -60,8 +60,8 @@ function HeroCtaLink({
 }) {
   const baseClass =
     variant === 'primary'
-      ? 'inline-flex h-12 items-center justify-center gap-2 rounded-[6px] bg-[#e8c265] px-6 font-[var(--font-heading)] text-[15px] font-semibold text-[#161b2a] shadow-md transition-colors hover:bg-[#dfb54d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8c265]'
-      : 'inline-flex h-12 items-center justify-center gap-2 rounded-[6px] border border-white/40 bg-[#0f172a]/45 px-6 font-[var(--font-heading)] text-[15px] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
+      ? 'inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#e8c265] px-6 font-[var(--font-heading)] text-[15px] font-semibold text-[#161b2a] shadow-md transition-colors hover:bg-[#dfb54d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8c265]'
+      : 'inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/40 bg-[#0f172a]/45 px-6 font-[var(--font-heading)] text-[15px] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
 
   const content = (
     <>
@@ -114,7 +114,7 @@ export function HeroCarousel({
   autoPlayMs = 6500,
   fullHeight = true,
   overlayHeader,
-  align = 'left',
+  align = 'center',
   className = '',
 }: HeroCarouselProps) {
   const hasOverlayHeader = overlayHeader ?? fullHeight;

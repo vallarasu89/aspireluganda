@@ -39,7 +39,7 @@ export function CompanyDetailsSection() {
 
           <a
             href={`${CONTACT_INFO.emailHref}?subject=Company%20Profile%20Request%20-%20Aspirel%20Uganda%20Limited`}
-            className="inline-flex h-[46px] shrink-0 items-center justify-center gap-2 rounded-[6px] bg-[#112587] px-6 font-[var(--font-heading)] text-[14px] font-semibold text-white transition-colors hover:bg-[#0d1d6b]"
+            className="inline-flex h-[46px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#112587] px-6 font-[var(--font-heading)] text-[14px] font-semibold text-white transition-colors hover:bg-[#0d1d6b]"
           >
             <Download size={15} aria-hidden="true" />
             <span>Download Company Profile (PDF)</span>

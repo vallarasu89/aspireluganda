@@ -38,16 +38,20 @@ export function SupportTrainingSection() {
               {SUPPORT_PILLARS.map((pillar) => (
                 <div
                   key={pillar.id}
-                  className="flex flex-col gap-1.5 rounded-[12px] border border-white/12 bg-[#162038] p-4 transition-colors hover:border-[#e8c265]/50 hover:bg-[#1a2642]"
+                  className="group relative flex flex-col gap-1.5 overflow-hidden rounded-[14px] border border-white/12 bg-[#162038] p-4 transition-colors hover:border-[#e8c265]/50 hover:bg-[#1a2642]"
                 >
-                  <div className="mb-0.5 flex h-[24px] items-center">
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#e8c265] to-[#112587] transition-transform duration-300 ease-out group-hover:scale-x-100"
+                  />
+                  <div className="mb-1 flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-[#e8c265]/15 transition-colors duration-300 group-hover:bg-[#e8c265]">
                     <img
                       src={pillar.icon}
                       alt=""
-                      width={24}
-                      height={24}
+                      width={22}
+                      height={22}
                       aria-hidden="true"
-                      className="h-[22px] w-auto object-contain"
+                      className="h-5 w-5 object-contain brightness-0 invert transition-all duration-300 group-hover:invert-0"
                     />
                   </div>
                   <h3 className="font-[var(--font-heading)] text-[16.5px] font-bold leading-[24px] text-white">

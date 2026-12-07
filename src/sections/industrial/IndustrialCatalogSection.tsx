@@ -86,12 +86,20 @@ export function IndustrialCatalogSection({
                 key={card.id}
                 delay={idx * 0.06}
                 hoverY={-5}
-                className={`group flex flex-col justify-between gap-6 rounded-[20px] border p-6 transition-all duration-300 md:col-span-2 ${
+                className={`group relative flex flex-col justify-between gap-6 overflow-hidden rounded-[14px] border p-6 transition-colors duration-300 md:col-span-2 ${
                   isDark
-                    ? 'border-white/10 bg-white/[0.04] backdrop-blur-xs hover:border-[#e8c265] hover:bg-white/[0.08]'
-                    : 'border-[#e2e8f0] bg-[#f8fafc] hover:border-[#112587] hover:bg-white hover:shadow-[0_20px_40px_-18px_rgba(17,37,135,0.16)]'
+                    ? 'border-white/10 bg-white/[0.04] backdrop-blur-xs hover:border-[#e8c265]/50 hover:bg-white/[0.08]'
+                    : 'border-[#e5e7eb] bg-white shadow-[0_8px_24px_-10px_rgba(15,23,42,0.08)] hover:border-[#112587]/40 hover:shadow-[0_22px_42px_-16px_rgba(17,37,135,0.2)]'
                 }`}
               >
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100 ${
+                    isDark
+                      ? 'bg-gradient-to-r from-[#e8c265] to-[#112587]'
+                      : 'bg-gradient-to-r from-[#112587] to-[#e8c265]'
+                  }`}
+                />
                 <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-2">
                   <div className="overflow-hidden rounded-[14px] bg-[#0b1644]">
                     <img
@@ -113,10 +121,10 @@ export function IndustrialCatalogSection({
                         {card.badge}
                       </span>
                       <div
-                        className={`flex size-9 items-center justify-center rounded-[10px] transition-colors duration-300 ${
+                        className={`flex size-11 shrink-0 items-center justify-center rounded-[12px] transition-colors duration-300 ${
                           isDark
                             ? 'bg-[#e8c265]/15 group-hover:bg-[#e8c265]'
-                            : 'bg-white ring-1 ring-[#e2e8f0] group-hover:bg-[#112587] group-hover:ring-[#112587]'
+                            : 'bg-[#112587]/8 group-hover:bg-[#112587]'
                         }`}
                       >
                         <img
@@ -204,12 +212,20 @@ export function IndustrialCatalogSection({
                 key={card.id}
                 delay={idx * 0.06}
                 hoverY={-6}
-                className={`group flex flex-col justify-between gap-4 rounded-[20px] border p-6 transition-all duration-300 ${
+                className={`group relative flex flex-col justify-between gap-4 overflow-hidden rounded-[14px] border p-6 transition-colors duration-300 ${
                   isDark
-                    ? 'border-white/10 bg-white/[0.04] backdrop-blur-xs hover:border-[#e8c265] hover:bg-white/[0.08]'
-                    : 'border-[#e2e8f0] bg-[#f8fafc] hover:border-[#112587] hover:bg-white hover:shadow-[0_20px_40px_-18px_rgba(17,37,135,0.16)]'
+                    ? 'border-white/10 bg-white/[0.04] backdrop-blur-xs hover:border-[#e8c265]/50 hover:bg-white/[0.08]'
+                    : 'border-[#e5e7eb] bg-white shadow-[0_8px_24px_-10px_rgba(15,23,42,0.08)] hover:border-[#112587]/40 hover:shadow-[0_22px_42px_-16px_rgba(17,37,135,0.2)]'
                 }`}
               >
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100 ${
+                    isDark
+                      ? 'bg-gradient-to-r from-[#e8c265] to-[#112587]'
+                      : 'bg-gradient-to-r from-[#112587] to-[#e8c265]'
+                  }`}
+                />
                 <div className="flex flex-col gap-3">
                   <div className="overflow-hidden rounded-[14px] bg-[#0b1644]">
                     <img
@@ -230,10 +246,10 @@ export function IndustrialCatalogSection({
                       {card.badge}
                     </span>
                     <div
-                      className={`flex size-9 items-center justify-center rounded-[10px] transition-colors duration-300 ${
+                      className={`flex size-11 shrink-0 items-center justify-center rounded-[12px] transition-colors duration-300 ${
                         isDark
                           ? 'bg-[#e8c265]/15 group-hover:bg-[#e8c265]'
-                          : 'bg-white ring-1 ring-[#e2e8f0] group-hover:bg-[#112587] group-hover:ring-[#112587]'
+                          : 'bg-[#112587]/8 group-hover:bg-[#112587]'
                       }`}
                     >
                       <img

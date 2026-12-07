@@ -74,12 +74,16 @@ export function CustomSystemsSection() {
                 <motion.article
                   whileHover={prefersReducedMotion ? undefined : { y: -6 }}
                   transition={{ type: 'spring', stiffness: 280, damping: 22 }}
-                  className="group flex w-full flex-col overflow-hidden rounded-[16px] border border-[#e5e7eb] bg-[#f8f9fb] shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_28px_-14px_rgba(15,23,42,0.1)] transition-all duration-300 hover:border-[#112587]/40 hover:bg-white hover:shadow-[0_22px_44px_-16px_rgba(17,37,135,0.18)]"
+                  className="group relative flex w-full flex-col overflow-hidden rounded-[14px] border border-[#e5e7eb] bg-white shadow-[0_8px_24px_-10px_rgba(15,23,42,0.08)] transition-colors duration-300 hover:border-[#112587]/40 hover:shadow-[0_22px_42px_-16px_rgba(17,37,135,0.2)]"
                 >
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#112587] to-[#e8c265] transition-transform duration-300 ease-out group-hover:scale-x-100"
+                  />
                   {/* Dark Navy Card Header Cap */}
                   <div className="border-b-[2px] border-[#e8c265] bg-[#0f172a] p-5 text-white">
                     <div className="flex items-center justify-between gap-3">
-                      <div className="flex size-11 shrink-0 items-center justify-center rounded-[10px] bg-[#112587] ring-1 ring-white/20 transition-transform duration-300 group-hover:scale-105">
+                      <div className="flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-[#112587] ring-1 ring-white/20 transition-transform duration-300 group-hover:scale-105">
                         <img
                           src={feature.icon}
                           alt=""

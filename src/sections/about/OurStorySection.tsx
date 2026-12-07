@@ -110,7 +110,7 @@ export function OurStorySection() {
             <FadeInView y={24} delay={0.22} duration={0.6} className="mt-6 flex flex-wrap items-center gap-4">
               <a
                 href="#what-we-do"
-                className="inline-flex items-center gap-2 rounded-[6px] bg-[#112587] px-5 py-2.5 font-[var(--font-heading)] text-[14px] font-semibold text-white transition-colors hover:bg-[#0d1d6b]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#112587] px-6 py-2.5 font-[var(--font-heading)] text-[14px] font-semibold text-white transition-colors hover:bg-[#0d1d6b]"
               >
                 <span>Explore Supply Pillars</span>
                 <ArrowRight size={15} aria-hidden="true" />

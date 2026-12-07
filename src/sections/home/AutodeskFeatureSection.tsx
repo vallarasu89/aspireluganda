@@ -55,14 +55,14 @@ export function AutodeskFeatureSection() {
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link
                 to="/autodesk-software"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-[6px] bg-[#e8c265] px-5 font-[var(--font-heading)] text-[14px] font-semibold text-[#161b2a] shadow-md transition-colors hover:bg-[#dfb54d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8c265]"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#e8c265] px-6 font-[var(--font-heading)] text-[14px] font-semibold text-[#161b2a] shadow-md transition-colors hover:bg-[#dfb54d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8c265]"
               >
                 <span>Autodesk Portfolio</span>
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
               <Link
                 to="/software-licensing"
-                className="inline-flex h-11 items-center justify-center rounded-[6px] border border-white/30 bg-white/10 px-5 font-[var(--font-heading)] text-[14px] font-semibold text-white backdrop-blur-xs transition-colors hover:bg-white/20"
+                className="inline-flex h-11 items-center justify-center rounded-full border border-white/30 bg-white/10 px-6 font-[var(--font-heading)] text-[14px] font-semibold text-white backdrop-blur-xs transition-colors hover:bg-white/20"
               >
                 Licensing Consultation
               </Link>

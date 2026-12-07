@@ -39,6 +39,7 @@ export function SecurityClosingCtaSection() {
             <Button
               href="#security-rfp"
               variant="primary"
+              shape="pill"
               className="gap-2 bg-[#1a2881] text-white hover:bg-[#142068] shadow-lg"
             >
               <img src={quoteIcon} alt="" className="h-4 w-4 brightness-0 invert" aria-hidden="true" />
@@ -52,6 +53,7 @@ export function SecurityClosingCtaSection() {
               target="_blank"
               rel="noopener noreferrer"
               variant="glass"
+              shape="pill"
               className="gap-2 border-white/35 bg-white/15 text-white hover:bg-white/25"
             >
               <img src={whatsappIcon} alt="" className="h-4 w-4" aria-hidden="true" />

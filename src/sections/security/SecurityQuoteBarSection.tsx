@@ -1,55 +1,65 @@
+import boltIcon from '../../assets/icons/security/quote-bolt.svg';
+import callIcon from '../../assets/icons/security/quote-call.svg';
+import whatsappIcon from '../../assets/icons/security/quote-whatsapp.svg';
 import { QuoteActionBar } from '../../components/common/QuoteActionBar';
 import { Button } from '../../components/ui/Button';
 import { CONTACT_INFO } from '../../constants/navigation';
-import boltIcon from '../../assets/icons/security/quote-bolt.svg';
-import whatsappIcon from '../../assets/icons/security/quote-whatsapp.svg';
-import callIcon from '../../assets/icons/security/quote-call.svg';
 
 export function SecurityQuoteBarSection() {
   return (
     <QuoteActionBar
       ariaLabel="Quick Security Quotation"
-      sectionClassName="border-b border-slate-200 bg-[#f8fafc]"
-      containerClassName="mx-auto flex max-w-[1280px] flex-col lg:flex-row lg:items-center lg:justify-between gap-3 px-4 sm:px-6 lg:px-8 py-3.5"
-      actionsClassName="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:items-center"
+      sectionClassName="border-b border-[#e2e8f0] bg-white/90 px-4 py-6 sm:px-8 lg:py-8"
+      containerClassName="mx-auto flex max-w-[var(--container-width)] flex-col items-start justify-between gap-5 rounded-[20px] border border-white/10 bg-gradient-to-r from-[#0f172a] via-[#111c3d] to-[#0b1644] px-6 py-5 shadow-[0_18px_40px_-18px_rgba(15,23,42,0.45)] sm:px-8 sm:py-6 lg:flex-row lg:items-center"
       icon={
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1a2881]/10">
-          <img src={boltIcon} alt="" className="h-3.5 w-3.5" aria-hidden="true" />
-        </span>
+        <div className="flex size-[48px] shrink-0 items-center justify-center rounded-2xl border border-[#e8c265]/30 bg-[#e8c265]/15">
+          <img
+            src={boltIcon}
+            alt=""
+            width={18}
+            height={18}
+            aria-hidden="true"
+            className="shrink-0 brightness-0 invert"
+          />
+        </div>
       }
       message={
-        <span className="text-[13.5px] font-medium text-slate-700">
-          Need security or communications equipment?{' '}
-          <strong className="font-semibold text-slate-900">Get a quotation from Aspirel.</strong>
-        </span>
+        <div className="flex flex-col gap-0.5">
+          <span className="font-[var(--font-body)] text-[10.5px] font-bold uppercase tracking-[1.3px] text-[#e8c265]">
+            DIRECT SECURITY &amp; COMMS DESK
+          </span>
+          <h2 className="font-[var(--font-heading)] text-[17px] font-bold leading-[24px] text-white sm:text-[19px] sm:leading-[26px]">
+            Need security or communications equipment?
+          </h2>
+          <p className="font-[var(--font-body)] text-[14px] leading-[22px] text-[#cbd5e1]">
+            Get a verified quotation from Aspirel with rapid turnaround.
+          </p>
+        </div>
       }
       actions={
         <>
           <Button
-            href="#security-rfp"
-            variant="primary"
-            className="col-span-2 sm:col-span-1 !h-10 w-full sm:w-auto !px-4 !text-[13px] bg-[#1a2881] hover:bg-[#142068]"
-          >
-            Request a Quote
-          </Button>
-          <a
             href={`${CONTACT_INFO.whatsappHref}?text=${encodeURIComponent(
               'Hello Aspirel, I need a quote for security or communications equipment.',
             )}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-10 w-full sm:w-auto items-center justify-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 text-[13px] font-semibold text-emerald-800 transition-colors hover:bg-emerald-100"
+            variant="whatsapp"
+            size="md"
+            shape="pill"
           >
-            <img src={whatsappIcon} alt="" className="h-3.5 w-3.5" aria-hidden="true" />
+            <img src={whatsappIcon} alt="" width={14} height={14} aria-hidden="true" className="brightness-0 invert" />
             <span>WhatsApp</span>
-          </a>
-          <a
-            href={CONTACT_INFO.phoneHref}
-            className="inline-flex h-10 w-full sm:w-auto items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 text-[13px] font-semibold text-slate-700 transition-colors hover:bg-slate-100"
-          >
-            <img src={callIcon} alt="" className="h-3.5 w-3.5" aria-hidden="true" />
+          </Button>
+
+          <Button href={CONTACT_INFO.phoneHref} variant="glass" size="md" shape="pill">
+            <img src={callIcon} alt="" width={14} height={14} aria-hidden="true" className="brightness-0 invert" />
             <span>Call</span>
-          </a>
+          </Button>
+
+          <Button href="#security-rfp" variant="accent" size="md" shape="pill">
+            Request a Quote
+          </Button>
         </>
       }
     />

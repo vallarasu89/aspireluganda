@@ -42,7 +42,7 @@ export function WhyAspirelSection() {
 
             <Link
               to="/contact"
-              className="mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-[6px] border border-[#d1d5db] bg-white px-5 font-[var(--font-heading)] text-[14px] font-semibold text-[#161b2a] transition-all duration-200 hover:border-[#112587] hover:bg-[#112587] hover:text-white"
+              className="mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-full border border-[#d1d5db] bg-white px-6 font-[var(--font-heading)] text-[14px] font-semibold text-[#161b2a] transition-all duration-200 hover:border-[#112587] hover:bg-[#112587] hover:text-white"
             >
               <span>Speak With Our Desk</span>
               <ArrowRight size={15} aria-hidden="true" />

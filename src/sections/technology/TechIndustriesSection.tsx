@@ -44,22 +44,22 @@ export function TechIndustriesSection() {
               <motion.article
                 whileHover={prefersReducedMotion ? undefined : { y: -4 }}
                 transition={{ type: 'spring', stiffness: 280, damping: 22 }}
-                className="group relative flex w-full flex-col justify-between overflow-hidden rounded-[12px] border border-[#e5e7eb] bg-[#f8f9fb] p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-200 hover:border-[#112587]/40 hover:bg-white hover:shadow-[0_16px_32px_-14px_rgba(17,37,135,0.16)]"
+                className="group relative flex w-full flex-col justify-between overflow-hidden rounded-[14px] border border-[#e5e7eb] bg-white p-5 shadow-[0_8px_24px_-10px_rgba(15,23,42,0.08)] transition-colors duration-300 hover:border-[#112587]/40 hover:shadow-[0_22px_42px_-16px_rgba(17,37,135,0.2)]"
               >
                 <span
                   aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-[#112587] transition-transform duration-300 ease-out group-hover:scale-x-100"
+                  className="absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#112587] to-[#e8c265] transition-transform duration-300 ease-out group-hover:scale-x-100"
                 />
 
                 <div className="flex flex-col gap-1.5">
-                  <div className="flex size-10 items-center justify-center rounded-[8px] border border-[#e5e7eb] bg-white shadow-2xs transition-transform duration-200 group-hover:scale-105">
+                  <div className="flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-[#112587]/8 transition-colors duration-300 group-hover:bg-[#112587]">
                     <img
                       src={item.icon}
                       alt=""
                       width={item.iconWidth}
                       height={item.iconHeight}
                       aria-hidden="true"
-                      className="shrink-0"
+                      className="shrink-0 transition-all duration-300 group-hover:brightness-0 group-hover:invert"
                     />
                   </div>
                   <h3 className="pt-1.5 font-[var(--font-heading)] text-[17px] font-bold leading-[24px] text-[#161b2a] transition-colors group-hover:text-[#112587]">

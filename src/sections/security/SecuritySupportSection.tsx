@@ -30,9 +30,14 @@ export function SecuritySupportSection() {
 
               <div className="mt-8 space-y-5">
                 {SECURITY_SUPPORT_CALLOUTS.map((item) => (
-                  <div key={item.id} className="flex items-start gap-4">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-[#f8fafc]">
-                      <img src={item.icon} alt="" className="h-5 w-5" aria-hidden="true" />
+                  <div key={item.id} className="group flex items-start gap-4">
+                    <div className="flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-[#112587]/8 transition-colors duration-300 group-hover:bg-[#112587]">
+                      <img
+                        src={item.icon}
+                        alt=""
+                        className="h-5 w-5 transition-all duration-300 group-hover:brightness-0 group-hover:invert"
+                        aria-hidden="true"
+                      />
                     </div>
                     <div>
                       <h3 className="font-[var(--font-heading)] text-[16px] font-bold text-slate-900">
@@ -50,6 +55,7 @@ export function SecuritySupportSection() {
                 <Button
                   href="#security-rfp"
                   variant="primary"
+                  shape="pill"
                   className="gap-2 bg-[#1a2881] hover:bg-[#142068]"
                 >
                   <img src={ctaIcon} alt="" className="h-4 w-4 brightness-0 invert" aria-hidden="true" />

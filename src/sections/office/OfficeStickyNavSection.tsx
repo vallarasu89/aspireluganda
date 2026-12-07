@@ -13,23 +13,23 @@ export function OfficeStickyNavSection() {
       activeId={activeId}
       onSelect={setActiveId}
       invertActiveIcon
-      navClassName="border-b border-[#e2e8f0] bg-white/90 py-3 backdrop-blur-md"
+      navClassName="border-b border-[#e2e8f0] bg-white/95 py-3 shadow-[0_6px_24px_-16px_rgba(15,23,42,0.18)] backdrop-blur-md"
       containerClassName="mx-auto flex max-w-[var(--container-width)] items-center justify-between gap-4 overflow-x-auto px-4 sm:px-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      listClassName="flex items-center gap-1.5"
-      pillClassName="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-4 font-[var(--font-heading)] text-[13px] font-semibold whitespace-nowrap transition-colors"
-      activePillClassName="bg-[#0f172a] text-white"
-      inactivePillClassName="text-[#475569] hover:bg-[#f1f5f9] hover:text-[#0f172a]"
+      listClassName="inline-flex items-center gap-1 rounded-full border border-[#e2e8f0] bg-[#f8fafc] p-1"
+      pillClassName="inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-1.5 font-[var(--font-heading)] text-[13px] font-semibold whitespace-nowrap transition-all duration-200"
+      activePillClassName="bg-[#112587] text-white shadow-xs"
+      inactivePillClassName="text-[#475569] hover:bg-white hover:text-[#0f172a]"
       rightSlot={
-        <div className="hidden items-center gap-1.5 pl-4 xl:flex">
+        <div className="hidden items-center gap-2 rounded-full border border-[#bbf7d0] bg-[#f0fdf4] px-3.5 py-1.5 xl:flex">
           <img
             src={pillPartnerIcon}
             alt=""
-            width={10.67}
-            height={13.33}
+            width={11}
+            height={14}
             aria-hidden="true"
             className="shrink-0"
           />
-          <span className="font-[var(--font-body)] text-[12px] font-semibold leading-[16px] tracking-[0.48px] whitespace-nowrap text-[#64748b]">
+          <span className="font-[var(--font-body)] text-[12px] font-semibold leading-[16px] tracking-[0.3px] whitespace-nowrap text-[#166534]">
             Institutional Partner
           </span>
         </div>

@@ -34,16 +34,20 @@ export function VerifiedBrandsSection() {
     >
       <div className="mx-auto flex max-w-[var(--container-width)] flex-col items-center gap-10 px-4 sm:px-8">
         <FadeInView y={24} duration={0.65} className="mx-auto max-w-[660px] text-center">
-          <p className="font-[var(--font-body)] text-[12px] font-bold uppercase tracking-[1.6px] text-[#112587]">
-            AUTHORIZED DISTRIBUTION
-          </p>
+          <div className="flex items-center justify-center gap-2.5">
+            <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
+            <span className="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1.4px] text-[#112587]">
+              AUTHORIZED DISTRIBUTION
+            </span>
+            <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
+          </div>
           <h2
             id="brands-heading"
-            className="mt-2 font-[var(--font-heading)] text-[28px] font-bold leading-[1.2] tracking-[-0.02em] text-[#0f172a] sm:text-[34px]"
+            className="mt-2.5 font-[var(--font-heading)] text-[30px] font-bold leading-[1.18] tracking-[-0.025em] text-[#161b2a] sm:text-[36px] lg:text-[40px]"
           >
             Verified Manufacturer Brands &amp; Global Partners
           </h2>
-          <p className="mt-3 font-[var(--font-body)] text-[15.5px] leading-[25px] text-[#475569]">
+          <p className="mt-3 font-[var(--font-body)] text-[16px] leading-[27px] text-[#4b5563]">
             Direct manufacturer tier agreements guarantee genuine spares, factory warranties, and
             authentic compliance documentation.
           </p>

@@ -47,19 +47,19 @@ export function BusinessSoftwareSection() {
               <motion.article
                 whileHover={prefersReducedMotion ? undefined : { y: -6 }}
                 transition={{ type: 'spring', stiffness: 280, damping: 22 }}
-                className="group relative flex w-full flex-col justify-between overflow-hidden rounded-[14px] border border-[#e5e7eb] bg-white p-5 transition-all duration-300 hover:border-[#112587]/40 hover:shadow-[0_20px_42px_-16px_rgba(17,37,135,0.16)]"
+                className="group relative flex w-full flex-col justify-between overflow-hidden rounded-[14px] border border-[#e5e7eb] bg-white p-5 shadow-[0_8px_24px_-10px_rgba(15,23,42,0.08)] transition-colors duration-300 hover:border-[#112587]/40 hover:shadow-[0_22px_42px_-16px_rgba(17,37,135,0.2)]"
               >
-                {/* Left Accent Reveal Rule */}
+                {/* Top Accent Reveal Rule */}
                 <span
                   aria-hidden="true"
-                  className="absolute inset-y-0 left-0 w-[3.5px] origin-top scale-y-0 bg-[#112587] transition-transform duration-300 ease-out group-hover:scale-y-100"
+                  className="absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#112587] to-[#e8c265] transition-transform duration-300 ease-out group-hover:scale-x-100"
                 />
 
                 <div>
                   {/* Side-by-Side Icon + Title Header */}
                   <div className="flex items-center gap-3.5 border-b border-[#e5e7eb] pb-3.5">
                     <div
-                      className={`flex size-12 shrink-0 items-center justify-center rounded-[10px] border bg-white shadow-xs transition-transform duration-300 group-hover:scale-105 ${item.iconWrapperClasses}`}
+                      className={`flex size-11 shrink-0 items-center justify-center rounded-[12px] border bg-white shadow-xs transition-transform duration-300 group-hover:scale-105 ${item.iconWrapperClasses}`}
                     >
                       <img
                         src={item.icon}

@@ -83,7 +83,7 @@ export function WhoWeAreSection() {
             <div className="mt-6 flex flex-wrap items-center gap-6 border-t border-[#e5e7eb] pt-5">
               <Link
                 to="/about"
-                className="inline-flex items-center gap-2 rounded-[6px] bg-[#112587] px-5 py-2.5 font-[var(--font-heading)] text-[14px] font-semibold text-white transition-colors hover:bg-[#0d1d6b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112587]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#112587] px-6 py-2.5 font-[var(--font-heading)] text-[14px] font-semibold text-white transition-colors hover:bg-[#0d1d6b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112587]"
               >
                 <span>Learn more about Aspirel</span>
                 <ArrowRight size={15} aria-hidden="true" />

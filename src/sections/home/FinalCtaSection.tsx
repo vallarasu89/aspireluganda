@@ -91,7 +91,7 @@ export function FinalCtaSection() {
             <div className="relative z-10 mt-8 flex flex-wrap items-center gap-3.5">
               <Link
                 to="/contact"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-[6px] bg-[#e8c265] px-6 font-[var(--font-heading)] text-[14.5px] font-semibold text-[#161b2a] transition-colors hover:bg-[#dfb54d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#e8c265] px-6 font-[var(--font-heading)] text-[14.5px] font-semibold text-[#161b2a] transition-colors hover:bg-[#dfb54d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <span>Open Full Quote Desk</span>
                 <ArrowRight size={15} aria-hidden="true" />
@@ -101,7 +101,7 @@ export function FinalCtaSection() {
                 href={CONTACT_INFO.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-[6px] border border-white/25 bg-white/10 px-5 font-[var(--font-heading)] text-[14.5px] font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 font-[var(--font-heading)] text-[14.5px] font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <img
                   src={whatsappDeskIcon}
@@ -194,7 +194,7 @@ export function FinalCtaSection() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-[6px] bg-[#112587] px-5 font-[var(--font-heading)] text-[14.5px] font-semibold text-white transition-colors hover:bg-[#0d1d6b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112587] disabled:cursor-not-allowed disabled:opacity-60"
+                    className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-full bg-[#112587] px-6 font-[var(--font-heading)] text-[14.5px] font-semibold text-white transition-colors hover:bg-[#0d1d6b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112587] disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {isSubmitting ? 'Submitting...' : 'Submit Requisition'}
                   </button>

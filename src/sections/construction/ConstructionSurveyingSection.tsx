@@ -21,18 +21,22 @@ export function ConstructionSurveyingSection() {
       className="scroll-mt-24 border-b border-[#d5dee7] bg-[#E6ECF1] py-20 lg:py-28"
     >
       <div className="mx-auto flex max-w-[var(--container-width)] flex-col gap-12 px-4 sm:px-8">
-        {/* Centered Redington-Style Header */}
+        {/* Centered Home-Style Header */}
         <FadeInView y={24} duration={0.65} className="mx-auto max-w-[680px] text-center">
-          <p className="font-[var(--font-body)] text-[12px] font-bold uppercase tracking-[1.6px] text-[#112587]">
-            FIELD PRECISION &amp; GEODETIC INSTRUMENTS
-          </p>
+          <div className="flex items-center justify-center gap-2.5">
+            <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
+            <span className="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1.4px] text-[#112587]">
+              FIELD PRECISION &amp; GEODETIC INSTRUMENTS
+            </span>
+            <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
+          </div>
           <h2
             id="surveying-heading"
-            className="mt-2 font-[var(--font-heading)] text-[30px] font-bold leading-[1.15] tracking-[-0.025em] text-[#0f172a] sm:text-[36px] lg:text-[40px]"
+            className="mt-2.5 font-[var(--font-heading)] text-[30px] font-bold leading-[1.18] tracking-[-0.025em] text-[#161b2a] sm:text-[36px] lg:text-[40px]"
           >
             Construction Surveying Equipment
           </h2>
-          <p className="mt-3 font-[var(--font-body)] text-[16px] leading-[26px] text-[#475569]">
+          <p className="mt-3 font-[var(--font-body)] text-[16px] leading-[27px] text-[#4b5563]">
             Optical and electronic measurement instrumentation pre-calibrated in Kampala for
             earthworks setting-out, road alignment, and structural leveling.
           </p>
@@ -96,13 +100,18 @@ export function ConstructionSurveyingSection() {
                     onClick={() => setActiveId(item.id)}
                     onMouseEnter={() => setActiveId(item.id)}
                     aria-pressed={isActive}
-                    className={`flex cursor-pointer flex-col items-start gap-3 rounded-[16px] border p-5 text-left transition-all duration-200 ${isActive
-                      ? 'border-[#112587] bg-white shadow-[0_16px_32px_-16px_rgba(17,37,135,0.22)] ring-1 ring-[#112587]/20'
-                      : 'border-[#cbd5e1] bg-white/75 hover:border-[#112587]/50 hover:bg-white'
+                    className={`group relative flex cursor-pointer flex-col items-start gap-3 overflow-hidden rounded-[14px] border p-5 text-left transition-all duration-300 ${isActive
+                      ? 'border-[#112587]/40 bg-white shadow-[0_22px_42px_-16px_rgba(17,37,135,0.2)]'
+                      : 'border-[#e5e7eb] bg-white shadow-[0_8px_24px_-10px_rgba(15,23,42,0.08)] hover:border-[#112587]/40 hover:shadow-[0_22px_42px_-16px_rgba(17,37,135,0.2)]'
                       }`}
                   >
+                    <span
+                      aria-hidden="true"
+                      className={`absolute inset-x-0 top-0 z-10 h-[3px] origin-left bg-gradient-to-r from-[#112587] to-[#e8c265] transition-transform duration-300 ease-out ${isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                        }`}
+                    />
                     <div
-                      className={`flex size-11 items-center justify-center rounded-[10px] transition-colors ${isActive ? 'bg-[#112587]' : 'bg-[#E6ECF1]'
+                      className={`flex size-11 shrink-0 items-center justify-center rounded-[12px] transition-colors duration-300 ${isActive ? 'bg-[#112587]' : 'bg-[#112587]/8 group-hover:bg-[#112587]'
                         }`}
                     >
                       <img
@@ -111,7 +120,7 @@ export function ConstructionSurveyingSection() {
                         width={item.iconWidth}
                         height={item.iconHeight}
                         aria-hidden="true"
-                        className={isActive ? 'brightness-0 invert' : ''}
+                        className={`transition-all duration-300 ${isActive ? 'brightness-0 invert' : 'group-hover:brightness-0 group-hover:invert'}`}
                       />
                     </div>
                     <div>
@@ -129,14 +138,15 @@ export function ConstructionSurveyingSection() {
 
             {/* Calibration & CAD Integration Pills */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="flex items-start gap-3 rounded-[14px] border border-[#cbd5e1] bg-white p-4">
-                <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#E6ECF1]">
+              <div className="group relative flex items-start gap-3 overflow-hidden rounded-[14px] border border-[#e5e7eb] bg-white p-4 shadow-[0_8px_24px_-10px_rgba(15,23,42,0.08)] transition-colors duration-300 hover:border-[#112587]/40">
+                <div className="flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-[#112587]/8 transition-colors duration-300 group-hover:bg-[#112587]">
                   <img
                     src={surveyCalibrationIcon}
                     alt=""
                     width={18}
                     height={18}
                     aria-hidden="true"
+                    className="transition-all duration-300 group-hover:brightness-0 group-hover:invert"
                   />
                 </div>
                 <div>
@@ -149,14 +159,15 @@ export function ConstructionSurveyingSection() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 rounded-[14px] border border-[#cbd5e1] bg-white p-4">
-                <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#E6ECF1]">
+              <div className="group relative flex items-start gap-3 overflow-hidden rounded-[14px] border border-[#e5e7eb] bg-white p-4 shadow-[0_8px_24px_-10px_rgba(15,23,42,0.08)] transition-colors duration-300 hover:border-[#112587]/40">
+                <div className="flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-[#112587]/8 transition-colors duration-300 group-hover:bg-[#112587]">
                   <img
                     src={surveyIntegrationIcon}
                     alt=""
                     width={18}
                     height={18}
                     aria-hidden="true"
+                    className="transition-all duration-300 group-hover:brightness-0 group-hover:invert"
                   />
                 </div>
                 <div>

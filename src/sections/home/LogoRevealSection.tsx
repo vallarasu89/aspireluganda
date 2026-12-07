@@ -47,7 +47,7 @@ export function LogoRevealSection() {
           </p>
           <Link
             to="/contact"
-            className="mt-6 inline-flex items-center gap-2 rounded-[6px] bg-[#112587] px-6 py-3 font-[var(--font-heading)] text-[14px] font-semibold text-white transition-colors hover:bg-[#0d1d6b]"
+            className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#112587] px-6 py-3 font-[var(--font-heading)] text-[14px] font-semibold text-white transition-colors hover:bg-[#0d1d6b]"
           >
             <span>Start a Partnership</span>
             <ArrowRight size={15} aria-hidden="true" />

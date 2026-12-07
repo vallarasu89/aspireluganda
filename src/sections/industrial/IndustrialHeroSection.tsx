@@ -44,7 +44,7 @@ export function IndustrialHeroSection() {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="mx-auto flex max-w-[740px] flex-col items-center text-center"
         >
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-[#0f172a]/55 px-4 py-1.5 backdrop-blur-md">
+          <div className="inline-flex items-center gap-2.5 rounded-[4px] border border-white/20 bg-[#0f172a]/55 px-3 py-1 backdrop-blur-sm">
             <span aria-hidden="true" className="h-[2px] w-5 bg-[#e8c265]" />
             <span className="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1.4px] text-[#e8c265]">
               CERTIFIED INSTITUTIONAL &amp; FIELD PROCUREMENT

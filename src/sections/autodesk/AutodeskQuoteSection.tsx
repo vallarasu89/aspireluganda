@@ -260,7 +260,7 @@ export function AutodeskQuoteSection() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-[6px] bg-[#112587] px-5 font-[var(--font-heading)] text-[14.5px] font-semibold text-white transition-colors hover:bg-[#0d1d6b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112587] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-full bg-[#112587] px-6 font-[var(--font-heading)] text-[14.5px] font-semibold text-white transition-colors hover:bg-[#0d1d6b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112587] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {isSubmitting ? 'Sending...' : 'Send Request Now'}
                 </button>

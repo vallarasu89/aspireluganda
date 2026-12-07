@@ -33,7 +33,7 @@ export function AecCollectionSection() {
 
             <a
               href="#autodesk-quote-form"
-              className="mt-2 inline-flex h-11 w-full shrink-0 items-center justify-center rounded-[6px] bg-[#e8c265] px-6 font-[var(--font-heading)] text-[14px] font-semibold text-[#161b2a] shadow-sm transition-colors hover:bg-[#dfb54d] sm:w-auto"
+              className="mt-2 inline-flex h-11 w-full shrink-0 items-center justify-center rounded-full bg-[#e8c265] px-6 font-[var(--font-heading)] text-[14px] font-semibold text-[#161b2a] shadow-sm transition-colors hover:bg-[#dfb54d] sm:w-auto"
             >
               Get an AEC Collection quote
             </a>

@@ -35,7 +35,7 @@ export function CaseStudiesSection() {
 
           <Link
             to="/contact"
-            className="inline-flex shrink-0 items-center gap-2 rounded-[6px] border border-[#d1d5db] bg-white px-5 py-2.5 font-[var(--font-heading)] text-[14px] font-semibold text-[#161b2a] transition-colors hover:border-[#112587] hover:bg-[#112587] hover:text-white"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#d1d5db] bg-white px-5 py-2.5 font-[var(--font-heading)] text-[14px] font-semibold text-[#161b2a] transition-colors hover:border-[#112587] hover:bg-[#112587] hover:text-white"
           >
             <span>Discuss Your Project</span>
             <ArrowRight size={15} aria-hidden="true" />

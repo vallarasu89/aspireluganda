@@ -1,5 +1,4 @@
-import eventBadgeIcon from '../../assets/icons/office/event-badge.svg';
-import eventHireBannerImg from '../../assets/images/office/event-hire-banner.png';
+import eventHireBannerImg from '../../assets/images/office/event-hire-banner.jpg';
 import { FadeInView, MotionCard } from '../../components/common/MotionPrimitives';
 import { Button } from '../../components/ui/Button';
 import { EVENT_HIRE_CARDS } from '../../constants/officeEventData';
@@ -13,28 +12,22 @@ export function EventHireSection() {
     >
       <div className="mx-auto flex max-w-[var(--container-width)] flex-col gap-12 px-4 sm:px-8">
         <FadeInView y={28} duration={0.68} className="mx-auto flex max-w-[720px] flex-col items-center gap-3 text-center">
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#112587]/10 px-3.5 py-1">
-            <img
-              src={eventBadgeIcon}
-              alt=""
-              width={14}
-              height={14}
-              aria-hidden="true"
-              className="shrink-0"
-            />
-            <span className="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1px] text-[#112587]">
+          <div className="flex items-center justify-center gap-2.5">
+            <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
+            <span className="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1.4px] text-[#112587]">
               Event Rental &amp; Logistics
             </span>
+            <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
           </div>
 
           <h2
             id="event-hire-heading"
-            className="font-[var(--font-heading)] text-[30px] font-bold leading-[1.15] tracking-[-0.025em] text-[#0f172a] sm:text-[36px] lg:text-[40px]"
+            className="font-[var(--font-heading)] text-[30px] font-bold leading-[1.18] tracking-[-0.025em] text-[#161b2a] sm:text-[36px] lg:text-[40px]"
           >
             Tents, tables and chairs for events and hire
           </h2>
 
-          <p className="font-[var(--font-body)] text-[16px] leading-[26px] text-[#475569]">
+          <p className="font-[var(--font-body)] text-[16px] leading-[27px] text-[#4b5563]">
             Planning a conference, launch, wedding or community event? Hire tents, tables and
             chairs from Aspirel. Tell us the date, venue and number of guests and we will confirm
             availability and a quotation.
@@ -73,16 +66,26 @@ export function EventHireSection() {
                 key={card.id}
                 delay={idx * 0.1}
                 hoverY={-6}
-                className={`group flex flex-col justify-between gap-6 rounded-[20px] border p-7 transition-all duration-300 ${
+                className={`group relative flex flex-col justify-between gap-6 overflow-hidden rounded-[14px] border p-7 transition-colors duration-300 ${
                   isDark
-                    ? 'border-[#1e293b] bg-[#0f172a] text-white shadow-[0_20px_40px_-18px_rgba(15,23,42,0.5)]'
-                    : 'border-[#e2e8f0] bg-[#f8fafc] text-[#0f172a] hover:border-[#112587] hover:bg-white hover:shadow-[0_20px_38px_-16px_rgba(17,37,135,0.16)]'
+                    ? 'border-[#1e293b] bg-[#0f172a] text-white shadow-[0_20px_40px_-18px_rgba(15,23,42,0.5)] hover:border-[#e8c265]/50'
+                    : 'border-[#e5e7eb] bg-white text-[#0f172a] shadow-[0_8px_24px_-10px_rgba(15,23,42,0.08)] hover:border-[#112587]/40 hover:shadow-[0_22px_42px_-16px_rgba(17,37,135,0.2)]'
                 }`}
               >
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100 ${
+                    isDark
+                      ? 'bg-gradient-to-r from-[#e8c265] to-[#112587]'
+                      : 'bg-gradient-to-r from-[#112587] to-[#e8c265]'
+                  }`}
+                />
                 <div className="flex flex-col gap-4">
                   <div
-                    className={`flex size-12 items-center justify-center rounded-[12px] ${
-                      isDark ? 'bg-[#e8c265]/15 ring-1 ring-[#e8c265]/30' : 'bg-[#112587]'
+                    className={`flex size-11 shrink-0 items-center justify-center rounded-[12px] transition-colors duration-300 ${
+                      isDark
+                        ? 'bg-[#e8c265]/15 group-hover:bg-[#e8c265]'
+                        : 'bg-[#112587]/8 group-hover:bg-[#112587]'
                     }`}
                   >
                     <img
@@ -91,7 +94,11 @@ export function EventHireSection() {
                       width={card.iconWidth}
                       height={card.iconHeight}
                       aria-hidden="true"
-                      className="brightness-0 invert"
+                      className={`shrink-0 transition-all duration-300 ${
+                        isDark
+                          ? 'brightness-0 invert group-hover:invert-0'
+                          : 'group-hover:brightness-0 group-hover:invert'
+                      }`}
                     />
                   </div>
 

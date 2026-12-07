@@ -13,16 +13,20 @@ export function GabionsSection() {
       {/* Centered Header Strip */}
       <div className="mx-auto max-w-[var(--container-width)] px-4 py-16 text-center sm:px-8 lg:py-20">
         <FadeInView y={24} duration={0.65} className="mx-auto max-w-[680px]">
-          <p className="font-[var(--font-body)] text-[12px] font-bold uppercase tracking-[1.6px] text-[#112587]">
-            EARTH RETENTION &amp; RIVER TRAINING
-          </p>
+          <div className="flex items-center justify-center gap-2.5">
+            <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
+            <span className="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1.4px] text-[#112587]">
+              EARTH RETENTION &amp; RIVER TRAINING
+            </span>
+            <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
+          </div>
           <h2
             id="gabions-heading"
-            className="mt-2 font-[var(--font-heading)] text-[30px] font-bold leading-[1.15] tracking-[-0.025em] text-[#0f172a] sm:text-[36px] lg:text-[40px]"
+            className="mt-2.5 font-[var(--font-heading)] text-[30px] font-bold leading-[1.18] tracking-[-0.025em] text-[#161b2a] sm:text-[36px] lg:text-[40px]"
           >
             Gabion Boxes &amp; Mattresses
           </h2>
-          <p className="mt-3 font-[var(--font-body)] text-[16px] leading-[26px] text-[#475569]">
+          <p className="mt-3 font-[var(--font-body)] text-[16px] leading-[27px] text-[#4b5563]">
             Heavy zinc galvanized and polymer-coated double-twist hexagonal woven wire mesh
             engineered for hydraulic control and slope stability.
           </p>

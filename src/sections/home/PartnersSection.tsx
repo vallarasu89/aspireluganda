@@ -96,7 +96,7 @@ export function PartnersSection() {
       <div className="mt-10 flex justify-center px-4">
         <Link
           to="/partners"
-          className="inline-flex items-center gap-2 rounded-[6px] border border-[#d1d5db] bg-white px-5 py-2.5 font-[var(--font-heading)] text-[14px] font-semibold text-[#112587] transition-colors hover:border-[#112587] hover:bg-[#112587] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112587]"
+          className="inline-flex items-center gap-2 rounded-full border border-[#d1d5db] bg-white px-6 py-2.5 font-[var(--font-heading)] text-[14px] font-semibold text-[#112587] transition-colors hover:border-[#112587] hover:bg-[#112587] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112587]"
         >
           <span>View Full Partner Directory</span>
           <ArrowRight size={15} aria-hidden="true" />

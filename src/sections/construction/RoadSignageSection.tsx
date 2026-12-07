@@ -13,18 +13,22 @@ export function RoadSignageSection() {
       className="scroll-mt-24 border-b border-[#e2e8f0] bg-white py-20 lg:py-28"
     >
       <div className="mx-auto flex max-w-[var(--container-width)] flex-col gap-12 px-4 sm:px-8">
-        {/* Centered Redington-Style Editorial Intro */}
+        {/* Centered Home-Style Editorial Intro */}
         <FadeInView y={24} duration={0.65} className="mx-auto max-w-[700px] text-center">
-          <p className="font-[var(--font-body)] text-[12px] font-bold uppercase tracking-[1.6px] text-[#112587]">
-            HIGHWAY INFRASTRUCTURE SAFETY
-          </p>
+          <div className="flex items-center justify-center gap-2.5">
+            <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
+            <span className="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1.4px] text-[#112587]">
+              HIGHWAY INFRASTRUCTURE SAFETY
+            </span>
+            <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
+          </div>
           <h2
             id="road-signage-heading"
-            className="mt-2 font-[var(--font-heading)] text-[30px] font-bold leading-[1.15] tracking-[-0.025em] text-[#0f172a] sm:text-[36px] lg:text-[40px]"
+            className="mt-2.5 font-[var(--font-heading)] text-[30px] font-bold leading-[1.18] tracking-[-0.025em] text-[#161b2a] sm:text-[36px] lg:text-[40px]"
           >
             Road Signs &amp; Traffic Signage
           </h2>
-          <p className="mt-3 font-[var(--font-body)] text-[16px] leading-[26px] text-[#475569]">
+          <p className="mt-3 font-[var(--font-body)] text-[16px] leading-[27px] text-[#4b5563]">
             Fully compliant with Uganda National Roads Authority (UNRA) and East African Community
             statutory highway guidelines.
           </p>
@@ -37,9 +41,13 @@ export function RoadSignageSection() {
               key={spec.id}
               delay={idx * 0.07}
               hoverY={-5}
-              className="group flex flex-col items-center rounded-[12px] border border-[#cbd5e1] bg-white px-5 py-7 text-center transition-all duration-300 hover:border-[#112587] hover:shadow-[0_16px_32px_-16px_rgba(17,37,135,0.16)]"
+              className="group relative flex flex-col items-center overflow-hidden rounded-[14px] border border-[#e5e7eb] bg-white px-5 py-7 text-center shadow-[0_8px_24px_-10px_rgba(15,23,42,0.08)] transition-colors duration-300 hover:border-[#112587]/40 hover:shadow-[0_22px_42px_-16px_rgba(17,37,135,0.2)]"
             >
-              <div className="flex size-12 items-center justify-center rounded-full bg-[#f1f5f9] transition-colors duration-300 group-hover:bg-[#112587]">
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#112587] to-[#e8c265] transition-transform duration-300 ease-out group-hover:scale-x-100"
+              />
+              <div className="flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-[#112587]/8 transition-colors duration-300 group-hover:bg-[#112587]">
                 <img
                   src={spec.icon}
                   alt=""

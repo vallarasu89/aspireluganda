@@ -57,8 +57,12 @@ export function LaboratoryEquipmentSection() {
               key={card.id}
               delay={idx * 0.06}
               hoverY={-6}
-              className="group flex flex-col justify-between gap-5 rounded-[18px] border border-[#e2e8f0] bg-white p-5 transition-all duration-300 hover:border-[#112587] hover:shadow-[0_18px_36px_-16px_rgba(17,37,135,0.16)]"
+              className="group relative flex flex-col justify-between gap-5 overflow-hidden rounded-[14px] border border-[#e5e7eb] bg-white p-5 shadow-[0_8px_24px_-10px_rgba(15,23,42,0.08)] transition-colors duration-300 hover:border-[#112587]/40 hover:shadow-[0_22px_42px_-16px_rgba(17,37,135,0.2)]"
             >
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#112587] to-[#e8c265] transition-transform duration-300 ease-out group-hover:scale-x-100"
+              />
               <div className="flex flex-col gap-3">
                 <div className="overflow-hidden rounded-[12px] bg-[#0f172a]">
                   <img

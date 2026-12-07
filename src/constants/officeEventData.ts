@@ -20,10 +20,10 @@ import statFilesIcon from '../assets/icons/office/stat-files.svg';
 import statPaperIcon from '../assets/icons/office/stat-paper.svg';
 import statTonerIcon from '../assets/icons/office/stat-toner.svg';
 
-import fitnessCardioImg from '../assets/images/office/fitness-cardio.png';
-import fitnessStrengthImg from '../assets/images/office/fitness-strength.png';
-import homeFurnitureImg from '../assets/images/office/home-furniture.png';
-import officeFurnitureImg from '../assets/images/office/office-furniture.png';
+import fitnessCardioImg from '../assets/images/office/fitness-cardio.jpg';
+import fitnessStrengthImg from '../assets/images/office/fitness-strength.jpg';
+import homeFurnitureImg from '../assets/images/office/home-furniture.jpg';
+import officeFurnitureImg from '../assets/images/office/office-furniture.jpg';
 
 import type {
   CorporateOrderBenefit,

@@ -104,6 +104,7 @@ export function SecurityRfpDeskSection() {
                     <Button
                       type="button"
                       variant="primary"
+                      shape="pill"
                       onClick={() => setSubmitted(false)}
                       className="bg-[#1a2881] hover:bg-[#142068]"
                     >
@@ -222,6 +223,7 @@ export function SecurityRfpDeskSection() {
                   <Button
                     type="submit"
                     variant="accent"
+                    shape="pill"
                     disabled={isSubmitting}
                     className="w-full sm:w-auto gap-2 bg-[#b8963e] text-white hover:bg-[#a68534] border-0 shadow-sm"
                   >

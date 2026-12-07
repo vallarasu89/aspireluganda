@@ -5,7 +5,7 @@ import corpBadgeIcon from '../../assets/icons/office/corp-badge.svg';
 import corpCheckIcon from '../../assets/icons/office/corp-check.svg';
 import corpRfqIcon from '../../assets/icons/office/corp-rfq-icon.svg';
 import corpSendIcon from '../../assets/icons/office/corp-send.svg';
-import corporateOrdersImg from '../../assets/images/office/corporate-orders.png';
+import corporateOrdersImg from '../../assets/images/office/corporate-orders.jpg';
 import { FormInput, FormTextarea } from '../../components/common/FormField';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { Button } from '../../components/ui/Button';

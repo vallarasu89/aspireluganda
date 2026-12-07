@@ -47,14 +47,14 @@ export function AboutClosingCtaSection() {
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
               <Link
                 to="/#get-a-quote"
-                className="inline-flex h-[46px] items-center justify-center gap-2 rounded-[6px] bg-[#e8c265] px-7 font-[var(--font-heading)] text-[14.5px] font-bold text-[#0f172a] shadow-sm transition-colors hover:bg-[#f2cf78]"
+                className="inline-flex h-[46px] items-center justify-center gap-2 rounded-full bg-[#e8c265] px-7 font-[var(--font-heading)] text-[14.5px] font-bold text-[#0f172a] shadow-sm transition-colors hover:bg-[#f2cf78]"
               >
                 <span>Request a Quote</span>
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex h-[46px] items-center justify-center rounded-[6px] border border-white/25 bg-white/10 px-6 font-[var(--font-heading)] text-[14.5px] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+                className="inline-flex h-[46px] items-center justify-center rounded-full border border-white/25 bg-white/10 px-7 font-[var(--font-heading)] text-[14.5px] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20"
               >
                 Contact Kampala Desk
               </Link>

@@ -93,7 +93,7 @@ export function CareersSection() {
               </div>
               <a
                 href={`${CONTACT_INFO.emailHref}?subject=Career%20Application%20-%20Aspirel%20Uganda`}
-                className="inline-flex h-[44px] shrink-0 items-center justify-center gap-2 rounded-[6px] bg-[#112587] px-5 font-[var(--font-heading)] text-[14px] font-semibold text-white transition-colors hover:bg-[#0d1d6b]"
+                className="inline-flex h-[44px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#112587] px-6 font-[var(--font-heading)] text-[14px] font-semibold text-white transition-colors hover:bg-[#0d1d6b]"
               >
                 <Mail size={15} aria-hidden="true" />
                 <span>Send your CV</span>

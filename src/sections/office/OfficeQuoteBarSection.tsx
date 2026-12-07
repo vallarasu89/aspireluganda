@@ -9,10 +9,10 @@ export function OfficeQuoteBarSection() {
   return (
     <QuoteActionBar
       ariaLabel="Quick Office & Event Quotation"
-      sectionClassName="border-b border-[#e2e8f0] bg-[#f8fafc]/90 py-4"
-      containerClassName="mx-auto flex max-w-[var(--container-width)] flex-col items-start justify-between gap-4 px-4 sm:px-8 lg:flex-row lg:items-center"
+      sectionClassName="border-b border-[#e2e8f0] bg-white/90 px-4 py-6 sm:px-8 lg:py-8"
+      containerClassName="mx-auto flex max-w-[var(--container-width)] flex-col items-start justify-between gap-5 rounded-[20px] border border-white/10 bg-gradient-to-r from-[#0f172a] via-[#111c3d] to-[#0b1644] px-6 py-5 shadow-[0_18px_40px_-18px_rgba(15,23,42,0.45)] sm:px-8 sm:py-6 lg:flex-row lg:items-center"
       icon={
-        <div className="flex size-[42px] shrink-0 items-center justify-center rounded-full bg-[#112587]">
+        <div className="flex size-[48px] shrink-0 items-center justify-center rounded-2xl border border-[#e8c265]/30 bg-[#e8c265]/15">
           <img
             src={quoteLayersIcon}
             alt=""
@@ -24,16 +24,17 @@ export function OfficeQuoteBarSection() {
         </div>
       }
       message={
-        <p className="font-[var(--font-heading)] text-[16px] font-bold leading-[24px] text-[#0f172a] sm:text-[17px]">
-          Need office or event supplies? Get a quotation from Aspirel.
-        </p>
+        <div className="flex flex-col gap-0.5">
+          <span className="font-[var(--font-body)] text-[10.5px] font-bold uppercase tracking-[1.3px] text-[#e8c265]">
+            DIRECT CORPORATE &amp; EVENT DESK
+          </span>
+          <h2 className="font-[var(--font-heading)] text-[17px] font-bold leading-[24px] text-white sm:text-[19px] sm:leading-[26px]">
+            Need office or event supplies? Get a quotation from Aspirel.
+          </h2>
+        </div>
       }
       actions={
         <>
-          <Button href="#corporate-orders" variant="primary" size="md" shape="pill">
-            Request a Quote
-          </Button>
-
           <Button
             href={CONTACT_INFO.whatsappHref}
             target="_blank"
@@ -52,15 +53,20 @@ export function OfficeQuoteBarSection() {
             <span>WhatsApp</span>
           </Button>
 
-          <Button href={CONTACT_INFO.phoneHref} variant="outline" size="md" shape="pill">
+          <Button href={CONTACT_INFO.phoneHref} variant="glass" size="md" shape="pill">
             <img
               src={quoteCallIcon}
               alt=""
-              width={13.5}
-              height={13.5}
+              width={14}
+              height={14}
               aria-hidden="true"
+              className="brightness-0 invert"
             />
             <span>Call</span>
+          </Button>
+
+          <Button href="#corporate-orders" variant="accent" size="md" shape="pill">
+            Request a Quote
           </Button>
         </>
       }

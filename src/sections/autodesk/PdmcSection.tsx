@@ -114,7 +114,7 @@ export function PdmcSection() {
 
             <a
               href="#autodesk-quote-form"
-              className="group mt-2 inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-[6px] bg-[#e8c265] px-5 font-[var(--font-heading)] text-[14px] font-semibold text-[#161b2a] shadow-sm transition-colors hover:bg-[#dfb54d] sm:w-auto"
+              className="group mt-2 inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-[#e8c265] px-6 font-[var(--font-heading)] text-[14px] font-semibold text-[#161b2a] shadow-sm transition-colors hover:bg-[#dfb54d] sm:w-auto"
             >
               <span>Get PD&amp;M Collection quote</span>
               <ArrowRight
@@ -133,10 +133,14 @@ export function PdmcSection() {
               <motion.article
                 whileHover={prefersReducedMotion ? undefined : { y: -4 }}
                 transition={{ type: 'spring', stiffness: 280, damping: 22 }}
-                className="group relative flex w-full flex-col justify-between gap-4 overflow-hidden rounded-[14px] border border-white/15 border-t-[3px] border-t-[#e8c265] bg-[#162038] p-5 transition-colors duration-300 hover:border-[#e8c265]/70 hover:bg-[#1a2642] sm:flex-row sm:items-center sm:gap-5 sm:p-7"
+                className="group relative flex w-full flex-col justify-between gap-4 overflow-hidden rounded-[14px] border border-white/15 bg-[#162038] p-5 transition-colors duration-300 hover:border-[#e8c265]/50 hover:bg-[#1a2642] sm:flex-row sm:items-center sm:gap-5 sm:p-7"
               >
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#e8c265] to-[#112587] transition-transform duration-300 ease-out group-hover:scale-x-100"
+                />
                 <div className="flex items-start gap-3.5 sm:gap-5">
-                  <div className="flex size-12 shrink-0 items-center justify-center rounded-[12px] bg-white shadow-sm ring-1 ring-white/20 transition-transform duration-300 group-hover:scale-105 sm:size-14">
+                  <div className="flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-white shadow-sm ring-1 ring-white/20 transition-transform duration-300 group-hover:scale-105">
                     <img
                       src={product.icon}
                       alt=""
@@ -171,14 +175,14 @@ export function PdmcSection() {
               <motion.article
                 whileHover={prefersReducedMotion ? undefined : { x: 4 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 24 }}
-                className="group relative flex w-full items-start gap-3.5 overflow-hidden rounded-[10px] border border-white/12 bg-[#141d34] p-4 transition-colors duration-200 hover:border-[#e8c265]/55 hover:bg-[#192440] sm:p-5"
+                className="group relative flex w-full items-start gap-3.5 overflow-hidden rounded-[14px] border border-white/12 bg-[#141d34] p-4 transition-colors duration-200 hover:border-[#e8c265]/50 hover:bg-[#192440] sm:p-5"
               >
                 <span
                   aria-hidden="true"
-                  className="absolute inset-y-0 left-0 w-[3px] origin-top scale-y-0 bg-[#e8c265] transition-transform duration-200 ease-out group-hover:scale-y-100"
+                  className="absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#e8c265] to-[#112587] transition-transform duration-300 ease-out group-hover:scale-x-100"
                 />
 
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-[8px] bg-white shadow-xs transition-transform duration-200 group-hover:scale-105">
+                <div className="flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-white shadow-xs transition-transform duration-200 group-hover:scale-105">
                   <img
                     src={product.icon}
                     alt=""
