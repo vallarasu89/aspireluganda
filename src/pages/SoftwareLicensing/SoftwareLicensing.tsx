@@ -1,3 +1,4 @@
+import { ScrollProgressBar } from '../../components/common/MotionPrimitives';
 import { Header } from '../../components/layout/Header';
 import { Footer } from '../../components/layout/Footer';
 import { LicensingHeroSection } from '../../sections/software-licensing/LicensingHeroSection';
@@ -12,7 +13,8 @@ import { LicensingFaqSection } from '../../sections/software-licensing/Licensing
 export default function SoftwareLicensing() {
   return (
     <div className="min-h-screen flex flex-col bg-[var(--color-background)] text-[var(--color-ink-dark)]">
-      <Header />
+      <ScrollProgressBar />
+      <Header overlayHero />
       <main className="flex-1">
         <LicensingHeroSection />
         <LicensingStickyNavSection />

@@ -11,7 +11,7 @@ export function LicensingClosingCtaSection() {
     <section
       id="closing-cta"
       aria-labelledby="licensing-closing-heading"
-      className="scroll-mt-36 bg-[var(--color-accent)] py-16 lg:py-24"
+      className="scroll-mt-36 bg-[var(--color-accent)] py-10 lg:py-12"
     >
       <div className="mx-auto max-w-[var(--container-width)] px-4 sm:px-8">
         <FadeInView className="flex flex-col items-start justify-between gap-8 rounded-[8px] bg-white/20 p-6 shadow-[var(--shadow-sm)] backdrop-blur-[4px] sm:p-10 lg:flex-row lg:items-center lg:p-14">

@@ -8,11 +8,11 @@ export function LicensingRenewalsSection() {
     <section
       id="licensing-renewals"
       aria-labelledby="licensing-renewals-heading"
-      className="scroll-mt-36 bg-[var(--color-background)] py-16 lg:py-24"
+      className="scroll-mt-36 bg-[var(--color-background)] py-10 lg:py-12"
     >
       <div className="mx-auto flex max-w-[var(--container-width)] flex-col gap-12 px-4 sm:px-8 lg:gap-14">
-        <FadeInView className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="flex max-w-[672px] flex-col gap-1.5">
+        <FadeInView className="mx-auto flex max-w-[672px] flex-col items-center gap-4 text-center">
+          <div className="flex flex-col items-center gap-1.5">
             <p className="font-[var(--font-body)] text-[12px] font-bold uppercase leading-[16px] tracking-[1.2px] text-[var(--color-primary)]">
               AUTODESK &amp; ENTERPRISE SOFTWARE
             </p>
@@ -39,20 +39,30 @@ export function LicensingRenewalsSection() {
             <FadeInView
               key={card.id}
               delay={index * 0.06}
-              className="flex flex-col justify-between gap-6 rounded-[8px] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-xs)]"
+              className="group relative flex flex-col justify-between gap-6 overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-[#112587]/35 hover:shadow-md"
             >
-              <div className="flex flex-col gap-2">
-                <div className="mb-2 flex size-12 items-center justify-center rounded-[8px] bg-[var(--color-surface-tint)]">
-                  <img
-                    src={card.icon}
-                    alt=""
-                    width={card.iconWidth}
-                    height={card.iconHeight}
-                    aria-hidden="true"
-                  />
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#112587] to-[#e8c265] transition-transform duration-300 group-hover:scale-x-100"
+              />
+
+              <div className="flex flex-col gap-2.5">
+                <div className="mb-1 flex items-center justify-between">
+                  <div className="flex size-12 items-center justify-center rounded-xl bg-[#eef1fb] transition-colors group-hover:bg-[#112587]/10">
+                    <img
+                      src={card.icon}
+                      alt=""
+                      width={card.iconWidth}
+                      height={card.iconHeight}
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <span className="font-[var(--font-heading)] text-[12px] font-bold tracking-[0.8px] text-slate-400">
+                    0{index + 1}
+                  </span>
                 </div>
 
-                <h3 className="font-[var(--font-heading)] text-[18px] font-semibold leading-[26px] text-[var(--color-ink-dark)]">
+                <h3 className="font-[var(--font-heading)] text-[18px] font-bold leading-[26px] text-[var(--color-ink-dark)] transition-colors group-hover:text-[#112587]">
                   {card.title}
                 </h3>
 
@@ -63,10 +73,17 @@ export function LicensingRenewalsSection() {
 
               <a
                 href="#closing-cta"
-                className="inline-flex items-center gap-1.5 pt-2 font-[var(--font-body)] text-[12px] font-semibold leading-[16px] tracking-[0.48px] text-[var(--color-primary)] transition-colors hover:text-[var(--color-secondary)]"
+                className="inline-flex w-fit items-center gap-1.5 rounded-lg bg-[#f8f9fb] px-3 py-1.5 font-[var(--font-body)] text-[12px] font-semibold leading-[16px] tracking-[0.48px] text-[var(--color-primary)] transition-colors hover:bg-[#eef1fb] hover:text-[var(--color-secondary)]"
               >
                 <span>{card.footerLabel}</span>
-                <img src={licArrowIcon} alt="" width={11} height={11} aria-hidden="true" />
+                <img
+                  src={licArrowIcon}
+                  alt=""
+                  width={11}
+                  height={11}
+                  aria-hidden="true"
+                  className="transition-transform group-hover:translate-x-0.5"
+                />
               </a>
             </FadeInView>
           ))}

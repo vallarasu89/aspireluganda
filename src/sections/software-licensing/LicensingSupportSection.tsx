@@ -19,10 +19,10 @@ export function LicensingSupportSection() {
     <section
       id="technical-support"
       aria-labelledby="licensing-support-heading"
-      className="scroll-mt-36 bg-[var(--color-surface-alt)] py-16 lg:py-24"
+      className="scroll-mt-36 bg-[var(--color-surface-alt)] py-10 lg:py-12"
     >
       <div className="mx-auto flex max-w-[var(--container-width)] flex-col gap-12 px-4 sm:px-8 lg:gap-14">
-        <FadeInView className="flex max-w-[768px] flex-col gap-1.5">
+        <FadeInView className="mx-auto flex max-w-[768px] flex-col items-center gap-1.5 text-center">
           <p className="font-[var(--font-body)] text-[12px] font-bold uppercase leading-[16px] tracking-[1.2px] text-[var(--color-primary)]">
             FAST ESCALATION &amp; DEDICATED SPECIALISTS
           </p>
