@@ -72,7 +72,7 @@ const PRODUCTS: ProductItem[] = [
       'Certified helmets, puncture-resistant boots, heavy rigging slings, dragline mats, reflective safety signs, and chemical spill containment kits complying with UNBS and OSHA codes.',
     tagText: 'Bulk Contractor Logistics',
     division: 'Heavy Works',
-    href: '/contact#quotation-form-section',
+    href: '/contact#contact-quote',
   },
   {
     id: 'civil-materials',
@@ -91,7 +91,7 @@ const PRODUCTS: ProductItem[] = [
     ],
     ctaLabel: 'View material specs',
     division: 'Heavy Works',
-    href: '/contact#quotation-form-section',
+    href: '/contact#contact-quote',
     isWide: true,
   },
 ];

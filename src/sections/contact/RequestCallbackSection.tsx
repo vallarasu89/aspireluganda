@@ -4,6 +4,7 @@ import { ActionButton } from '../../components/common/ActionButton';
 import { FormInput } from '../../components/common/FormField';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { SearchableDropdown } from '../../components/common/SearchableDropdown';
+import { submitInquiryForm } from '../../services/formSubmission';
 
 const TIME_WINDOWS = [
   'Morning (09:00 - 12:00 EAT)',
@@ -38,12 +39,32 @@ export function RequestCallBackSection() {
   const [timeWindow, setTimeWindow] = useState(TIME_WINDOWS[0]);
   const [topic, setTopic] = useState(TOPIC_OPTIONS[0]);
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (name.trim() && phone.trim()) {
-      setSubmitted(true);
+    if (!name.trim() || !phone.trim() || isSubmitting) return;
+
+    setIsSubmitting(true);
+    setSubmitError(null);
+    const result = await submitInquiryForm({
+      formType: 'contact-callback-request',
+      fields: {
+        name: name.trim(),
+        phone: phone.trim(),
+        timeWindow,
+        topic,
+      },
+    });
+    setIsSubmitting(false);
+
+    if (!result.ok) {
+      setSubmitError(result.error ?? 'Unable to submit callback request.');
+      return;
     }
+
+    setSubmitted(true);
   };
 
   return (
@@ -231,15 +252,22 @@ export function RequestCallBackSection() {
                       />
                     </div>
 
+                    {submitError && (
+                      <p role="alert" className="text-xs font-medium text-red-600">
+                        {submitError}
+                      </p>
+                    )}
+
                     {/* Submit CTA */}
                     <div className="mt-2 flex flex-col items-stretch gap-2.5 sm:flex-row sm:items-center sm:justify-between">
                       <ActionButton
                         type="submit"
                         variant="gold"
                         icon={PhoneCall}
+                        isLoading={isSubmitting}
                         className="w-full !rounded-[8px] sm:w-auto sm:min-w-[210px]"
                       >
-                        Call me back
+                        {isSubmitting ? 'Sending...' : 'Call me back'}
                       </ActionButton>
                       <p className="text-center font-[var(--font-body)] text-[12px] text-[#6d748c] sm:text-right">
                         Direct response from our Kampala engineering desk.

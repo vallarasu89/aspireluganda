@@ -54,13 +54,6 @@ export function AutodeskFeatureSection() {
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link
-                to="/autodesk-software"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#e8c265] px-6 font-[var(--font-heading)] text-[14px] font-semibold text-[#161b2a] shadow-md transition-colors hover:bg-[#dfb54d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8c265]"
-              >
-                <span>Autodesk Portfolio</span>
-                <ArrowRight size={15} aria-hidden="true" />
-              </Link>
-              <Link
                 to="/software-licensing"
                 className="inline-flex h-11 items-center justify-center rounded-full border border-white/30 bg-white/10 px-6 font-[var(--font-heading)] text-[14px] font-semibold text-white backdrop-blur-xs transition-colors hover:bg-white/20"
               >
@@ -79,7 +72,7 @@ export function AutodeskFeatureSection() {
                   className="flex w-full"
                 >
                   <Link
-                    to="/autodesk-software"
+                    to={suite.href}
                     className="group relative flex w-full flex-col justify-between overflow-hidden rounded-[12px] border border-white/15 bg-white/[0.06] p-7 backdrop-blur-sm transition-colors duration-300 hover:border-[#e8c265]/60 hover:bg-white/[0.11] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#e8c265]"
                   >
                     <span

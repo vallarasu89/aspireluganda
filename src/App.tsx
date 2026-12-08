@@ -1,8 +1,8 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
+import Home from './pages/Home/Home';
 
-const Home = lazy(() => import('./pages/Home/Home'));
 const AutodeskSoftware = lazy(
   () => import('./pages/AutodeskSoftware/AutodeskSoftware'),
 );
@@ -56,25 +56,11 @@ const CustomSoftware = lazy(
 const Logistics = lazy(() => import('./pages/Logistics/Logistics'));
 const Partners = lazy(() => import('./pages/Partners/Partners'));
 
-function PageSkeleton() {
-  return (
-    <div
-      aria-busy="true"
-      aria-label="Loading page"
-      className="min-h-screen bg-[var(--color-background)]"
-    >
-      <div className="h-[40px] bg-[var(--color-primary)]" />
-      <div className="h-[80px] bg-[var(--color-surface)] shadow-[var(--shadow-header)]" />
-      <div className="h-[620px] animate-pulse bg-[var(--color-primary)]/90 lg:h-[700px]" />
-    </div>
-  );
-}
-
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
-        <Suspense fallback={<PageSkeleton />}>
+        <Suspense fallback={<div className="min-h-screen bg-[var(--color-background)]" />}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/autodesk-software" element={<AutodeskSoftware />} />
@@ -148,6 +134,7 @@ export default function App() {
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/request-a-quote" element={<Contact />} />
+            <Route path="*" element={<Home />} />
           </Routes>
         </Suspense>
       </BrowserRouter>

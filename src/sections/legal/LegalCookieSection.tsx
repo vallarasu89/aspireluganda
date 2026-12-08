@@ -178,21 +178,21 @@ export function LegalCookieSection() {
             <button
               type="button"
               onClick={() => updatePreference('all')}
-              className="rounded-[6px] bg-[#112587] px-4 py-2.5 font-[var(--font-body)] text-[13.5px] font-semibold text-white shadow-xs transition-colors hover:bg-[#1e3a8a]"
+              className="rounded-full bg-[#112587] px-4 py-2.5 font-[var(--font-body)] text-[13.5px] font-semibold text-white shadow-xs transition-colors hover:bg-[#1e3a8a]"
             >
               Accept All Cookies
             </button>
             <button
               type="button"
               onClick={() => updatePreference('necessary')}
-              className="rounded-[6px] border border-[#dbe0ff] bg-white px-4 py-2.5 font-[var(--font-body)] text-[13.5px] font-semibold text-[#112587] shadow-xs transition-colors hover:bg-[#eaedff]"
+              className="rounded-full border border-[#dbe0ff] bg-white px-4 py-2.5 font-[var(--font-body)] text-[13.5px] font-semibold text-[#112587] shadow-xs transition-colors hover:bg-[#eaedff]"
             >
               Accept Strictly Necessary Only
             </button>
             <button
               type="button"
               onClick={() => updatePreference('customized')}
-              className="rounded-[6px] bg-[#f6efdd] px-4 py-2.5 font-[var(--font-body)] text-[13.5px] font-semibold text-[#251a00] transition-colors hover:bg-[#ffdf96]"
+              className="rounded-full bg-[#f6efdd] px-4 py-2.5 font-[var(--font-body)] text-[13.5px] font-semibold text-[#251a00] transition-colors hover:bg-[#ffdf96]"
             >
               Reset &amp; Reconfigure
             </button>

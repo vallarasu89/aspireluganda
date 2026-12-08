@@ -72,7 +72,7 @@ export const BUSINESS_AREAS: BusinessAreaItem[] = [
     icon: areaSoftwareIcon,
     iconWidth: 25,
     iconHeight: 20,
-    href: '#autodesk',
+    href: '/technology-solutions',
   },
   {
     id: 'industrial-electrical',
@@ -82,7 +82,7 @@ export const BUSINESS_AREAS: BusinessAreaItem[] = [
     icon: areaIndustrialIcon,
     iconWidth: 22.54,
     iconHeight: 23.13,
-    href: '#products',
+    href: '/industrial-supplies',
   },
   {
     id: 'corporate-procurement',
@@ -167,6 +167,7 @@ export const AUTODESK_SUITES: AutodeskSuiteItem[] = [
     description:
       'Includes Revit, AutoCAD, Civil 3D, Navisworks Manage, and InfraWorks in one complete design package.',
     footerLabel: 'Annual & 3-Year Subscriptions',
+    href: '/autodesk-software#aec-collection',
   },
   {
     id: 'product-design-mfg',
@@ -175,6 +176,7 @@ export const AUTODESK_SUITES: AutodeskSuiteItem[] = [
     description:
       'Inventor, AutoCAD, Fusion 360, and Navisworks tailored for mechanical drafting, fabrication, and tooling.',
     footerLabel: 'Dedicated Workstation Keys',
+    href: '/autodesk-software#pdmc-collection',
   },
   {
     id: 'autodesk-forma',
@@ -183,6 +185,7 @@ export const AUTODESK_SUITES: AutodeskSuiteItem[] = [
     description:
       'AI-native, end-to-end industry cloud platform (formerly Autodesk Construction Cloud) connecting planning, design, and construction workflows.',
     footerLabel: 'Explore Autodesk Forma',
+    href: '/autodesk-software#autodesk-forma',
   },
   {
     id: 'media-entertainment',
@@ -191,6 +194,7 @@ export const AUTODESK_SUITES: AutodeskSuiteItem[] = [
     description:
       '3ds Max, Maya, and Arnold rendering for architectural walkthroughs, broadcast design, and simulations.',
     footerLabel: 'Studio Network Licensing',
+    href: '/autodesk-software#media-entertainment',
   },
 ];
 

@@ -52,7 +52,7 @@ export function ProjectServiceCard({
   description,
   checklist,
   ctaLabel,
-  ctaHref = '/contact#quotation-form-section',
+  ctaHref = '/contact#contact-quote',
   onClick,
   delay = 0,
   className = '',

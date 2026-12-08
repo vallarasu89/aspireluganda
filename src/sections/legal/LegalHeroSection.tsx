@@ -93,14 +93,14 @@ export function LegalHeroSection() {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex h-[44px] w-full items-center justify-center gap-2 rounded-[8px] bg-[#e8c265] px-4 font-[var(--font-body)] text-[14px] font-semibold text-[#251a00] shadow-xs transition-colors hover:bg-[#dfb54c]"
+                className="inline-flex h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#e8c265] px-4 font-[var(--font-body)] text-[14px] font-semibold text-[#251a00] shadow-xs transition-colors hover:bg-[#dfb54c]"
               >
                 <FileDown size={16} aria-hidden="true" />
                 <span>Download / Print Legal PDF</span>
               </button>
               <a
                 href="#rights-desk"
-                className="inline-flex h-[44px] w-full items-center justify-center gap-2 rounded-[8px] bg-[#eaedff] px-4 font-[var(--font-body)] text-[14px] font-semibold text-[#112587] transition-colors hover:bg-[#dbe0ff]"
+                className="inline-flex h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#eaedff] px-4 font-[var(--font-body)] text-[14px] font-semibold text-[#112587] transition-colors hover:bg-[#dbe0ff]"
               >
                 <Mail size={16} aria-hidden="true" />
                 <span>Submit Data Inquiry</span>

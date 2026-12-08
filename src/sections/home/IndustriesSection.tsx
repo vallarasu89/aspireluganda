@@ -7,8 +7,8 @@ import { INDUSTRIES_LIST } from '../../constants/homeData';
 
 const INDUSTRY_ROUTE_MAP: Record<string, string> = {
   'engineering-construction': '/engineering-construction',
-  'government-public-sector': '/government-public-sector',
-  'manufacturing-assembly': '/manufacturing-assembly',
+  'government-public': '/government-public-sector',
+  'manufacturing-industrial': '/manufacturing-assembly',
   'corporate-ngo': '/corporate-ngo',
   'oil-gas-energy': '/oil-gas-energy',
   'importers-traders': '/corporate-procurement',
@@ -58,7 +58,7 @@ export function IndustriesSection() {
         <FadeInView className="hidden h-[460px] w-full gap-3 lg:flex">
           {INDUSTRIES_LIST.map((industry, index) => {
             const isActive = index === activeIndex;
-            const href = INDUSTRY_ROUTE_MAP[industry.id] ?? '/corporate-procurement';
+            const href = INDUSTRY_ROUTE_MAP[industry.id];
 
             return (
               <div
@@ -74,39 +74,35 @@ export function IndustriesSection() {
                   }
                 }}
                 aria-expanded={isActive}
-                className={`group relative cursor-pointer overflow-hidden rounded-[14px] bg-[#0f172a] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112587] ${
-                  isActive ? 'flex-[3.4] shadow-2xl' : 'flex-[0.75] hover:flex-[0.95]'
-                }`}
+                className={`group relative cursor-pointer overflow-hidden rounded-[14px] bg-[#0f172a] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112587] ${isActive ? 'flex-[3.4] shadow-2xl' : 'flex-[0.75] hover:flex-[0.95]'
+                  }`}
               >
                 <img
                   src={industry.image}
                   alt={industry.imageAlt}
                   loading="lazy"
-                  className={`h-full w-full object-cover transition-all duration-700 ease-out ${
-                    isActive
-                      ? 'scale-100 opacity-100'
-                      : 'scale-110 opacity-45 grayscale-[30%] group-hover:opacity-65'
-                  }`}
+                  className={`h-full w-full object-cover transition-all duration-700 ease-out ${isActive
+                    ? 'scale-100 opacity-100'
+                    : 'scale-110 opacity-45 grayscale-[30%] group-hover:opacity-65'
+                    }`}
                 />
 
                 {/* Gradient Overlay */}
                 <div
                   aria-hidden="true"
-                  className={`absolute inset-0 transition-opacity duration-500 ${
-                    isActive
-                      ? 'bg-gradient-to-t from-[#091235]/95 via-[#091235]/45 to-transparent'
-                      : 'bg-[#091235]/65'
-                  }`}
+                  className={`absolute inset-0 transition-opacity duration-500 ${isActive
+                    ? 'bg-gradient-to-t from-[#091235]/95 via-[#091235]/45 to-transparent'
+                    : 'bg-[#091235]/65'
+                    }`}
                 />
 
                 {/* Top Index Badge */}
                 <div className="absolute left-4 top-4 z-10 flex items-center gap-2">
                   <span
-                    className={`inline-flex size-8 items-center justify-center rounded-full font-[var(--font-heading)] text-[12px] font-bold transition-colors duration-300 ${
-                      isActive
-                        ? 'bg-[#e8c265] text-[#161b2a]'
-                        : 'bg-white/15 text-white backdrop-blur-xs'
-                    }`}
+                    className={`inline-flex size-8 items-center justify-center rounded-full font-[var(--font-heading)] text-[12px] font-bold transition-colors duration-300 ${isActive
+                      ? 'bg-[#e8c265] text-[#161b2a]'
+                      : 'bg-white/15 text-white backdrop-blur-xs'
+                      }`}
                   >
                     0{index + 1}
                   </span>
@@ -159,7 +155,7 @@ export function IndustriesSection() {
         {/* Mobile / Tablet Stacked Interactive Cards */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:hidden">
           {INDUSTRIES_LIST.map((industry, index) => {
-            const href = INDUSTRY_ROUTE_MAP[industry.id] ?? '/corporate-procurement';
+            const href = INDUSTRY_ROUTE_MAP[industry.id];
             return (
               <FadeInView key={industry.id} delay={index * 0.05}>
                 <Link

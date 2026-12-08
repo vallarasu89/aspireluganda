@@ -133,7 +133,7 @@ export function InteractiveShowcaseSection({
             <ShowcaseActionLink
               to={headerCta.to}
               href={headerCta.href}
-              className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-[6px] bg-[#112587] px-5 py-2.5 font-[var(--font-heading)] text-[13.5px] font-semibold text-white transition-colors hover:bg-[#0d1d6b] sm:w-auto"
+              className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-full bg-[#112587] px-6 py-2.5 font-[var(--font-heading)] text-[13.5px] font-semibold text-white transition-colors hover:bg-[#0d1d6b] sm:w-auto"
             >
               <span>{headerCta.label}</span>
               <ArrowRight size={14} aria-hidden="true" />

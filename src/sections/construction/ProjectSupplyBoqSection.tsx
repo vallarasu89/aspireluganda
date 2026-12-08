@@ -245,7 +245,7 @@ export function ProjectSupplyBoqSection() {
                         type="button"
                         onClick={() => toggleCategory(category)}
                         aria-pressed={checked}
-                        className={`rounded-[8px] border px-3 py-1.5 font-[var(--font-body)] text-[13px] font-medium transition-colors ${
+                        className={`rounded-full border px-3 py-1.5 font-[var(--font-body)] text-[13px] font-medium transition-colors ${
                           checked
                             ? 'border-[var(--color-primary)] bg-[var(--color-primary)] text-[var(--color-white)]'
                             : 'border-[var(--color-surface-tint)] bg-[var(--color-surface-alt)] text-[var(--color-body)] hover:border-[var(--color-primary)]'

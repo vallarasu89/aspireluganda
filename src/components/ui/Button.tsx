@@ -62,7 +62,7 @@ const SHAPE_CLASSES: Record<Shape, string> = {
 export function Button({
   variant = 'accent',
   size = 'lg',
-  shape = 'rounded',
+  shape = 'pill',
   className = '',
   children,
   ...rest

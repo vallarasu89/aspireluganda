@@ -29,6 +29,7 @@ export interface AutodeskSuiteItem {
   title: string;
   description: string;
   footerLabel: string;
+  href: string;
 }
 
 export interface ServiceItem {

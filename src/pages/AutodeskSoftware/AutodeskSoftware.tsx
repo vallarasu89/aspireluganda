@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { ScrollProgressBar } from '../../components/common/MotionPrimitives';
 import { Footer } from '../../components/layout/Footer';
 import { Header } from '../../components/layout/Header';
@@ -15,14 +16,33 @@ import { MediaEntertainmentSection } from '../../sections/autodesk/MediaEntertai
 import { PdmcSection } from '../../sections/autodesk/PdmcSection';
 
 export default function AutodeskSoftware() {
+  const { hash } = useLocation();
+
   useEffect(() => {
-    window.scrollTo(0, 0);
     document.title = 'Autodesk Software in Uganda | Aspirel';
     return () => {
       document.title =
         'Home | Aspirel Uganda — Software, Industrial Supplies & Corporate Procurement';
     };
   }, []);
+
+  useEffect(() => {
+    if (hash) {
+      const targetId = hash.slice(1);
+      const scrollToTarget = () => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      };
+      const frameId = requestAnimationFrame(() => {
+        setTimeout(scrollToTarget, 60);
+      });
+      return () => cancelAnimationFrame(frameId);
+    }
+
+    window.scrollTo(0, 0);
+  }, [hash]);
 
   return (
     <div className="flex min-h-screen flex-col bg-[#f8f9fb] text-[#161b2a]">

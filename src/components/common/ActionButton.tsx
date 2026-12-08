@@ -13,6 +13,7 @@ export interface ActionButtonProps
   iconPosition?: 'left' | 'right';
   /** Custom icon CSS class overrides */
   iconClassName?: string;
+  
   /** Expands button to 100% width of container */
   fullWidth?: boolean;
   /** Optional loading state (disables interactions and dims button) */
@@ -49,7 +50,7 @@ export function ActionButton({
   children,
   ...rest
 }: ActionButtonProps) {
-  const combinedClasses = `inline-flex h-[44px] items-center justify-center gap-2 rounded-[8px] px-5 font-[var(--font-body)] text-[13.5px] font-bold transition-all duration-200 active:scale-[0.99] disabled:opacity-70 cursor-pointer ${
+  const combinedClasses = `inline-flex h-[44px] items-center justify-center gap-2 rounded-full px-6 font-[var(--font-body)] text-[13.5px] font-bold transition-all duration-200 active:scale-[0.99] disabled:opacity-70 cursor-pointer ${
     fullWidth ? 'w-full' : ''
   } ${VARIANT_CLASSES[variant]} ${className}`;
 

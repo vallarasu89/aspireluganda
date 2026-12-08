@@ -8,6 +8,7 @@ import { Header } from '../../components/layout/Header';
 import { PartnersSection } from '../../sections/home/PartnersSection';
 import { BecomePartnerSection } from '../../sections/partners/BecomePartnerSection';
 import { PartnerDirectorySection } from '../../sections/partners/PartnerDirectorySection';
+import { PartnerInquirySection } from '../../sections/partners/PartnerInquirySection';
 import { PartnersClosingCtaSection } from '../../sections/partners/PartnersClosingCtaSection';
 import { PartnersFaqSection } from '../../sections/partners/PartnersFaqSection';
 import { PartnersHeroSection } from '../../sections/partners/PartnersHeroSection';
@@ -20,6 +21,7 @@ const PARTNERS_NAV_ITEMS: StickyNavItem[] = [
   { id: 'sourcing-corridors-heading', label: 'Sourcing Corridors', href: '#sourcing-corridors-heading' },
   { id: 'why-partnerships-heading', label: 'Why Partner', href: '#why-partnerships-heading' },
   { id: 'become-a-partner', label: 'Become a Partner', href: '#become-a-partner' },
+  { id: 'partner-inquiry', label: 'Partner Inquiry', href: '#partner-inquiry' },
   { id: 'partners-faq', label: 'FAQ', href: '#partners-faq' },
 ];
 
@@ -97,6 +99,7 @@ export function Partners() {
         <SourcingCorridorsSection />
         <WhyPartnershipsSection />
         <BecomePartnerSection />
+        <PartnerInquirySection />
         <PartnersClosingCtaSection />
         <PartnersFaqSection />
       </main>

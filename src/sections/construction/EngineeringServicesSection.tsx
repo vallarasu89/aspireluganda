@@ -20,7 +20,7 @@ const SERVICES = [
       'Rapid Kampala-based technical troubleshooting',
     ],
     ctaLabel: 'Speak with a CAD Specialist',
-    ctaHref: '/contact#quotation-form-section',
+    ctaHref: '/contact#contact-quote',
   },
   {
     id: 'procurement-boq',
@@ -37,7 +37,7 @@ const SERVICES = [
       'Consolidated freight logistics direct to job sites',
     ],
     ctaLabel: 'Submit your Project BOQ',
-    ctaHref: '/contact#quotation-form-section',
+    ctaHref: '/contact#contact-quote',
   },
 ];
 

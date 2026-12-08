@@ -63,7 +63,7 @@ export function ProductPortfolioCard({
   tagIcon: TagIcon,
   specs,
   ctaLabel,
-  href = '/contact#quotation-form-section',
+  href = '/contact#contact-quote',
   onClick,
   delay = 0,
   className = '',

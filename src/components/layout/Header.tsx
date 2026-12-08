@@ -362,7 +362,7 @@ export function Header({ overlayHero = false }: HeaderProps = {}) {
             <div className="hidden lg:block">
               <Link
                 to="/contact"
-                className={`inline-flex h-[38px] items-center justify-center gap-2 rounded-[6px] px-4 font-[var(--font-heading)] text-[13px] font-semibold leading-[18px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                className={`inline-flex h-[38px] items-center justify-center gap-2 rounded-full px-5 font-[var(--font-heading)] text-[13px] font-semibold leading-[18px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${
                   isTransparent
                     ? 'bg-[#e8c265] text-[#161b2a] hover:bg-[#dfb54d] focus-visible:outline-[#e8c265]'
                     : 'bg-[#112587] text-white hover:bg-[#0d1d6b] focus-visible:outline-[#112587]'
@@ -530,7 +530,7 @@ export function Header({ overlayHero = false }: HeaderProps = {}) {
                   <button
                     type="button"
                     onClick={() => setSearchOpen(false)}
-                    className="rounded-[6px] px-3 py-2 font-[var(--font-body)] text-[13px] font-semibold text-[var(--color-primary)] hover:bg-[var(--color-surface-tint)] cursor-pointer"
+                    className="rounded-full px-3 py-2 font-[var(--font-body)] text-[13px] font-semibold text-[var(--color-primary)] hover:bg-[var(--color-surface-tint)] cursor-pointer"
                   >
                     Close
                   </button>

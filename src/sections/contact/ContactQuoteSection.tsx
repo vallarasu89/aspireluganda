@@ -96,8 +96,9 @@ export function ContactQuoteSection() {
 
   return (
     <section
+      id="contact-quote"
       aria-labelledby="formal-quote-heading"
-      className="bg-white py-12 lg:py-16"
+      className="scroll-mt-24 bg-white py-12 lg:py-16"
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
@@ -451,7 +452,7 @@ export function ContactQuoteSection() {
                   <button
                     type="submit"
                     disabled={submitState.status === 'submitting'}
-                    className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-[#e8c265] px-8 text-base font-semibold tracking-[0.16px] text-[#251a00] shadow-md transition-colors hover:bg-[#dfb54d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112587] disabled:cursor-not-allowed disabled:opacity-60"
+                    className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#e8c265] px-8 text-base font-semibold tracking-[0.16px] text-[#251a00] shadow-md transition-colors hover:bg-[#dfb54d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112587] disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     <span>
                       {submitState.status === 'submitting'

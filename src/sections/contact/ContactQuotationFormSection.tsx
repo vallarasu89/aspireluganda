@@ -20,6 +20,7 @@ import { FormInput, FormTextarea } from '../../components/common/FormField';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { SearchableDropdown } from '../../components/common/SearchableDropdown';
 import { CONTACT_INFO } from '../../constants/navigation';
+import { submitInquiryForm } from '../../services/formSubmission';
 import {
   formalQuotationSchema,
   type FormalQuotationFormValues,
@@ -38,6 +39,7 @@ const CATEGORY_OPTIONS = [
 export function ContactQuotationFormSection() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [submitted, setSubmitted] = useState<FormalQuotationFormValues | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const {
     register,
@@ -59,7 +61,27 @@ export function ContactQuotationFormSection() {
     },
   });
 
-  const onSubmit = (data: FormalQuotationFormValues) => {
+  const onSubmit = async (data: FormalQuotationFormValues) => {
+    setSubmitError(null);
+    const result = await submitInquiryForm({
+      formType: 'contact-formal-quotation',
+      fields: {
+        fullName: data.fullName,
+        organization: data.organization,
+        email: data.email,
+        phone: data.phone,
+        category: data.category,
+        location: data.location,
+        requirements: data.requirements,
+      },
+      attachment: selectedFile,
+    });
+
+    if (!result.ok) {
+      setSubmitError(result.error ?? 'Unable to submit quotation request.');
+      return;
+    }
+
     setSubmitted(data);
     reset();
     setSelectedFile(null);
@@ -278,6 +300,12 @@ export function ContactQuotationFormSection() {
                       </p>
                     )}
                   </div>
+
+                  {submitError && (
+                    <p role="alert" className="font-[var(--font-body)] text-[12.5px] font-medium text-red-600">
+                      {submitError}
+                    </p>
+                  )}
 
                   {/* Row 7: Submit CTA & SLA */}
                   <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:gap-4">
