@@ -19,6 +19,9 @@ const EngineeringConstruction = lazy(
 const CorporateProcurement = lazy(
   () => import('./pages/CorporateProcurement/CorporateProcurement'),
 );
+const ImportersRegionalTraders = lazy(
+  () => import('./pages/ImportersRegionalTraders/ImportersRegionalTraders'),
+);
 const CorporateNgo = lazy(() => import('./pages/CorporateNgo/CorporateNgo'));
 const GovernmentPublicSector = lazy(
   () => import('./pages/GovernmentPublicSector/GovernmentPublicSector'),
@@ -80,6 +83,10 @@ export default function App() {
             <Route
               path="/corporate-procurement"
               element={<CorporateProcurement />}
+            />
+            <Route
+              path="/importers-regional-traders"
+              element={<ImportersRegionalTraders />}
             />
             <Route path="/corporate-ngo" element={<CorporateNgo />} />
             <Route path="/industries/corporate-ngo" element={<CorporateNgo />} />

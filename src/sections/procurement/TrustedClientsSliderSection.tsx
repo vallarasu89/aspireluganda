@@ -1,7 +1,10 @@
+import careLogo from '../../assets/images/trusters/care.png';
 import makerereLogo from '../../assets/images/trusters/makerere.png';
 import nwscLogo from '../../assets/images/trusters/nwsc.png';
+import rokoLogo from '../../assets/images/trusters/roko.png';
 import stanbicLogo from '../../assets/images/trusters/stanbic.png';
 import totalEnergiesLogo from '../../assets/images/trusters/totalenergies-com-logo.png';
+import unraLogo from '../../assets/images/trusters/unra.png';
 import { ClientPartnerCard } from '../../components/common/ClientPartnerCard';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 import { PROCUREMENT_CLIENTS } from '../../constants/procurementData';
@@ -39,28 +42,26 @@ export function TrustedClientsSliderSection() {
                   ? makerereLogo
                   : upper.includes('STANBIC')
                     ? stanbicLogo
-                    : isNwsc
-                      ? nwscLogo
-                      : null;
+                    : upper.includes('CARE')
+                      ? careLogo
+                      : upper.includes('ROKO')
+                        ? rokoLogo
+                        : upper.includes('UNRA')
+                          ? unraLogo
+                          : isNwsc
+                            ? nwscLogo
+                            : null;
               return logoSrc ? (
                 <div
                   key={`${client.id}-${idx}`}
-                  className={`flex w-[208px] shrink-0 flex-col items-center justify-center gap-1.5 rounded-[12px] border p-4 shadow-[var(--shadow-xs)] ${
-                    isNwsc
-                      ? 'border-[#112587] bg-[#112587] text-white'
-                      : 'border-[var(--color-border)] bg-white'
-                  }`}
+                  className="flex w-[208px] shrink-0 flex-col items-center justify-center gap-1.5 rounded-[12px] border border-[var(--color-border)] bg-white p-4 shadow-[var(--shadow-xs)]"
                 >
                   <img
                     src={logoSrc}
                     alt={client.name}
                     className="h-9 w-auto object-contain"
                   />
-                  <span
-                    className={`font-[var(--font-body)] text-[12px] font-medium ${
-                      isNwsc ? 'text-white/80' : 'text-[var(--color-muted)]'
-                    }`}
-                  >
+                  <span className="font-[var(--font-body)] text-[12px] font-medium text-[var(--color-muted)]">
                     {client.subtitle}
                   </span>
                 </div>

@@ -5,6 +5,7 @@ import ctaDeskBadgeIcon from '../../assets/icons/procurement/cta-desk-badge.svg'
 import ctaNdaIcon from '../../assets/icons/procurement/cta-nda.svg';
 import ctaSubmitArrowIcon from '../../assets/icons/procurement/cta-submit-arrow.svg';
 import ctaTurnaroundIcon from '../../assets/icons/procurement/cta-turnaround.svg';
+import ctaBgImg from '../../assets/images/procurement/hero-logistics.png';
 import ctaWhatsappIcon from '../../assets/icons/procurement/cta-whatsapp.svg';
 import { FileUploadDropzone } from '../../components/common/FileUploadDropzone';
 import { FormInput } from '../../components/common/FormField';
@@ -59,68 +60,82 @@ export function ProcurementFinalCtaSection() {
       className="scroll-mt-36 bg-[#f8f9fb] py-6 lg:py-8"
     >
       <div id="dispatch" className="mx-auto max-w-[var(--container-width)] px-4 sm:px-8">
-        <FadeInView className="flex flex-col items-center justify-center gap-6 rounded-3xl bg-slate-900 p-6 text-center text-white shadow-lg sm:p-10 lg:p-12">
-          {/* Top Content */}
-          <div className="flex max-w-[672px] flex-col items-center gap-3">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#e8c265]/40 bg-[#e8c265]/15 px-3 py-1">
-              <img
-                src={ctaDeskBadgeIcon}
-                alt=""
-                width={10.67}
-                height={13.33}
-                aria-hidden="true"
-                className="shrink-0 brightness-0 invert"
-              />
-              <span className="font-[var(--font-body)] text-[11px] font-bold uppercase leading-[16px] tracking-[0.8px] text-[#e8c265]">
-                Immediate Response Desk
-              </span>
+        <div className="grid grid-cols-1 items-stretch overflow-hidden rounded-[8px] border border-[#e5e7eb] bg-white lg:grid-cols-12">
+          {/* Left Photography-Backed Brand CTA Column */}
+          <FadeInView className="relative flex flex-col justify-between overflow-hidden bg-[#0f172a] p-8 text-white sm:p-10 lg:col-span-7 lg:p-12">
+            <img
+              src={ctaBgImg}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0f172a]/92 via-[#0f172a]/80 to-[#0f172a]/65"
+            />
+
+            <div className="relative z-10">
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-[#e8c265]/40 bg-[#e8c265]/15 px-3 py-1">
+                <img
+                  src={ctaDeskBadgeIcon}
+                  alt=""
+                  width={10.67}
+                  height={13.33}
+                  aria-hidden="true"
+                  className="shrink-0 brightness-0 invert"
+                />
+                <span className="font-[var(--font-body)] text-[11px] font-bold uppercase leading-[16px] tracking-[0.8px] text-[#e8c265]">
+                  Immediate Response Desk
+                </span>
+              </div>
+
+              <h2
+                id="procurement-cta-heading"
+                className="mt-3 font-[var(--font-heading)] text-[28px] font-bold leading-[1.24] tracking-[-0.02em] text-white sm:text-[34px]"
+              >
+                Send us your list, BOQ or tender specification
+              </h2>
+
+              <p className="mt-3.5 max-w-[540px] font-[var(--font-body)] text-[15.5px] leading-[25px] text-[#e2e8f0]">
+                Upload your Excel schedule, scanned specification, or PDF tender file. Our
+                procurement managers reply with itemized availability, CIF/DDP freight breakdowns,
+                and pricing within 24 hours.
+              </p>
             </div>
 
-            <h2
-              id="procurement-cta-heading"
-              className="font-[var(--font-heading)] text-[28px] font-bold leading-[36px] tracking-[-0.6px] text-white sm:text-[34px] sm:leading-[42px] lg:text-[36px] lg:leading-[44px]"
-            >
-              Send us your list, BOQ or tender specification
-            </h2>
-
-            <p className="font-[var(--font-body)] text-[16px] leading-[26px] text-slate-300 sm:text-[17px] sm:leading-[28px]">
-              Upload your Excel schedule, scanned specification, or PDF tender file. Our
-              procurement managers reply with itemized availability, CIF/DDP freight breakdowns,
-              and pricing within 24 hours.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-6 pt-1">
-              <div className="flex items-center gap-2">
+            <div className="relative z-10 mt-8 flex flex-wrap items-center gap-3">
+              <div className="flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5">
                 <img
                   src={ctaNdaIcon}
                   alt=""
                   width={12}
                   height={15.75}
                   aria-hidden="true"
-                  className="shrink-0"
+                  className="shrink-0 brightness-0 invert"
                 />
-                <span className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-muted)]">
+                <span className="font-[var(--font-body)] text-[13px] font-semibold leading-[18px] text-white">
                   Strict NDA Protected
                 </span>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5">
                 <img
                   src={ctaTurnaroundIcon}
                   alt=""
                   width={13.5}
                   height={15.75}
                   aria-hidden="true"
-                  className="shrink-0"
+                  className="shrink-0 brightness-0 invert"
                 />
-                <span className="font-[var(--font-body)] text-[14px] leading-[22px] text-[var(--color-muted)]">
+                <span className="font-[var(--font-body)] text-[13px] font-semibold leading-[18px] text-white">
                   24hr Technical Turnaround
                 </span>
               </div>
             </div>
-          </div>
+          </FadeInView>
 
           {/* Right Direct Document Dispatch Card */}
-          <div className="w-full rounded-[8px] bg-[var(--color-surface-alt)] p-6 lg:w-[376px] lg:shrink-0">
+          <div className="flex flex-col justify-center bg-white p-8 sm:p-10 lg:col-span-5">
             <h3 className="mb-4 font-[var(--font-heading)] text-[18px] font-semibold leading-[26px] text-[var(--color-ink-dark)]">
               Direct Document Dispatch
             </h3>
@@ -199,7 +214,7 @@ export function ProcurementFinalCtaSection() {
               </Button>
             </form>
           </div>
-        </FadeInView>
+        </div>
       </div>
     </section>
   );

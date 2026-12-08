@@ -1,47 +1,45 @@
-import {
-  Building2,
-  Droplets,
-  Flame,
-  Fuel,
-  Landmark,
-  Zap,
-} from 'lucide-react';
+import bajagaliLogo from '../../assets/images/trusters/bajagali.png';
+import cnoocLogo from '../../assets/images/trusters/cnooc-logo.png';
+import memdLogo from '../../assets/images/trusters/logo-me-80-en.svg';
+import totalEnergiesLogo from '../../assets/images/trusters/totalenergies-com-logo.png';
+import uedclLogo from '../../assets/images/trusters/uedcl.webp';
+import uetclLogo from '../../assets/images/trusters/uetcl_logo.jpg';
 import { FadeInView } from '../../components/common/MotionPrimitives';
 
 const CLIENTS = [
   {
     id: 'memd',
-    icon: Landmark,
+    logo: memdLogo,
     name: 'MEMD',
     subtitle: 'Ministry of Energy Uganda',
   },
   {
     id: 'bujagali',
-    icon: Droplets,
+    logo: bajagaliLogo,
     name: 'Bujagali Energy',
     subtitle: 'Hydroelectric Operator',
   },
   {
     id: 'uetcl',
-    icon: Zap,
+    logo: uetclLogo,
     name: 'UETCL',
     subtitle: 'Uganda Transmission Co.',
   },
   {
     id: 'uedcl',
-    icon: Building2,
+    logo: uedclLogo,
     name: 'UEDCL',
     subtitle: 'Uganda Distribution Co.',
   },
   {
     id: 'totalenergies',
-    icon: Flame,
+    logo: totalEnergiesLogo,
     name: 'TotalEnergies EP',
     subtitle: 'Albertine Graben Tilenga',
   },
   {
     id: 'cnooc',
-    icon: Fuel,
+    logo: cnoocLogo,
     name: 'CNOOC Uganda',
     subtitle: 'Kingfisher Project Area',
   },
@@ -76,24 +74,17 @@ export function OilGasClientsSection() {
         </FadeInView>
 
         <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
-          {CLIENTS.map((client, idx) => {
-            const Icon = client.icon;
-            return (
-              <FadeInView key={client.id} delay={idx * 0.04}>
-                <div className="group flex h-full flex-col items-center justify-center rounded-[14px] border border-[#e5e7eb] bg-[#f4f5fc] p-6 text-center transition-all duration-300 hover:-translate-y-0.5 hover:border-[#112587]/35 hover:bg-white hover:shadow-md">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-[12px] bg-[#eaedff] text-[#112587] transition-colors duration-300 group-hover:bg-[#112587] group-hover:text-white">
-                    <Icon size={22} aria-hidden="true" />
-                  </div>
-                  <p className="mt-3 font-[var(--font-heading)] text-[15px] font-bold leading-[20px] text-[#161b2a]">
-                    {client.name}
-                  </p>
-                  <p className="mt-1 font-[var(--font-body)] text-[12px] font-semibold leading-[16px] text-[#555b6e]">
-                    {client.subtitle}
-                  </p>
-                </div>
-              </FadeInView>
-            );
-          })}
+          {CLIENTS.map((client, idx) => (
+            <FadeInView key={client.id} delay={idx * 0.04}>
+              <div className="group flex h-24 items-center justify-center rounded-[14px] border border-[#e5e7eb] bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#112587]/35 hover:shadow-md">
+                <img
+                  src={client.logo}
+                  alt={client.name}
+                  className="max-h-12 w-auto object-contain"
+                />
+              </div>
+            </FadeInView>
+          ))}
         </div>
       </div>
     </section>
