@@ -1,5 +1,4 @@
-import { FaqAccordion } from '../../components/common/FaqAccordion';
-import { FadeInView } from '../../components/common/MotionPrimitives';
+import { FaqAccordionSection } from '../../components/common/FaqAccordionSection';
 import type { FaqItem } from '../../types/home';
 
 const GOV_FAQS: FaqItem[] = [
@@ -31,36 +30,14 @@ const GOV_FAQS: FaqItem[] = [
 
 export function GovFaqSection() {
   return (
-    <section
+    <FaqAccordionSection
       id="faq"
-      aria-labelledby="gov-faq-heading"
-      className="border-t border-[#e5e7eb] bg-[#f4f5fc] py-20 lg:py-24"
-    >
-      <div className="mx-auto max-w-[896px] px-4 sm:px-8">
-        <FadeInView className="text-center">
-          <div className="flex items-center justify-center gap-2.5">
-            <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
-            <p className="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1.4px] text-[#112587]">
-              CLEAR GUIDANCE
-            </p>
-            <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
-          </div>
-          <h2
-            id="gov-faq-heading"
-            className="mt-2.5 font-[var(--font-heading)] text-[30px] font-bold leading-[1.18] tracking-[-0.025em] text-[#161b2a] sm:text-[36px]"
-          >
-            Frequently Asked Questions
-          </h2>
-          <p className="mt-3 font-[var(--font-body)] text-[16px] leading-[26px] text-[#555b6e]">
-            Everything public procurement officers and committee secretaries need to know regarding
-            statutory compliance and fulfilment.
-          </p>
-        </FadeInView>
-
-        <div className="mt-12">
-          <FaqAccordion items={GOV_FAQS} />
-        </div>
-      </div>
-    </section>
+      headingId="gov-faq-heading"
+      eyebrow="CLEAR GUIDANCE"
+      title="Frequently Asked Questions"
+      description="Everything public procurement officers and committee secretaries need to know regarding statutory compliance and fulfilment."
+      items={GOV_FAQS}
+      idPrefix="gov-faq"
+    />
   );
 }

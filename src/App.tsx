@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
+import { GlobalSubmissionSuccessModal } from './components/common/SubmissionSuccessModal';
 import Home from './pages/Home/Home';
 
 const AutodeskSoftware = lazy(
@@ -144,6 +145,7 @@ export default function App() {
             <Route path="*" element={<Home />} />
           </Routes>
         </Suspense>
+        <GlobalSubmissionSuccessModal />
       </BrowserRouter>
     </MotionConfig>
   );

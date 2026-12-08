@@ -352,10 +352,76 @@ if (!empty($_FILES['attachment']) && ($_FILES['attachment']['error'] ?? UPLOAD_E
 
 // 8. Build email & send via configured driver ('smtp' or 'resend')
 $safeFormType = htmlspecialchars($formType, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-$htmlBody = "<div style=\"font-family:Arial,sans-serif;color:#111827;max-width:640px;\">"
-          . "<h2 style=\"color:#112587;margin-bottom:12px;\">New {$safeFormType}</h2>"
-          . "<table style=\"width:100%;border-collapse:collapse;font-size:14px;\">{$rowsHtml}</table>"
-          . "</div>";
+$submittedTime = gmdate('d M Y, H:i') . ' UTC';
+$htmlBody = <<<HTML
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"></head>
+<body style="margin:0;padding:0;background-color:#f4f6fb;font-family:Arial,Helvetica,sans-serif;color:#161b2a;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f4f6fb;padding:28px 16px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="640" cellspacing="0" cellpadding="0" style="max-width:640px;width:100%;background-color:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e2e8f0;">
+          <!-- Gold Top Accent -->
+          <tr>
+            <td style="height:4px;background-color:#e8c265;font-size:0;line-height:0;">&nbsp;</td>
+          </tr>
+          <!-- Branded Navy Header -->
+          <tr>
+            <td style="background-color:#0f172a;padding:24px 28px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td style="vertical-align:middle;">
+                    <table role="presentation" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td style="width:38px;height:38px;background-color:#112587;border:2px solid #e8c265;border-radius:8px;text-align:center;vertical-align:middle;font-size:18px;font-weight:bold;color:#e8c265;">
+                          A
+                        </td>
+                        <td style="padding-left:12px;vertical-align:middle;">
+                          <div style="font-size:18px;font-weight:bold;color:#ffffff;letter-spacing:0.6px;">ASPIREL UGANDA</div>
+                          <div style="font-size:11px;color:#cbd5e1;letter-spacing:0.4px;margin-top:2px;">Software, Industrial Supplies &amp; Corporate Procurement</div>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                  <td align="right" style="vertical-align:middle;">
+                    <span style="display:inline-block;background-color:#e8c265;color:#161b2a;font-size:11px;font-weight:bold;padding:5px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:0.5px;">
+                      New Enquiry
+                    </span>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <!-- Title & Timestamp -->
+          <tr>
+            <td style="padding:24px 28px 12px 28px;border-bottom:1px solid #e5e7eb;">
+              <h2 style="margin:0;font-size:20px;font-weight:bold;color:#112587;">{$safeFormType}</h2>
+              <p style="margin:6px 0 0 0;font-size:12px;color:#64748b;">Received on {$submittedTime}</p>
+            </td>
+          </tr>
+          <!-- Form Fields Table -->
+          <tr>
+            <td style="padding:20px 28px 24px 28px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;font-size:14px;line-height:1.5;">
+                {$rowsHtml}
+              </table>
+            </td>
+          </tr>
+          <!-- Footer -->
+          <tr>
+            <td style="background-color:#f8fafc;padding:18px 28px;border-top:1px solid #e5e7eb;font-size:12px;color:#64748b;">
+              <div style="font-weight:bold;color:#161b2a;margin-bottom:4px;">Aspirel (U) Limited</div>
+              <div>Kampala, Uganda &middot; <a href="mailto:info@aspireluganda.com" style="color:#112587;text-decoration:none;">info@aspireluganda.com</a> &middot; +256 782 726 275</div>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+HTML;
 
 $subject = "[Aspirel Website] {$formType}";
 $driver = strtolower((string)($config['MAIL_DRIVER'] ?? 'resend'));

@@ -1,5 +1,5 @@
-import { FaqAccordion, type FaqItem } from '../../components/common/FaqAccordion';
-import { FadeInView } from '../../components/common/MotionPrimitives';
+import type { FaqItem } from '../../components/common/FaqAccordion';
+import { FaqAccordionSection } from '../../components/common/FaqAccordionSection';
 
 const CORPORATE_NGO_FAQ_ITEMS: FaqItem[] = [
   {
@@ -33,36 +33,14 @@ const CORPORATE_NGO_FAQ_ITEMS: FaqItem[] = [
 
 export function CorporateNgoFaqSection() {
   return (
-    <section
+    <FaqAccordionSection
       id="faq"
-      aria-labelledby="corporate-ngo-faq-heading"
-      className="border-b border-[#e5e7eb] bg-white/90 py-20 lg:py-24"
-    >
-      <div className="mx-auto max-w-[896px] px-4 sm:px-8">
-        <FadeInView className="mx-auto flex max-w-[680px] flex-col items-center text-center">
-          <div className="flex items-center justify-center gap-2.5">
-            <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
-            <span className="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1.4px] text-[#112587]">
-              OPERATIONAL CLARIFICATIONS
-            </span>
-            <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
-          </div>
-          <h2
-            id="corporate-ngo-faq-heading"
-            className="mt-2.5 font-[var(--font-heading)] text-[30px] font-bold leading-[1.18] tracking-[-0.025em] text-[#161b2a] sm:text-[36px] lg:text-[40px]"
-          >
-            Corporate &amp; Institutional FAQs
-          </h2>
-          <p className="mt-3 font-[var(--font-body)] text-[16px] leading-[27px] text-[#4b5563]">
-            Essential details regarding institutional compliance, multi-branch deliveries, and
-            long-term framework pricing.
-          </p>
-        </FadeInView>
-
-        <div className="mt-10">
-          <FaqAccordion items={CORPORATE_NGO_FAQ_ITEMS} />
-        </div>
-      </div>
-    </section>
+      headingId="corporate-ngo-faq-heading"
+      eyebrow="OPERATIONAL CLARIFICATIONS"
+      title="Corporate & Institutional FAQs"
+      description="Essential details regarding institutional compliance, multi-branch deliveries, and long-term framework pricing."
+      items={CORPORATE_NGO_FAQ_ITEMS}
+      idPrefix="corporate-ngo-faq"
+    />
   );
 }

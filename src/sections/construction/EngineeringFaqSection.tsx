@@ -1,5 +1,5 @@
-import { FaqAccordion, type FaqItem } from '../../components/common/FaqAccordion';
-import { FadeInView } from '../../components/common/MotionPrimitives';
+import type { FaqItem } from '../../components/common/FaqAccordion';
+import { FaqAccordionSection } from '../../components/common/FaqAccordionSection';
 
 const ENGINEERING_FAQ_ITEMS: FaqItem[] = [
   {
@@ -30,36 +30,14 @@ const ENGINEERING_FAQ_ITEMS: FaqItem[] = [
 
 export function EngineeringFaqSection() {
   return (
-    <section
+    <FaqAccordionSection
       id="engineering-faq"
-      aria-labelledby="engineering-faq-heading"
-      className="border-b border-[#e5e7eb] bg-white/90 py-20 lg:py-24"
-    >
-      <div className="mx-auto max-w-[896px] px-4 sm:px-8">
-        <FadeInView className="mx-auto flex max-w-[680px] flex-col items-center text-center">
-          <div className="flex items-center justify-center gap-2.5">
-            <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
-            <span className="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1.4px] text-[#112587]">
-              ENGINEERING PROCUREMENT FAQ
-            </span>
-            <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
-          </div>
-          <h2
-            id="engineering-faq-heading"
-            className="mt-2.5 font-[var(--font-heading)] text-[30px] font-bold leading-[1.18] tracking-[-0.025em] text-[#161b2a] sm:text-[36px] lg:text-[40px]"
-          >
-            Frequently asked questions
-          </h2>
-          <p className="mt-3 font-[var(--font-body)] text-[16px] leading-[27px] text-[#4b5563]">
-            Key details on software licensing, onboarding training, BOQ consolidation, and upcountry
-            site deliveries.
-          </p>
-        </FadeInView>
-
-        <div className="mt-10">
-          <FaqAccordion items={ENGINEERING_FAQ_ITEMS} />
-        </div>
-      </div>
-    </section>
+      headingId="engineering-faq-heading"
+      eyebrow="ENGINEERING PROCUREMENT FAQ"
+      title="Frequently Asked Questions"
+      description="Key details on software licensing, onboarding training, BOQ consolidation, and upcountry site deliveries."
+      items={ENGINEERING_FAQ_ITEMS}
+      idPrefix="engineering-faq"
+    />
   );
 }

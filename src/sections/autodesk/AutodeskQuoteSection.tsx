@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Loader2 } from 'lucide-react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Controller, useForm } from 'react-hook-form';
 import ctaMailIcon from '../../assets/icons/autodesk/cta-mail.svg';
@@ -63,9 +64,9 @@ export function AutodeskQuoteSection() {
       className="border-b border-[#e5e7eb] bg-[#f8f9fb] py-12 lg:py-16"
     >
       <div className="mx-auto max-w-[var(--container-width)] px-4 sm:px-8">
-        <div className="grid grid-cols-1 items-stretch overflow-hidden rounded-[12px] border border-[#e5e7eb] bg-white shadow-[0_18px_40px_-14px_rgba(15,23,42,0.12)] lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-stretch rounded-[12px] border border-[#e5e7eb] bg-white shadow-[0_18px_40px_-14px_rgba(15,23,42,0.12)] lg:grid-cols-12">
           {/* Left Photography-Backed Dark CTA Column matching Home FinalCtaSection */}
-          <FadeInView className="relative flex flex-col justify-between overflow-hidden bg-[#0f172a] p-5 text-white sm:p-8 lg:col-span-7 lg:p-12">
+          <FadeInView className="relative flex flex-col justify-between overflow-hidden rounded-t-[12px] bg-[#0f172a] p-5 text-white sm:p-8 lg:col-span-7 lg:rounded-l-[12px] lg:rounded-tr-none lg:p-12">
             <img
               src={autodeskHeroBg}
               alt=""
@@ -260,9 +261,10 @@ export function AutodeskQuoteSection() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-full bg-[#112587] px-6 font-[var(--font-heading)] text-[14.5px] font-semibold text-white transition-colors hover:bg-[#0d1d6b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112587] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#112587] px-6 font-[var(--font-heading)] text-[14.5px] font-semibold text-white transition-colors hover:bg-[#0d1d6b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112587] disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  {isSubmitting ? 'Sending...' : 'Send Request Now'}
+                  {isSubmitting && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
+                  <span>{isSubmitting ? 'Sending...' : 'Send Request Now'}</span>
                 </button>
               </form>
             )}

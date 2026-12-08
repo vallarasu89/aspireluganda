@@ -26,7 +26,7 @@ export const autodeskQuoteSchema = z.object({
   details: z
     .string()
     .trim()
-    .min(10, 'Please describe the seats or license requirements.')
+    .min(1, 'Please describe the seats or license requirements.')
     .max(1500, 'Details must be under 1500 characters.'),
 });
 

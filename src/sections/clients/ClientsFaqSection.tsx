@@ -1,5 +1,4 @@
-import { FaqAccordion } from '../../components/common/FaqAccordion';
-import { FadeInView } from '../../components/common/MotionPrimitives';
+import { FaqAccordionSection } from '../../components/common/FaqAccordionSection';
 import type { FaqItem } from '../../types/home';
 
 const CLIENTS_FAQS: FaqItem[] = [
@@ -31,56 +30,14 @@ const CLIENTS_FAQS: FaqItem[] = [
 
 export function ClientsFaqSection() {
   return (
-    <section
+    <FaqAccordionSection
       id="faq"
-      aria-labelledby="clients-faq-heading"
-      className="border-t border-[#e5e7eb] bg-[#f4f5fc] py-20 lg:py-24"
-    >
-      <div className="mx-auto max-w-[880px] px-4 sm:px-8">
-        <FadeInView className="text-center">
-          <div className="flex items-center justify-center gap-2.5">
-            <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
-            <p className="font-[var(--font-body)] text-[11.5px] font-bold uppercase tracking-[1.4px] text-[#112587]">
-              PROCUREMENT INQUIRIES
-            </p>
-            <span aria-hidden="true" className="h-[2px] w-7 bg-[#112587]" />
-          </div>
-          <h2
-            id="clients-faq-heading"
-            className="mt-2.5 font-[var(--font-heading)] text-[30px] font-bold leading-[1.18] tracking-[-0.025em] text-[#161b2a] sm:text-[36px]"
-          >
-            Frequently Asked Questions
-          </h2>
-          <p className="mt-3 font-[var(--font-body)] text-[16px] leading-[26px] text-[#555b6e]">
-            Common questions concerning our client engagements, tender dossiers, and institutional
-            warranties.
-          </p>
-        </FadeInView>
-
-        <div className="mt-10">
-          <FaqAccordion items={CLIENTS_FAQS} />
-        </div>
-
-        <FadeInView delay={0.1} className="mt-8 rounded-[12px] bg-[#eaedff] p-6 text-center">
-          <p className="font-[var(--font-body)] text-[14px] leading-[22px] text-[#555b6e]">
-            Need verification for an upcoming procurement audit or donor-funded project?{' '}
-            <a
-              href="#references-desk"
-              className="font-semibold text-[#112587] underline-offset-2 hover:underline"
-            >
-              Submit a Reference Request
-            </a>{' '}
-            or contact our corporate compliance desk at{' '}
-            <a
-              href="mailto:procurement@aspireluganda.com"
-              className="font-bold text-[#161b2a] hover:text-[#112587]"
-            >
-              procurement@aspireluganda.com
-            </a>
-            .
-          </p>
-        </FadeInView>
-      </div>
-    </section>
+      headingId="clients-faq-heading"
+      eyebrow="PROCUREMENT INQUIRIES"
+      title="Frequently Asked Questions"
+      description="Common questions concerning our client engagements, tender dossiers, and institutional warranties."
+      items={CLIENTS_FAQS}
+      idPrefix="clients-faq"
+    />
   );
 }

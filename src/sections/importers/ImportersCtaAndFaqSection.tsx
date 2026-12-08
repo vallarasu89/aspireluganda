@@ -1,6 +1,5 @@
 import { MessageCircle } from 'lucide-react';
-import { FaqAccordion } from '../../components/common/FaqAccordion';
-import { FadeInView } from '../../components/common/MotionPrimitives';
+import { FaqAccordionSection } from '../../components/common/FaqAccordionSection';
 import { CONTACT_INFO } from '../../constants/navigation';
 import type { FaqItem } from '../../types/home';
 
@@ -61,29 +60,14 @@ export function ImportersCtaAndFaqSection() {
       </section>
 
       {/* Trade & Compliance FAQ */}
-      <section
+      <FaqAccordionSection
         id="faq"
-        aria-labelledby="importers-faq-heading"
-        className="bg-white py-16 lg:py-20"
-      >
-        <div className="mx-auto max-w-[780px] px-4 sm:px-8">
-          <FadeInView className="text-center">
-            <p className="font-[var(--font-body)] text-[11px] font-bold uppercase tracking-[1.4px] text-[#112587]">
-              TRADE &amp; COMPLIANCE FAQ
-            </p>
-            <h2
-              id="importers-faq-heading"
-              className="mt-2 font-[var(--font-heading)] text-[28px] font-bold leading-[1.2] tracking-[-0.02em] text-[#161b2a] sm:text-[34px]"
-            >
-              Frequently Asked Questions
-            </h2>
-          </FadeInView>
-
-          <div className="mt-10">
-            <FaqAccordion items={IMPORTERS_FAQS} />
-          </div>
-        </div>
-      </section>
+        headingId="importers-faq-heading"
+        eyebrow="TRADE & COMPLIANCE FAQ"
+        title="Frequently Asked Questions"
+        items={IMPORTERS_FAQS}
+        idPrefix="importers-faq"
+      />
     </>
   );
 }

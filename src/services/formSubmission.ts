@@ -1,3 +1,5 @@
+import { notifySubmissionSuccess } from '../components/common/SubmissionSuccessModal';
+
 export interface FormSubmissionPayload {
   formType: string;
   fields: Record<string, string | string[] | undefined>;
@@ -69,6 +71,16 @@ export async function submitInquiryForm(
           `Submission failed (HTTP ${response.status}). Please try again or contact info@aspireluganda.com.`,
       };
     }
+
+    const recipient =
+      payload.fields.company ??
+      payload.fields.organization ??
+      payload.fields.fullName ??
+      payload.fields.name;
+    notifySubmissionSuccess({
+      formType: payload.formType,
+      recipientName: Array.isArray(recipient) ? recipient[0] : recipient,
+    });
 
     return { ok: true };
   } catch {

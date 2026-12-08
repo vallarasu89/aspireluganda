@@ -156,7 +156,6 @@ export function AecCollectionSection() {
                 <ProductTileCard
                   item={product}
                   iconBoxSize="md"
-                  showArrow
                   variant="light"
                 />
               </div>
