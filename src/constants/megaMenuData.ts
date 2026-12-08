@@ -174,7 +174,7 @@ export const MEGA_MENUS: MegaMenuConfig[] = [
           {
             label: 'Importers & Regional Traders',
             description: 'Wholesale software licensing & cross-border East African fulfillment.',
-            href: '/corporate-procurement',
+            href: '/importers-regional-traders',
           },
         ],
       },
